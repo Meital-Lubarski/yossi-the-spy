@@ -1,4 +1,5 @@
 {
+    "version": 1,
     "name": "InputSystem_Actions",
     "maps": [
         {
@@ -986,6 +987,34 @@
                     "processors": "",
                     "groups": "XR",
                     "action": "TrackedDeviceOrientation",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Character",
+            "id": "8c09ed26-213a-402b-943d-3c5853bce0bf",
+            "actions": [
+                {
+                    "name": "Listen",
+                    "type": "Value",
+                    "id": "454408bf-c91b-4690-83ea-b8ec1c8fcf7e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "f0153373-b9d1-4c6d-8b6f-848f26776a04",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Listen",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

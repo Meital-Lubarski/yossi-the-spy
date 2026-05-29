@@ -1,0 +1,25 @@
+using System;
+using UnityEngine;
+
+namespace GeneralScripts
+{
+    public static class EventManager
+    {
+        public static Action<bool> OnListenStateChanged; // true = listening, false = cleaning
+
+        // Progress Events (Values between 0 and 1)
+        public static Action<float> OnProgressUpdated;
+        public static Action<float> OnContinuousRiskUpdated;
+        public static Action<float> OnDayTimeUpdated;
+
+        // Core Game Events
+        public static Action OnListenComplete; // Finished required listening for the day
+        public static Action OnCleanerCaught; // Caught by over-listening or random suspicion
+        public static Action OnDayFailed; // Day ended before gathering enough clues
+
+        // Random Suspicion Events
+        public static Action OnSuspicionWarningStarted;
+        // Safe again
+        public static Action OnSuspicionWarningEnded;
+    }
+}
