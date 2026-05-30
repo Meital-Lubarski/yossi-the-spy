@@ -1,13 +1,13 @@
+using Character;
 using GeneralScripts;
 using UnityEngine;
 
-public class GameManager : MonoBehaviour
+public class DaysHandle : MonoBehaviour
 {
-    [SerializeField] private CharacterTimeManagement timeManagement;
-    [SerializeField] private DayConfig firstDayConfig;
+    [SerializeField] private DayConfig[] dayConfigs;
 
-    private int cluesCollected = 0;
-    private int currentDay = 1;
+    private int _cluesCollected = 0;
+    private int _currentDay = 1;
 
     private void Start()
     {
@@ -30,18 +30,19 @@ public class GameManager : MonoBehaviour
 
     private void StartNewDay()
     {
-        Debug.Log("Day " + currentDay + " started");
-        timeManagement.StartDay(firstDayConfig);
+        Debug.Log("Day " + _currentDay + " started");
+        
+        EventManager.OnDayStarted?.Invoke(dayConfigs[_currentDay-1]);
     }
 
     private void HandleClueCollected()
     {
-        cluesCollected++;
-        Debug.Log("Clue collected! Total clues: " + cluesCollected);
+        _cluesCollected++;
+        Debug.Log("Clue collected! Total clues: " + _cluesCollected);
 
-        currentDay++;
+        _currentDay++;
 
-        if (cluesCollected >= 5)
+        if (_cluesCollected >= 5)
         {
             Debug.Log("All clues collected! Player can solve the puzzle.");
             return;
@@ -53,14 +54,23 @@ public class GameManager : MonoBehaviour
     private void HandleCaught()
     {
         Debug.Log("Yossi got caught! Moving to next cleaning day.");
-        currentDay++;
-        StartNewDay();
+        MoveOnToNextDay();
     }
 
     private void HandleDayFailed()
     {
-        Debug.Log("Day ended without clue.");
-        currentDay++;
+        Debug.Log("Day ended without clue."); 
+        MoveOnToNextDay();
+    }
+
+    private void MoveOnToNextDay()
+    {
+        _currentDay++;
+        if (_currentDay >= dayConfigs.Length)
+        {
+            EventManager.OnPassMaxDays?.Invoke();
+            return;
+        }
         StartNewDay();
     }
 }

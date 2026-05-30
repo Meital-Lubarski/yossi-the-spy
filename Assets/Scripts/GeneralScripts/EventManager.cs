@@ -21,5 +21,9 @@ namespace GeneralScripts
         public static Action OnSuspicionWarningStarted;
         // Safe again
         public static Action OnSuspicionWarningEnded;
+        
+        //Day Management
+        public static Action<DayConfig> OnDayStarted;
+        public static Action OnPassMaxDays;
     }
 }
