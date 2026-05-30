@@ -1013,6 +1013,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySuspiciousTest
   enemyRenderer: {fileID: 1089082733}
   relaxedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  warningColor: {r: 1, g: 0.5, b: 0, a: 1}
   suspiciousColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!1 &1294944070
 GameObject:
@@ -1298,41 +1299,51 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   dayConfigs:
-  - totalDayTime: 20
+  - totalDayTime: 30
     requiredListeningTime: 5
     maxContinuousListenTime: 3
     cooldownRate: 0.5
     minSuspicionInterval: 2
     maxSuspicionInterval: 4
     reactionTime: 2
-  - totalDayTime: 20
+    lookingTime: 2
+    mistakeGracePeriod: 1
+  - totalDayTime: 30
     requiredListeningTime: 5
     maxContinuousListenTime: 3
     cooldownRate: 0.5
     minSuspicionInterval: 2
     maxSuspicionInterval: 4
     reactionTime: 2
-  - totalDayTime: 20
+    lookingTime: 2
+    mistakeGracePeriod: 1
+  - totalDayTime: 30
     requiredListeningTime: 5
     maxContinuousListenTime: 3
     cooldownRate: 0.5
     minSuspicionInterval: 2
     maxSuspicionInterval: 4
     reactionTime: 2
-  - totalDayTime: 20
+    lookingTime: 2
+    mistakeGracePeriod: 1
+  - totalDayTime: 30
     requiredListeningTime: 5
     maxContinuousListenTime: 3
     cooldownRate: 0.5
     minSuspicionInterval: 2
     maxSuspicionInterval: 4
     reactionTime: 2
-  - totalDayTime: 20
+    lookingTime: 2
+    mistakeGracePeriod: 1
+  - totalDayTime: 30
     requiredListeningTime: 5
     maxContinuousListenTime: 3
     cooldownRate: 0.5
     minSuspicionInterval: 2
     maxSuspicionInterval: 4
     reactionTime: 2
+    lookingTime: 2
+    mistakeGracePeriod: 1
 --- !u!4 &2135776032
 Transform:
   m_ObjectHideFlags: 0

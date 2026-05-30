@@ -6,6 +6,14 @@ namespace Character
 {
     public class CharacterTimeManagement : MonoBehaviour
     {
+        // Enum to manage the three stages of suspicion just like in the game "Murder"
+        private enum SuspicionState
+        {
+            Idle,
+            Warning,
+            Looking
+        }
+        
         private DayConfig _currentDayConfig;
     
         private bool _isListening = false;
@@ -14,12 +22,13 @@ namespace Character
         private float _currentProgressTime = 0f;
         private float _currentRiskTime = 0f;
         private float _dayTimer = 0f;
-
+        private float _mistakeTimer = 0f;
+        
         // Random Suspicion Variables
         private float _nextSuspicionTimer = 0f;
-        private bool _isWarningActive = false;
-        private float _warningTimer = 0f;
-
+        private float _stateTimer = 0f;
+        private SuspicionState _suspicionState = SuspicionState.Idle;
+        
         private void OnEnable()
         {
             EventManager.OnListenStateChanged += HandleStateChange;
@@ -39,7 +48,9 @@ namespace Character
             _currentProgressTime = 0f;
             _currentRiskTime = 0f;
             _dayTimer = 0f;
-            _isWarningActive = false;
+            
+            // Reset suspicion state when a new day starts
+            _suspicionState = SuspicionState.Idle;
         
             ScheduleNextSuspicion();
             _isGameActive = true;
@@ -92,6 +103,7 @@ namespace Character
 
                 if (_currentRiskTime >= _currentDayConfig.maxContinuousListenTime)
                 {
+                    Debug.Log("Caught Reason: Continuous listen time (Risk) hit maximum!");
                     TriggerCaught();
                 }
             }
@@ -109,35 +121,66 @@ namespace Character
 
         private void HandleRandomSuspicion()
         {
-            if (_isWarningActive)
+            switch (_suspicionState)
             {
-                _warningTimer -= Time.deltaTime;
-                if (_warningTimer <= 0)
-                {
-                    // Reaction time is over! Check if player is still listening
+                case SuspicionState.Idle:
+                    _nextSuspicionTimer -= Time.deltaTime;
+                    if (_nextSuspicionTimer <= 0)
+                    {
+                        // Trigger Warning (e.g., enemy starts turning their head)
+                        _suspicionState = SuspicionState.Warning;
+                        _stateTimer = _currentDayConfig.reactionTime;
+                        EventManager.OnSuspicionWarningStarted?.Invoke();
+                    }
+                    break;
+
+                case SuspicionState.Warning:
+                    _stateTimer -= Time.deltaTime;
+                    if (_stateTimer <= 0)
+                    {
+                        // Reaction time is over! Check if player is still listening
+                        if (_isListening)
+                        {
+                            Debug.Log("Caught Reason: Failed to stop listening before reaction time ended!");
+                            TriggerCaught();
+                        }
+                        else
+                        {
+                            // Player stopped in time. Now the enemy stares.
+                            _suspicionState = SuspicionState.Looking;
+                            _stateTimer = _currentDayConfig.lookingTime;
+                            EventManager.OnSuspicionLookingStarted?.Invoke();
+                        }
+                    }
+                    break;
+
+                case SuspicionState.Looking:
+                    _stateTimer -= Time.deltaTime;
+                    
+                    // If the player starts listening WHILE the enemy is looking, they are caught instantly!
                     if (_isListening)
                     {
-                        TriggerCaught();
+                        _mistakeTimer += Time.deltaTime;
+                        if (_mistakeTimer >= _currentDayConfig.mistakeGracePeriod)
+                        {
+                            Debug.Log("Caught Reason: Listened too long while enemy was actively looking!");
+                            TriggerCaught();
+                        }
                     }
                     else
                     {
-                        // Player survived the suspicion check
-                        _isWarningActive = false;
-                        EventManager.OnSuspicionWarningEnded?.Invoke();
-                        ScheduleNextSuspicion();
+                        // Reset the mistake timer if they let go quickly enough
+                        _mistakeTimer = 0f; 
+        
+                        if (_stateTimer <= 0)
+                        {
+                            // Enemy finished staring and turns back around
+                            _suspicionState = SuspicionState.Idle;
+                            EventManager.OnSuspicionWarningEnded?.Invoke();
+                            ScheduleNextSuspicion();
+                        }
                     }
-                }
-            }
-            else
-            {
-                _nextSuspicionTimer -= Time.deltaTime;
-                if (_nextSuspicionTimer <= 0)
-                {
-                    // Trigger Warning (e.g. King starts turning his head)
-                    _isWarningActive = true;
-                    _warningTimer = _currentDayConfig.reactionTime;
-                    EventManager.OnSuspicionWarningStarted?.Invoke();
-                }
+                    break;
             }
         }
 

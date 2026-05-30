@@ -19,6 +19,8 @@ namespace GeneralScripts
 
         // Random Suspicion Events
         public static Action OnSuspicionWarningStarted;
+        //Enemy is currently looking
+        public static Action OnSuspicionLookingStarted;
         // Safe again
         public static Action OnSuspicionWarningEnded;
         

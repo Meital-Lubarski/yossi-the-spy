@@ -21,5 +21,10 @@ namespace GeneralScripts
         public float maxSuspicionInterval;
         [Tooltip("How long does the player need to unpress space before getting caught")]
         public float reactionTime;
+        
+        [Tooltip("How long the enemy stares. If player listens during this time, they get caught.")]
+        public float lookingTime;
+        [Tooltip("Grace period if you accidentally tap while they are looking")]
+        public float mistakeGracePeriod;
     }
 }

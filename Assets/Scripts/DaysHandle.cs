@@ -66,8 +66,9 @@ public class DaysHandle : MonoBehaviour
     private void MoveOnToNextDay()
     {
         _currentDay++;
-        if (_currentDay >= dayConfigs.Length)
+        if (_currentDay > dayConfigs.Length)
         {
+            Debug.Log("You got passed maximum days and lost!"); 
             EventManager.OnPassMaxDays?.Invoke();
             return;
         }
