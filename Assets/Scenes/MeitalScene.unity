@@ -520,14 +520,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 680fd369697a2cb43bdd92a81f4d6478, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterTimeManagement
-  currentDayConfig:
-    totalDayTime: 0
-    requiredListeningTime: 0
-    maxContinuousListenTime: 0
-    cooldownRate: 0
-    minSuspicionInterval: 0
-    maxSuspicionInterval: 0
-    reactionTime: 0
 --- !u!114 &1084955615
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -540,7 +532,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2eb96b8e6338b4c40a6879e10f380279, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 5
+  moveSpeed: 3
+  scaleSpeed: 0.2
+  minScale: 0.5
+  maxScale: 1.5
 --- !u!114 &1084955616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -735,15 +730,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79ad08c4a8f1dea4f865bb01144a3bc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  timeManagement: {fileID: 1084955614}
-  firstDayConfig:
-    totalDayTime: 20
+  dayConfigs:
+  - totalDayTime: 20
     requiredListeningTime: 5
-    maxContinuousListenTime: 3
-    cooldownRate: 1
-    minSuspicionInterval: 4
-    maxSuspicionInterval: 8
+    maxContinuousListenTime: 8
+    cooldownRate: 3
+    minSuspicionInterval: 1
+    maxSuspicionInterval: 4
     reactionTime: 1
+    lookingTime: 8
+    mistakeGracePeriod: 1
+  - totalDayTime: 20
+    requiredListeningTime: 5
+    maxContinuousListenTime: 8
+    cooldownRate: 3
+    minSuspicionInterval: 1
+    maxSuspicionInterval: 4
+    reactionTime: 1
+    lookingTime: 8
+    mistakeGracePeriod: 1
 --- !u!4 &1370455042
 Transform:
   m_ObjectHideFlags: 0
