@@ -51,15 +51,28 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        // 1. Smooth Scale Calculation
+        // 1. Smooth Scale Calculation based on ACTUAL physics velocity, not just raw input
         float targetScaleModifier = _currentScaleModifier;
-        if (_moveInput.y > 0) targetScaleModifier = minScale; 
-        else if (_moveInput.y < 0) targetScaleModifier = maxScale; 
+        
+        // Use a tiny threshold (0.01f) to prevent minor physics jitter from breaking the scale
+        if (_rb.linearVelocity.y > 0.01f) 
+        {
+            targetScaleModifier = minScale; // Only shrink if successfully moving UP
+        }
+        else if (_rb.linearVelocity.y < -0.01f) 
+        {
+            targetScaleModifier = maxScale; // Only grow if successfully moving DOWN
+        }
 
-        _currentScaleModifier = Mathf.MoveTowards(_currentScaleModifier, targetScaleModifier, scaleSpeed * Time.deltaTime);
+        _currentScaleModifier = Mathf.MoveTowards(
+            _currentScaleModifier, 
+            targetScaleModifier, 
+            scaleSpeed * Time.deltaTime
+        );
+        
         transform.localScale = _initialScale * _currentScaleModifier;
 
-        // 2. Sorting Depth
+        // 2. Sorting Depth (Z-axis sorting based on current Y position)
         Vector3 currentPosition = transform.position;
         currentPosition.z = currentPosition.y; 
         transform.position = currentPosition;
@@ -75,7 +88,6 @@ public class PlayerMovement : MonoBehaviour
         _moveInput = Vector2.zero;
     }
 
-    // PUBLIC HELPERS: Anyone can now tell the player to teleport or vanish safely
     public void TeleportTo(Vector3 targetPosition)
     {
         transform.position = targetPosition;
