@@ -1,24 +1,33 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
     
     [Header("Smooth Depth Settings")]
-    [SerializeField] private float scaleSpeed = 1.5f; // Higher values mean faster scale adjustment
-    [SerializeField] private float minScale = 0.5f;    // Smallest size multiplier
-    [SerializeField] private float maxScale = 1.5f;    // Largest size multiplier
+    [SerializeField] private float scaleSpeed = 1.5f; 
+    [SerializeField] private float minScale = 0.5f;    
+    [SerializeField] private float maxScale = 1.5f;    
 
     private InputSystem_Actions _inputActions;
     private Vector2 _moveInput;
     private Vector3 _initialScale;
     private float _currentScaleModifier = 1f;
+    
+    private Rigidbody2D _rb;
+    private SpriteRenderer _spriteRenderer;
 
     private void Awake()
     {
         _inputActions = new InputSystem_Actions();
         _initialScale = transform.localScale;
+        
+        _rb = GetComponent<Rigidbody2D>();
+        _rb.gravityScale = 0f;
+        _rb.freezeRotation = true;
+        _spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     private void OnEnable()
@@ -35,35 +44,22 @@ public class PlayerMovement : MonoBehaviour
         _inputActions.Disable();
     }
 
+    private void FixedUpdate()
+    {
+        _rb.linearVelocity = _moveInput * moveSpeed;
+    }
+
     private void Update()
     {
-        // 1. Calculate standard 2D movement
-        Vector3 movement = new Vector3(_moveInput.x, _moveInput.y, 0f);
-        transform.position += movement * moveSpeed * Time.deltaTime;
-
-        // 2. Smooth Scale Calculation
-        // Determine the target scale modifier based on vertical input
+        // 1. Smooth Scale Calculation
         float targetScaleModifier = _currentScaleModifier;
-        if (_moveInput.y > 0)
-        {
-            targetScaleModifier = minScale; // Moving up towards depth (smaller)
-        }
-        else if (_moveInput.y < 0)
-        {
-            targetScaleModifier = maxScale; // Moving down towards camera (larger)
-        }
+        if (_moveInput.y > 0) targetScaleModifier = minScale; 
+        else if (_moveInput.y < 0) targetScaleModifier = maxScale; 
 
-        // Smoothly transition the current scale modifier towards the target value
-        _currentScaleModifier = Mathf.MoveTowards(
-            _currentScaleModifier, 
-            targetScaleModifier, 
-            scaleSpeed * Time.deltaTime
-        );
-
-        // Apply the smoothed scale to the character
+        _currentScaleModifier = Mathf.MoveTowards(_currentScaleModifier, targetScaleModifier, scaleSpeed * Time.deltaTime);
         transform.localScale = _initialScale * _currentScaleModifier;
 
-        // 3. Sorting Depth (Z-axis sorting based on Y position)
+        // 2. Sorting Depth
         Vector3 currentPosition = transform.position;
         currentPosition.z = currentPosition.y; 
         transform.position = currentPosition;
@@ -77,5 +73,21 @@ public class PlayerMovement : MonoBehaviour
     private void OnMoveCanceled(InputAction.CallbackContext context)
     {
         _moveInput = Vector2.zero;
+    }
+
+    // PUBLIC HELPERS: Anyone can now tell the player to teleport or vanish safely
+    public void TeleportTo(Vector3 targetPosition)
+    {
+        transform.position = targetPosition;
+    }
+
+    public void SetPlayerState(bool isEnabled)
+    {
+        if (_spriteRenderer != null) _spriteRenderer.enabled = isEnabled;
+        if (_rb != null)
+        {
+            _rb.linearVelocity = Vector2.zero;
+            _rb.simulated = isEnabled;
+        }
     }
 }
