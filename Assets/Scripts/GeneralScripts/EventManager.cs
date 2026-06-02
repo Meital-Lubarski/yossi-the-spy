@@ -27,5 +27,8 @@ namespace GeneralScripts
         //Day Management
         public static Action<DayConfig> OnDayStarted;
         public static Action OnPassMaxDays;
+        
+        // Add this line inside your EventManager class:
+        public static Action<bool> OnListenZoneTriggered; // true = inside zone, false = outside zone
     }
 }

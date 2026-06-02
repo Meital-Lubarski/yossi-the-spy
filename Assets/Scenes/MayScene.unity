@@ -1116,7 +1116,7 @@ GameObject:
   - component: {fileID: 1644356605}
   - component: {fileID: 1644356604}
   m_Layer: 0
-  m_Name: govermant_office_sketch_no_light_0
+  m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
