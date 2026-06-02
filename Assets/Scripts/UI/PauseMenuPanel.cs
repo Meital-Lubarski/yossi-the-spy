@@ -1,0 +1,37 @@
+using UnityEngine;
+using UnityEngine.UI;
+using GeneralScripts;
+
+public class PauseMenuPanel : MonoBehaviour
+{
+    [SerializeField] private GameObject panelObject;
+    [SerializeField] private Button resumeButton;
+    [SerializeField] private Button mainMenuButton;
+
+    private void OnEnable()
+    {
+        resumeButton.onClick.AddListener(ResumeGame);
+        mainMenuButton.onClick.AddListener(ReturnToMainMenu);
+    }
+
+    private void OnDisable()
+    {
+        resumeButton.onClick.RemoveListener(ResumeGame);
+        mainMenuButton.onClick.RemoveListener(ReturnToMainMenu);
+    }
+
+    public void TogglePanel(bool active)
+    {
+        panelObject.SetActive(active);
+    }
+
+    private void ResumeGame()
+    {
+        EventManager.OnGameResumed?.Invoke();
+    }
+
+    private void ReturnToMainMenu()
+    {
+        EventManager.OnReturnToMainMenu?.Invoke();
+    }
+}
