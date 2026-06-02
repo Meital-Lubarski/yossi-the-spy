@@ -45,6 +45,7 @@ namespace Character
             }
             // If we want them to automatically start listening if they walk into the zone 
             // while already holding the button
+            //Remove the three line below if it's not necessary
             else if (_isInListenZone && _isHoldingListenButton)
             {
                 EventManager.OnListenStateChanged?.Invoke(true);
