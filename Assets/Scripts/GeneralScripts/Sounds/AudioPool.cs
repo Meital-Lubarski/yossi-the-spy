@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Dedicated pool for AudioSourcePoolable objects, inheriting from your actual SimplePool template.
+/// Dedicated pool for AudioSourcePoolable objects, inheriting from SimplePool template.
 /// </summary>
 public class AudioPool : SimplePool<AudioSourcePoolable>
 {

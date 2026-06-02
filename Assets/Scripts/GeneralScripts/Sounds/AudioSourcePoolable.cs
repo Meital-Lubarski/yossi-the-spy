@@ -2,7 +2,7 @@ using UnityEngine;
 using DG.Tweening;
 
 /// <summary>
-/// Wrap wrapper for a poolable AudioSource component that implements your IPoolable interface.
+/// Wrap wrapper for a poolable AudioSource component that implements IPoolable interface.
 /// </summary>
 [RequireComponent(typeof(AudioSource))]
 public class AudioSourcePoolable : MonoBehaviour, IPoolable
