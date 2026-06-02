@@ -1,0 +1,53 @@
+using GeneralScripts;
+using UnityEngine;
+using UnityEngine.Serialization;
+
+public class SkyColor : MonoBehaviour
+{
+    [Header("Sky Settings")]
+    [Tooltip("Set the sky colors over time. Left side (0) is morning, right side (1) is night.")]
+    [SerializeField] private Gradient skyColorGradient;
+
+    private SpriteRenderer _spriteRenderer;
+    private bool _isRendererNull;
+
+    private void Awake()
+    {
+        _isRendererNull = false;
+        _spriteRenderer = GetComponent<SpriteRenderer>();
+        if (_spriteRenderer == null)
+        {
+            _isRendererNull = true;
+        }
+    }
+
+    private void OnEnable()
+    {
+        EventManager.OnDayTimeUpdated += HandleDayTimeUpdated;
+        EventManager.OnDayStarted += HandleDayStarted;
+    }
+
+    private void OnDisable()
+    {
+        EventManager.OnDayTimeUpdated -= HandleDayTimeUpdated;
+        EventManager.OnDayStarted -= HandleDayStarted;
+    }
+
+    private void HandleDayStarted(DayConfig config)
+    {
+        // Reset the sprite color to the very beginning of the gradient (time = 0)
+        if (!_isRendererNull)
+        {
+            _spriteRenderer.color = skyColorGradient.Evaluate(0f);
+        }
+    }
+
+    private void HandleDayTimeUpdated(float dayProgress)
+    {
+        // dayProgress is already normalized (0 to 1) 
+        if (!_isRendererNull)
+        {
+            _spriteRenderer.color = skyColorGradient.Evaluate(dayProgress);
+        }
+    }
+}
