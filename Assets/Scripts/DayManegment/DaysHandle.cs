@@ -1,5 +1,6 @@
 using Character;
 using GeneralScripts;
+using System.Collections;
 using UnityEngine;
 
 public class DaysHandle : MonoBehaviour
@@ -8,7 +9,7 @@ public class DaysHandle : MonoBehaviour
 
     private int _cluesCollected = 0;
     private int _currentDay = 1;
-
+    
     private void Start()
     {
         StartNewDay();
@@ -16,6 +17,7 @@ public class DaysHandle : MonoBehaviour
 
     private void OnEnable()
     {
+        // Core Game Events
         EventManager.OnListenComplete += HandleClueCollected;
         EventManager.OnCleanerCaught += HandleCaught;
         EventManager.OnDayFailed += HandleDayFailed;
@@ -23,16 +25,37 @@ public class DaysHandle : MonoBehaviour
 
     private void OnDisable()
     {
+        // Core Game Events
         EventManager.OnListenComplete -= HandleClueCollected;
         EventManager.OnCleanerCaught -= HandleCaught;
         EventManager.OnDayFailed -= HandleDayFailed;
     }
+    
+    public void ResetAndStartGame()
+    {
+        _cluesCollected = 0;
+        _currentDay = 1;
+        
+        Debug.Log("DaysHandle: Game Reset requested by UI.");
+        StartNewDay();
+    }
 
     private void StartNewDay()
     {
+        if (dayConfigs == null || dayConfigs.Length == 0)
+        {
+            Debug.LogError("DaysHandle: Day Configs array is empty! Please assign configs in the Inspector.");
+            return;
+        }
+
+        if (_currentDay - 1 >= dayConfigs.Length)
+        {
+            Debug.LogError($"DaysHandle: Trying to access day index {_currentDay - 1} but max config length is {dayConfigs.Length}!");
+            return;
+        }
+
         Debug.Log("Day " + _currentDay + " started");
-        
-        EventManager.OnDayStarted?.Invoke(dayConfigs[_currentDay-1]);
+        EventManager.OnDayStarted?.Invoke(dayConfigs[_currentDay - 1]);
     }
 
     private void HandleClueCollected()
@@ -45,6 +68,7 @@ public class DaysHandle : MonoBehaviour
         if (_cluesCollected >= 5)
         {
             Debug.Log("All clues collected! Player can solve the puzzle.");
+            EventManager.OnGameWon?.Invoke(); // Open the Victory screen
             return;
         }
 
@@ -70,6 +94,7 @@ public class DaysHandle : MonoBehaviour
         {
             Debug.Log("You got passed maximum days and lost!"); 
             EventManager.OnPassMaxDays?.Invoke();
+            EventManager.OnGameOver?.Invoke(); // Open the Game Over/Loss screen
             return;
         }
         StartNewDay();

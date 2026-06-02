@@ -11,7 +11,6 @@ public class RoomTransitionManager : MonoBehaviour
 
     private void OnEnable()
     {
-        // Hook into the central game events
         EventManager.OnDayStarted += HandleNewDayStarted;
         EventManager.OnListenComplete += EnableExit;
         EventManager.OnDayFailed += EnableExit;
@@ -41,8 +40,7 @@ public class RoomTransitionManager : MonoBehaviour
         _canExitDay = true;
         Debug.Log("Day goals processed. Exit door is now unlocked!");
     }
-
-    // Place this script on the Right Door GameObject (with Is Trigger checked)
+    
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (_canExitDay && collision.CompareTag("Player"))
@@ -54,8 +52,6 @@ public class RoomTransitionManager : MonoBehaviour
 
             Debug.Log("Player passed through the right door. Transitioning...");
             
-            // This is the perfect place to trigger a UI fade out, 
-            // and then call whatever handles starting the next day!
         }
     }
 }
