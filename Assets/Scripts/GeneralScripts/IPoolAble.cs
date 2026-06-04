@@ -1,4 +1,4 @@
 public interface IPoolable
 {
-    void ResetPooledSound();
+    void Reset();
 }

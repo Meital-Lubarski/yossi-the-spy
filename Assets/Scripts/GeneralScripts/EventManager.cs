@@ -31,6 +31,8 @@ namespace GeneralScripts
         // Add this line inside your EventManager class:
         public static Action<bool> OnListenZoneTriggered; // true = inside zone, false = outside zone
         
+        public static Action<Transform> OnEnemyStartedTalking;
+        
         // --- UI & Game State Navigation Events ---
         // These are required by UIManager, MainMenuPanel, PauseMenuPanel, and GameOverPanel
         public static Action OnGameStarted;       // Triggered when clicking Start in Main Menu

@@ -2,6 +2,7 @@ using System.Collections;
 using DG.Tweening;
 using UnityEngine;
 using GeneralScripts;
+using GeneralScripts.Sounds;
 
 public class SoundManager : MonoSingleton<SoundManager>
 {

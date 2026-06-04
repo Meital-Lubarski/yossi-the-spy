@@ -1,5 +1,6 @@
 using UnityEngine;
 using DG.Tweening;
+using GeneralScripts.Sounds;
 
 /// <summary>
 /// Wrap wrapper for a poolable AudioSource component that implements IPoolable interface.
@@ -20,7 +21,7 @@ public class AudioSourcePoolable : MonoBehaviour, IPoolable
     /// <summary>
     /// Triggered automatically by your SimplePool when an item is retrieved (Get) from the stack.
     /// </summary>
-    public void ResetPooledSound()
+    public void Reset()
     {
         // Kill any active volume tweens to avoid overlapping conflicts
         _audioSource.DOKill();
