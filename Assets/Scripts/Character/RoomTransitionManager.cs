@@ -8,12 +8,13 @@ public class RoomTransitionManager : MonoBehaviour
     [SerializeField] private Transform leftDoorSpawnPoint;
 
     private bool _canExitDay = false;
+    private bool _hasTransitionedToEndDay = false; // Locks ONLY the final end-of-day sequence
 
     private void OnEnable()
     {
         EventManager.OnDayStarted += HandleNewDayStarted;
         EventManager.OnListenComplete += EnableExit;
-        EventManager.OnDayFailed += EnableExit;
+        EventManager.OnDayFailed += EnableExit; // Unlocks the door to let the player leave when time runs out
     }
 
     private void OnDisable()
@@ -26,32 +27,48 @@ public class RoomTransitionManager : MonoBehaviour
     private void HandleNewDayStarted(DayConfig config)
     {
         _canExitDay = false;
+        _hasTransitionedToEndDay = false; // Reset the end-of-day lock for the new day
         
         if (playerMovement != null && leftDoorSpawnPoint != null)
         {
             playerMovement.TeleportTo(leftDoorSpawnPoint.position);
-            playerMovement.SetPlayerState(true); // Make player visible and active
-            Debug.Log("Player spawned at left door for the new day.");
+            playerMovement.SetPlayerState(true); 
+            Debug.Log("Player safely spawned at left door for the new day.");
         }
     }
 
     private void EnableExit()
     {
         _canExitDay = true;
-        Debug.Log("Day goals processed. Exit door is now unlocked!");
     }
     
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (_canExitDay && collision.CompareTag("Player"))
+        if (collision.CompareTag("Player") && playerMovement != null)
         {
-            if (playerMovement != null)
+            // Scenario A: Day is over (Time out or Clue collected) -> Advance to next day safely
+            if (_canExitDay)
             {
-                playerMovement.SetPlayerState(false); // Hide and freeze player
-            }
+                if (_hasTransitionedToEndDay) return; // Prevent double-triggering in the same frame
+                _hasTransitionedToEndDay = true;
 
-            Debug.Log("Player passed through the right door. Transitioning...");
-            
+                playerMovement.SetPlayerState(false); // Hide and freeze player
+                Debug.Log("Player passed through the unlocked right door. Advancing current day...");
+                
+                EventManager.OnDayFailed?.Invoke(); 
+            }
+            // Scenario B: Day is active -> Seamlessly loop the player back to the left door
+            else
+            {
+                if (leftDoorSpawnPoint != null)
+                {
+                    playerMovement.TeleportTo(leftDoorSpawnPoint.position);
+                }
+                else
+                {
+                    Debug.LogError("RoomTransitionManager: Left Door Spawn Point is missing in Inspector!");
+                }
+            }
         }
     }
 }
