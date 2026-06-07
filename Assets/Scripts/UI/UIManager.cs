@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems; // Required for keyboard UI navigation focus
 using GeneralScripts;
 
 public class UIManager : MonoBehaviour
@@ -17,6 +18,12 @@ public class UIManager : MonoBehaviour
     [Header("Game Loop Reference")]
     [Tooltip("Drag your GameManager object (with DaysHandle script) here")]
     [SerializeField] private DaysHandle daysHandle;
+
+    [Header("Keyboard Navigation First Selected Buttons")]
+    [SerializeField] private GameObject mainMenuFirstButton;
+    [SerializeField] private GameObject pauseMenuFirstButton;
+    [SerializeField] private GameObject winMenuFirstButton;
+    [SerializeField] private GameObject loseMenuFirstButton;
 
     private bool _isGamePlaying = false;
 
@@ -69,6 +76,8 @@ public class UIManager : MonoBehaviour
         losePanel.TogglePanel(false);
 
         if (gameplayUI != null) gameplayUI.SetActive(false);
+
+        SetFocus(mainMenuFirstButton);
     }
 
     private void HandleGameStarted()
@@ -79,7 +88,6 @@ public class UIManager : MonoBehaviour
         mainMenuPanel.TogglePanel(false);
         if (gameplayUI != null) gameplayUI.SetActive(true);
 
-        // FORCE RESET: Tell DaysHandle to reset clues/days and launch Day 1 again!
         if (daysHandle != null)
         {
             daysHandle.ResetAndStartGame();
@@ -94,6 +102,8 @@ public class UIManager : MonoBehaviour
     {
         Time.timeScale = 0f; 
         pauseMenuPanel.TogglePanel(true);
+        
+        SetFocus(pauseMenuFirstButton);
     }
 
     private void HandleGameResumed()
@@ -107,6 +117,8 @@ public class UIManager : MonoBehaviour
         _isGamePlaying = false;
         Time.timeScale = 0f;
         winPanel.TogglePanel(true);
+
+        SetFocus(winMenuFirstButton);
     }
 
     private void HandleGameOver()
@@ -114,5 +126,15 @@ public class UIManager : MonoBehaviour
         _isGamePlaying = false;
         Time.timeScale = 0f;
         losePanel.TogglePanel(true);
+
+        SetFocus(loseMenuFirstButton);
+    }
+
+    private void SetFocus(GameObject buttonToSelect)
+    {
+        if (EventSystem.current != null && buttonToSelect != null)
+        {
+            EventSystem.current.SetSelectedGameObject(buttonToSelect);
+        }
     }
 }
