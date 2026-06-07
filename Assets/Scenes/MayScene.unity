@@ -1483,8 +1483,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e8eb0e09efdc574e91412a808e1fe89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.EnemySpawner
-  minSpawnDelay: 1
-  maxSpawnDelay: 2
+  minSpawnDelay: 4
+  maxSpawnDelay: 7
+  targetSpawnChance: 0.4
   startPoint: {fileID: 1871584680}
   exitPoint: {fileID: 1999913300}
   patrolPoints:
@@ -1942,7 +1943,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   dayConfigs:
-  - totalDayTime: 30
+  - totalDayTime: 120
     requiredListeningTime: 5
     maxContinuousListenTime: 3
     cooldownRate: 0.5
@@ -1951,7 +1952,7 @@ MonoBehaviour:
     reactionTime: 2
     lookingTime: 2
     mistakeGracePeriod: 1
-  - totalDayTime: 30
+  - totalDayTime: 120
     requiredListeningTime: 5
     maxContinuousListenTime: 3
     cooldownRate: 0.5

@@ -175,8 +175,8 @@ MonoBehaviour:
   regularEnemyColor: {r: 1, g: 1, b: 1, a: 1}
   targetEnemyColor: {r: 1, g: 0, b: 1, a: 1}
   moveSpeed: 3
-  minTalkTime: 4
-  maxTalkTime: 8
+  minTalkTime: 3
+  maxTalkTime: 4
 --- !u!114 &-6318588557478442101
 MonoBehaviour:
   m_ObjectHideFlags: 0
