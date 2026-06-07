@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Enemy
 {
-    public class AliensResetter : MonoBehaviour
+    public class AliensRemove : MonoBehaviour
     {
         private void OnEnable()
         {
