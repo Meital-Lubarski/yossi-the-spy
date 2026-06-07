@@ -6,7 +6,7 @@ using Random = UnityEngine.Random;
 
 namespace Enemy
 {
-    public class EnemyPrefub : MonoBehaviour, IPoolable
+    public class Alien : MonoBehaviour, IPoolable
     {
         private enum EnemyState
         {
@@ -31,43 +31,63 @@ namespace Enemy
         [SerializeField] private float minTalkTime = 2f;
         [SerializeField] private float maxTalkTime = 5f;
 
+        public bool IsTarget { get; private set; }
+        
         private EnemyState _currentState;
         
         // Navigation Variables
+        private AlienSpawner _spawner;
+        private Transform _currentWaypoint;
         private Vector3 _currentDestination;
         private Transform _exitPoint;
-        private List<Transform> _patrolPoints;
         
         // Timers & Logic
         private float _leaveTimer;
         private float _talkTimer;
-        private bool _isTarget;
-        private Action<EnemyPrefub> _onReturnToPool;
+        private Action<Alien> _onReturnToPool;
 
         public void Reset()
         {
             _leaveTimer = 0f;
             _talkTimer = 0f;
             _currentState = EnemyState.MovingToWaypoint;
+            
+            if (_currentWaypoint != null && _spawner != null)
+            {
+                _spawner.ReleaseWaypoint(_currentWaypoint);
+                _currentWaypoint = null;
+            }
         }
 
-        public void Initialize(bool isTarget, DayConfig dayConfig, Transform startPoint, Transform exitPoint, List<Transform> patrolPoints, Action<EnemyPrefub> onReturnCallback)
+        public void Initialize(bool isTarget, DayConfig dayConfig, Transform startPoint, Transform exitPoint, AlienSpawner spawner, Action<Alien> onReturnCallback)
         {
-            _isTarget = isTarget;
+            Reset();
+                
+            IsTarget = isTarget;
             _exitPoint = exitPoint;
-            _patrolPoints = patrolPoints;
+            _spawner = spawner;
             _onReturnToPool = onReturnCallback;
 
             transform.position = startPoint.position;
-
-            if (listenZone != null) listenZone.gameObject.SetActive(isTarget);
+            gameObject.SetActive(true);
+            
+            if (listenZone != null) 
+            {
+                Collider2D zoneCollider = listenZone.GetComponent<Collider2D>();
+                if (zoneCollider != null)
+                {
+                    zoneCollider.enabled = isTarget;
+                }
+                listenZone.enabled = isTarget;
+            }
+            
             if (suspicionTest != null) suspicionTest.enabled = isTarget;
 
-            if (_isTarget)
+            if (IsTarget)
             {
                 spriteRenderer.color = targetEnemyColor;
-                float bufferTime = 15f; 
-                _leaveTimer = dayConfig.requiredListeningTime + bufferTime;
+                // Target stays infinitely until the player finishes listening or the day ends!
+                _leaveTimer = Mathf.Infinity;
             }
             else
             {
@@ -75,7 +95,7 @@ namespace Enemy
                 _leaveTimer = Random.Range(10f, 25f); 
             }
 
-            PickRandomDestination();
+            PickNextDestination();
         }
 
         private void Update()
@@ -113,7 +133,7 @@ namespace Enemy
                     _talkTimer -= Time.deltaTime;
                     if (_talkTimer <= 0)
                     {
-                        PickRandomDestination();
+                        PickNextDestination();
                         _currentState = EnemyState.MovingToWaypoint;
                     }
                     break;
@@ -146,12 +166,44 @@ namespace Enemy
             EventManager.OnEnemyStartedTalking?.Invoke(this.transform);
         }
 
-        private void PickRandomDestination()
+        private void PickNextDestination()
         {
-            if (_patrolPoints == null || _patrolPoints.Count == 0) return;
+            Transform oldWaypoint = _currentWaypoint;
+
+            // Release the point we are currently standing on so others can use it
+            if (_currentWaypoint != null)
+            {
+                _spawner.ReleaseWaypoint(_currentWaypoint);
+                _currentWaypoint = null;
+            }
+
+            // Ask the spawner for a free point, ignoring the one we just stood on
+            Transform newWaypoint = _spawner.GetFreeWaypoint(oldWaypoint);
             
-            int randomIndex = Random.Range(0, _patrolPoints.Count);
-            _currentDestination = _patrolPoints[randomIndex].position;
+            if (newWaypoint != null)
+            {
+                _currentState = EnemyState.MovingToWaypoint;
+                _currentWaypoint = newWaypoint;
+                _spawner.ClaimWaypoint(_currentWaypoint);
+                _currentDestination = _currentWaypoint.position;
+            }
+            else
+            {
+                // If there are literally no free points in the room, just exit early
+                StartExiting();
+            }
+        }
+        private void StartExiting()
+        {
+            _currentState = EnemyState.Exiting;
+            _currentDestination = _exitPoint.position;
+            
+            // Release waypoint immediately so another enemy can take it while this one walks out
+            if (_currentWaypoint != null)
+            {
+                _spawner.ReleaseWaypoint(_currentWaypoint);
+                _currentWaypoint = null;
+            }
         }
     }
 }
