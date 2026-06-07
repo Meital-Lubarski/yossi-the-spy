@@ -390,9 +390,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
-  scaleSpeed: 1.5
-  minScale: 0.5
-  maxScale: 1.5
 --- !u!114 &122082459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1923,8 +1920,9 @@ GameObject:
   m_Component:
   - component: {fileID: 2135776032}
   - component: {fileID: 2135776031}
+  - component: {fileID: 2135776033}
   m_Layer: 0
-  m_Name: DayHandle
+  m_Name: GameManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2012,6 +2010,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2135776033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2135776030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c8bc481a17ada4ea6d7d34e6792b88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy.AliensResetter
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
