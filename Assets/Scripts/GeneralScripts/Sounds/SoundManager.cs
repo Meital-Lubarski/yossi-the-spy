@@ -1,4 +1,5 @@
 using System.Collections;
+using Character;
 using DG.Tweening;
 using UnityEngine;
 using GeneralScripts;
