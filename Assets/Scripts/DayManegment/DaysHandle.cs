@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class DaysHandle : MonoBehaviour
 {
+    public static int CluesNumber { get; private set; }
+
     [SerializeField] private DayConfig[] dayConfigs;
 
     private int _cluesCollected = 0;
@@ -35,7 +37,7 @@ public class DaysHandle : MonoBehaviour
     {
         _cluesCollected = 0;
         _currentDay = 1;
-        
+        CluesNumber = _cluesCollected;
         Debug.Log("DaysHandle: Game Reset requested by UI.");
         StartNewDay();
     }
@@ -61,6 +63,7 @@ public class DaysHandle : MonoBehaviour
     private void HandleClueCollected()
     {
         _cluesCollected++;
+        CluesNumber = _cluesCollected;
         Debug.Log("Clue collected! Total clues: " + _cluesCollected);
 
         _currentDay++;
