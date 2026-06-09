@@ -33,6 +33,9 @@ namespace GeneralScripts
         
         public static Action<Transform> OnEnemyStartedTalking;
         
+        //events for transition between doors
+        public static Action<Transform> OnTeleport;
+        
         // --- UI & Game State Navigation Events ---
         // These are required by UIManager, MainMenuPanel, PauseMenuPanel, and GameOverPanel
         public static Action OnGameStarted;       // Triggered when clicking Start in Main Menu

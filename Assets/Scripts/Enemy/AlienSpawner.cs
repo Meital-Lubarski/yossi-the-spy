@@ -48,6 +48,7 @@ namespace Enemy
             _isSpawningActive = true;
             _targetSpawnedToday = false;
             _occupiedWaypoints.Clear();
+            _isTargetActive = false;
             
             SetNextSpawnTimer();
         }

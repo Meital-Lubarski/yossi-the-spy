@@ -11,9 +11,12 @@ namespace UI
         [SerializeField] private GameObject transitionPanel;
         [SerializeField] private TextMeshProUGUI titleText;
         [SerializeField] private Button continueButton;
+        [SerializeField] private Image clueImage;
+        [SerializeField] private Sprite[] clueSprites;
 
         private void OnEnable()
         {
+            clueImage.enabled = false;
             // Listen for all end-of-day scenarios
             EventManager.OnListenComplete += HandleDayWon;
             EventManager.OnCleanerCaught += HandleCaught;
@@ -38,21 +41,32 @@ namespace UI
 
         private void HandleDayWon()
         {
-            ShowPanel("Clue Collected!\nGreat job listening.");
+            ShowPanel("Clue Collected:", true);
+            Debug.Log("Clue number " + DaysHandle.CluesNumber);
+
+            if (DaysHandle.CluesNumber - 1 > clueSprites.Length)
+            {
+                Debug.Log("Need to add another clue image");
+            }
+            else
+            {
+                clueImage.sprite = clueSprites[DaysHandle.CluesNumber];
+            }
         }
 
         private void HandleCaught()
         {
-            ShowPanel("You Were Caught!\nBe more careful.");
+            ShowPanel("You Were Caught!\nBe more careful.", false);
         }
 
         private void HandleTimeOut()
         {
-            ShowPanel("Shift Ended!\nYou didn't find anything.");
+            ShowPanel("Shift Ended!\nYou didn't find anything.", false);
         }
 
-        private void ShowPanel(string message)
+        private void ShowPanel(string message, bool showClueImage)
         {
+            clueImage.enabled = showClueImage;
             titleText.text = message;
             transitionPanel.SetActive(true);
             
