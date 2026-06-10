@@ -44,6 +44,10 @@ namespace GeneralScripts
         public static Action OnGameWon;           // Triggered on final victory (e.g., 5 clues collected)
         public static Action OnGameOver;          // Triggered on final loss (e.g., max days passed)
         public static Action OnReturnToMainMenu;  // Triggered when returning to the Main Menu
+        
+        //Conversations
+        public static Action<Transform, string> OnAlienStartedTalking;
+        public static Action OnAlienStoppedTalking;
     }
     
 }

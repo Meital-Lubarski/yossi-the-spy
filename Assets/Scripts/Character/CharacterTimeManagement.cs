@@ -59,6 +59,13 @@ namespace Character
         private void HandleStateChange(bool isListening)
         {
             _isListening = isListening;
+            if (_isGameActive &&
+                isListening &&
+                _suspicionState == SuspicionState.Looking)
+            {
+                Debug.Log("Caught Reason: Player listened while enemy was looking!");
+                TriggerCaught();
+            }
         }
 
         private void Update()
