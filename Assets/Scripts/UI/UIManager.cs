@@ -8,8 +8,6 @@ public class UIManager : MonoBehaviour
     [Header("UI Panels Scripts")]
     [SerializeField] private MainMenuPanel mainMenuPanel;
     [SerializeField] private PauseMenuPanel pauseMenuPanel;
-    [SerializeField] private GameOverPanel winPanel;
-    [SerializeField] private GameOverPanel losePanel;
 
     [Header("Gameplay UI Reference")]
     [SerializeField] private GameObject gameplayUI;
@@ -20,8 +18,6 @@ public class UIManager : MonoBehaviour
     [Header("Keyboard Navigation First Selected Buttons")]
     [SerializeField] private GameObject mainMenuFirstButton;
     [SerializeField] private GameObject pauseMenuFirstButton;
-    [SerializeField] private GameObject winMenuFirstButton;
-    [SerializeField] private GameObject loseMenuFirstButton;
 
     private bool _isGamePlaying = false;
 
@@ -30,8 +26,6 @@ public class UIManager : MonoBehaviour
         EventManager.OnGameStarted += HandleGameStarted;
         EventManager.OnGamePaused += HandleGamePaused;
         EventManager.OnGameResumed += HandleGameResumed;
-        EventManager.OnGameWon += HandleGameWon;
-        EventManager.OnGameOver += HandleGameOver;
         EventManager.OnReturnToMainMenu += HandleReturnToMainMenu;
     }
 
@@ -40,8 +34,6 @@ public class UIManager : MonoBehaviour
         EventManager.OnGameStarted -= HandleGameStarted;
         EventManager.OnGamePaused -= HandleGamePaused;
         EventManager.OnGameResumed -= HandleGameResumed;
-        EventManager.OnGameWon -= HandleGameWon;
-        EventManager.OnGameOver -= HandleGameOver;
         EventManager.OnReturnToMainMenu -= HandleReturnToMainMenu;
     }
 
@@ -72,10 +64,9 @@ public class UIManager : MonoBehaviour
 
         mainMenuPanel.TogglePanel(true);
         pauseMenuPanel.TogglePanel(false);
-        winPanel.TogglePanel(false);
-        losePanel.TogglePanel(false);
 
-        if (gameplayUI != null) gameplayUI.SetActive(false);
+        if (gameplayUI != null)
+            gameplayUI.SetActive(false);
 
         SetFocus(mainMenuFirstButton);
     }
@@ -87,10 +78,9 @@ public class UIManager : MonoBehaviour
 
         mainMenuPanel.TogglePanel(false);
         pauseMenuPanel.TogglePanel(false);
-        winPanel.TogglePanel(false);
-        losePanel.TogglePanel(false);
 
-        if (gameplayUI != null) gameplayUI.SetActive(true);
+        if (gameplayUI != null)
+            gameplayUI.SetActive(true);
 
         if (daysHandle != null)
             daysHandle.ResetAndStartGame();
@@ -109,28 +99,6 @@ public class UIManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         pauseMenuPanel.TogglePanel(false);
-    }
-
-    private void HandleGameWon()
-    {
-        _isGamePlaying = false;
-        Time.timeScale = 0f;
-
-        pauseMenuPanel.TogglePanel(false);
-        winPanel.TogglePanel(true);
-
-        SetFocus(winMenuFirstButton);
-    }
-
-    private void HandleGameOver()
-    {
-        _isGamePlaying = false;
-        Time.timeScale = 0f;
-
-        pauseMenuPanel.TogglePanel(false);
-        losePanel.TogglePanel(true);
-
-        SetFocus(loseMenuFirstButton);
     }
 
     private void SetFocus(GameObject buttonToSelect)
