@@ -1,7 +1,7 @@
-namespace GeneralScripts
-{
-    using UnityEngine;
+using UnityEngine;
 
+namespace DayManagement
+{
     [System.Serializable]
     public struct DayConfig
     {

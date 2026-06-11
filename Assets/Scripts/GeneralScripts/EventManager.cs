@@ -1,4 +1,5 @@
 using System;
+using DayManagement;
 using UnityEngine;
 
 namespace GeneralScripts
@@ -41,7 +42,7 @@ namespace GeneralScripts
         public static Action OnGameStarted;       // Triggered when clicking Start in Main Menu
         public static Action OnGamePaused;        // Triggered when entering pause state
         public static Action OnGameResumed;       // Triggered when resuming from pause state
-        public static Action OnGameWon;           // Triggered on final victory (e.g., 5 clues collected)
+        public static Action OnAllCluesCollected; // Triggered on final victory (e.g., 5 clues collected)
         public static Action OnGameOver;          // Triggered on final loss (e.g., max days passed)
         public static Action OnReturnToMainMenu;  // Triggered when returning to the Main Menu
         

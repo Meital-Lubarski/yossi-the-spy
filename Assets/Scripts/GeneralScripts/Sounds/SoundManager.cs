@@ -1,5 +1,6 @@
 using System.Collections;
 using Character;
+using DayManagement;
 using DG.Tweening;
 using UnityEngine;
 using GeneralScripts;
@@ -150,7 +151,7 @@ public class SoundManager : MonoSingleton<SoundManager>
         EventManager.OnGameStarted += TriggerGameplayMusic;
         EventManager.OnGamePaused += HandleGamePaused;
         EventManager.OnGameResumed += HandleGameResumed;
-        EventManager.OnGameWon += TriggerVictoryMusic;
+        EventManager.OnAllCluesCollected += TriggerVictoryMusic;
         EventManager.OnGameOver += TriggerGameOverMusic;
         EventManager.OnReturnToMainMenu += TriggerTitleMusic;
         EventManager.OnListenStateChanged += HandleVacuumVolumeOnListening;
@@ -165,7 +166,7 @@ public class SoundManager : MonoSingleton<SoundManager>
         EventManager.OnGameStarted -= TriggerGameplayMusic;
         EventManager.OnGamePaused -= HandleGamePaused;
         EventManager.OnGameResumed -= HandleGameResumed;
-        EventManager.OnGameWon -= TriggerVictoryMusic;
+        EventManager.OnAllCluesCollected -= TriggerVictoryMusic;
         EventManager.OnGameOver -= TriggerGameOverMusic;
         EventManager.OnReturnToMainMenu -= TriggerTitleMusic;
         EventManager.OnListenStateChanged -= HandleVacuumVolumeOnListening;

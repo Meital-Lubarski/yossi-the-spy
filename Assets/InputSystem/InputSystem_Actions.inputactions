@@ -502,7 +502,7 @@
                     "name": "Cancel",
                     "type": "Button",
                     "id": "15cef263-9014-4fd5-94d9-4e4a6234a6ef",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -1015,6 +1015,34 @@
                     "processors": "",
                     "groups": "",
                     "action": "Listen",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "RoomToBoard",
+            "id": "c3dc0c87-b9e5-46fb-88ef-f8cadea29051",
+            "actions": [
+                {
+                    "name": "MoveToBoard",
+                    "type": "Button",
+                    "id": "e7dc115a-102e-48a2-a96c-e77a333bc1f3",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "ddd8d59b-9692-43b3-a4a0-01656230b4c0",
+                    "path": "<Keyboard>/c",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MoveToBoard",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
