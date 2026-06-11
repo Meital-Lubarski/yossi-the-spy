@@ -1,3 +1,4 @@
+using DayManagement;
 using GeneralScripts;
 using TMPro;
 using UnityEngine;
@@ -10,7 +11,6 @@ namespace UI
         [Header("UI References")]
         [SerializeField] private GameObject transitionPanel;
         [SerializeField] private TextMeshProUGUI titleText;
-        [SerializeField] private Button continueButton;
         [SerializeField] private Image clueImage;
         [SerializeField] private Sprite[] clueSprites;
 
@@ -21,8 +21,6 @@ namespace UI
             EventManager.OnListenComplete += HandleDayWon;
             EventManager.OnCleanerCaught += HandleCaught;
             EventManager.OnDayFailed += HandleTimeOut;
-            
-            continueButton.onClick.AddListener(ContinueToNextDay);
         }
 
         private void OnDisable()
@@ -30,8 +28,6 @@ namespace UI
             EventManager.OnListenComplete -= HandleDayWon;
             EventManager.OnCleanerCaught -= HandleCaught;
             EventManager.OnDayFailed -= HandleTimeOut;
-            
-            continueButton.onClick.RemoveListener(ContinueToNextDay);
         }
 
         private void Start()
