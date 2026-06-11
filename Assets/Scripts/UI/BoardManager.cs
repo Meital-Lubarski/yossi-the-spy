@@ -9,7 +9,8 @@ public class BoardManager : MonoBehaviour
 
     private void Start()
     {
-        ShowBoard(0);
+        currentClues = DaysHandle.CluesNumber;
+        ShowBoard(currentClues);
     }
 
     private void Update()
@@ -31,7 +32,7 @@ public class BoardManager : MonoBehaviour
             }
         }
 
-        // Cheat: reset board
+        // Cheat: reset board visually
         if (Keyboard.current.rKey.wasPressedThisFrame)
         {
             currentClues = 0;

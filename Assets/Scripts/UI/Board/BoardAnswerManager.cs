@@ -35,6 +35,26 @@ public class BoardAnswerManager : MonoBehaviour
 
     private int suspectedRow = -1;
 
+    private static int[] savedDropdownValues;
+
+    private void Start()
+    {
+        RestoreDropdownValues();
+
+        foreach (TMP_Dropdown dropdown in allDropdowns)
+        {
+            dropdown.onValueChanged.AddListener(_ => SaveDropdownValues());
+        }
+    }
+
+    private void OnDestroy()
+    {
+        foreach (TMP_Dropdown dropdown in allDropdowns)
+        {
+            dropdown.onValueChanged.RemoveAllListeners();
+        }
+    }
+
     public void CheckBoard()
     {
         if (!IsBoardComplete())
@@ -100,6 +120,27 @@ public class BoardAnswerManager : MonoBehaviour
         foreach (TMP_Dropdown dropdown in allDropdowns)
         {
             dropdown.interactable = interactable;
+        }
+    }
+
+    private void SaveDropdownValues()
+    {
+        savedDropdownValues = new int[allDropdowns.Length];
+
+        for (int i = 0; i < allDropdowns.Length; i++)
+        {
+            savedDropdownValues[i] = allDropdowns[i].value;
+        }
+    }
+
+    private void RestoreDropdownValues()
+    {
+        if (savedDropdownValues == null)
+            return;
+
+        for (int i = 0; i < allDropdowns.Length; i++)
+        {
+            allDropdowns[i].SetValueWithoutNotify(savedDropdownValues[i]);
         }
     }
 
