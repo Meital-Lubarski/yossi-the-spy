@@ -1,23 +1,36 @@
-using UnityEngine;
-using UnityEngine.UI;
 using GeneralScripts;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
-public class PauseButton : MonoBehaviour
+namespace UI
 {
-    [SerializeField] private Button pauseButton;
-
-    private void OnEnable()
+    public class PauseButton : MonoBehaviour
     {
-        pauseButton.onClick.AddListener(PauseGame);
-    }
+        [SerializeField] private Button pauseButton;
+        [SerializeField] private InputAction pauseKey;
 
-    private void OnDisable()
-    {
-        pauseButton.onClick.RemoveListener(PauseGame);
-    }
+        private void OnEnable()
+        {
+            pauseButton.onClick.AddListener(PauseGame);
+            pauseKey.Enable();
+            pauseKey.performed += PauseGame;
+        }
 
-    private void PauseGame()
-    {
-        EventManager.OnGamePaused?.Invoke();
+        private void PauseGame(InputAction.CallbackContext obj)
+        {
+            PauseGame();
+        }
+
+        private void OnDisable()
+        {
+            pauseButton.onClick.RemoveListener(PauseGame);
+            pauseKey.performed += PauseGame;
+        }
+
+        private void PauseGame()
+        {
+            EventManager.OnGamePaused?.Invoke();
+        }
     }
 }
