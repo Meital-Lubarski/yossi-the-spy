@@ -33,7 +33,7 @@ namespace UI.Days
         {
             if (dayCounterText != null)
             {
-                dayCounterText.text = "Day: " + DayState.currentDayNumber;
+                dayCounterText.text = " " + DayState.currentDayNumber;
             }
         }
     }

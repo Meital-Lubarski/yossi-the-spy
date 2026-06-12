@@ -4,12 +4,14 @@ using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 using GeneralScripts;
 using UI;
+using UnityEngine.SceneManagement;
 
 public class UIManager : MonoBehaviour
 {
     [Header("UI Panels Scripts")]
     [SerializeField] private MainMenuPanel mainMenuPanel;
     [SerializeField] private PauseMenuPanel pauseMenuPanel;
+    [SerializeField] private string mainMenuSceneName = "MainMenuScene";
 
     [Header("Gameplay UI Reference")]
     [SerializeField] private GameObject gameplayUI;
@@ -31,6 +33,13 @@ public class UIManager : MonoBehaviour
         EventManager.OnReturnToMainMenu += HandleReturnToMainMenu;
     }
 
+    private void HandleReturnToMainMenu()
+    {
+        //This is not best practice and should add this to event
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(mainMenuSceneName);
+    }
+
     private void OnDisable()
     {
         EventManager.OnGameStarted -= HandleGameStarted;
@@ -48,7 +57,7 @@ public class UIManager : MonoBehaviour
         }
         else
         {
-            HandleReturnToMainMenu();
+            HandleStartPanel();
         }
     }
 
@@ -67,7 +76,7 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    private void HandleReturnToMainMenu()
+    private void HandleStartPanel()
     {
         _isGamePlaying = false;
         Time.timeScale = 0f;
@@ -81,6 +90,7 @@ public class UIManager : MonoBehaviour
         SetFocus(mainMenuFirstButton);
     }
 
+    
     private void HandleGameStarted()
     {
         if (_isGamePlaying) return;
