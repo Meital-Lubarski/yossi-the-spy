@@ -1,8 +1,14 @@
 namespace DayManagement
 {
-    //TODO: give this static script the needed values to save the scene status in order to continue it from the previous point  
     public class DayState
     {
-        public static int currentDayNumber;
+        public static int currentDayNumber = 1;
+        public static int cluesCollected = 0;
+        
+        public static void ResetState()
+        {
+            currentDayNumber = 1;
+            cluesCollected = 0;
+        }
     }
 }

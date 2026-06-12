@@ -21,6 +21,7 @@ namespace GeneralScripts
         }
         private void MoveToSceneAction(InputAction.CallbackContext obj)
         {
+            Time.timeScale = 1f;
             SceneManager.LoadScene(sceneToMove);
         }
 

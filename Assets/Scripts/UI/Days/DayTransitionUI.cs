@@ -17,7 +17,6 @@ namespace UI
         private void OnEnable()
         {
             clueImage.enabled = false;
-            // Listen for all end-of-day scenarios
             EventManager.OnListenComplete += HandleDayWon;
             EventManager.OnCleanerCaught += HandleCaught;
             EventManager.OnDayFailed += HandleTimeOut;
@@ -38,15 +37,11 @@ namespace UI
         private void HandleDayWon()
         {
             ShowPanel("Clue Collected:", true);
-            Debug.Log("Clue number " + DaysHandle.CluesNumber);
 
-            if (DaysHandle.CluesNumber - 1 > clueSprites.Length)
+            int spriteIndex = DaysHandle.CluesNumber - 1;
+            if (spriteIndex >= 0 && spriteIndex < clueSprites.Length)
             {
-                Debug.Log("Need to add another clue image");
-            }
-            else
-            {
-                clueImage.sprite = clueSprites[DaysHandle.CluesNumber];
+                clueImage.sprite = clueSprites[spriteIndex];
             }
         }
 
@@ -65,18 +60,15 @@ namespace UI
             clueImage.enabled = showClueImage;
             titleText.text = message;
             transitionPanel.SetActive(true);
-            
-            // Pause the game so the new day (which DaysHandle already started in the background) 
-            // doesn't immediately play out while the panel is open.
             Time.timeScale = 0f; 
         }
-
-        private void ContinueToNextDay()
+        
+        //option to continue without moving between scenes (not in use right now)
+        public void ContinueToNextDay()
         {
             transitionPanel.SetActive(false);
-
-            // Unpause to let the new day begin
             Time.timeScale = 1f;
+            EventManager.OnNextDayRequested?.Invoke();
         }
     }
 }
