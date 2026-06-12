@@ -47,6 +47,7 @@ namespace GeneralScripts
         public static Action OnReturnToMainMenu;  // Triggered when returning to the Main Menu
         public static Action OnNextDayRequested;
         
+        public static Action ResetGame;
         //Conversations
         public static Action<Transform, string> OnAlienStartedTalking;
         public static Action OnAlienStoppedTalking;

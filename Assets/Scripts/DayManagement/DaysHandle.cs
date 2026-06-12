@@ -8,7 +8,8 @@ namespace DayManagement
         public static int CluesNumber { get; private set; }
 
         [SerializeField] private DayConfig[] dayConfigs;
-
+        [SerializeField] private int clueNeeded = 5;
+        
         private int _cluesCollected = 0;
         private int _currentDay = 1;
     
@@ -71,7 +72,7 @@ namespace DayManagement
             CluesNumber = _cluesCollected;
             Debug.Log("Clue collected! Total clues: " + _cluesCollected);
             
-            if (_cluesCollected >= 5)
+            if (_cluesCollected >= clueNeeded)
             {
                 Debug.Log("All clues collected! Player can solve the puzzle.");
                 EventManager.OnAllCluesCollected?.Invoke();

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -154,4 +155,9 @@ public class BoardAnswerManager : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(selectedObject);
         }
     }
+    public static void ResetBoard()
+    {
+        savedDropdownValues = null;
+    }
+    
 }

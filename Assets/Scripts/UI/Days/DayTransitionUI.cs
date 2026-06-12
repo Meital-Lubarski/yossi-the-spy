@@ -41,7 +41,7 @@ namespace UI
             int spriteIndex = DaysHandle.CluesNumber - 1;
             if (spriteIndex >= 0 && spriteIndex < clueSprites.Length)
             {
-                clueImage.sprite = clueSprites[spriteIndex];
+                clueImage.sprite = clueSprites[spriteIndex +1];
             }
         }
 
