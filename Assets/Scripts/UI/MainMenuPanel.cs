@@ -1,29 +1,34 @@
-using UnityEngine;
-using UnityEngine.UI;
 using GeneralScripts;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class MainMenuPanel : MonoBehaviour
+namespace UI
 {
-    [SerializeField] private GameObject panelObject;
-    [SerializeField] private Button startButton;
-
-    private void OnEnable()
+    public class MainMenuPanel : MonoBehaviour
     {
-        startButton.onClick.AddListener(StartGame);
-    }
+        [SerializeField] private GameObject panelObject;
+        [SerializeField] private InputAction gameStartButton;
 
-    private void OnDisable()
-    {
-        startButton.onClick.RemoveListener(StartGame);
-    }
+        private void OnEnable()
+        {
+            gameStartButton.Enable();
+            gameStartButton.performed += StartGame;
+        }
 
-    public void TogglePanel(bool active)
-    {
-        panelObject.SetActive(active);
-    }
+        private void OnDisable()
+        {
+            gameStartButton.performed -= StartGame;
+            gameStartButton.Disable();
+        }
 
-    private void StartGame()
-    {
-        EventManager.OnGameStarted?.Invoke();
+        public void TogglePanel(bool active)
+        {
+            panelObject.SetActive(active);
+        }
+
+        private void StartGame(InputAction.CallbackContext callbackContext)
+        {
+            EventManager.OnGameStarted?.Invoke();
+        }
     }
 }

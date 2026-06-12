@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 using GeneralScripts;
+using UI;
 
 public class UIManager : MonoBehaviour
 {
