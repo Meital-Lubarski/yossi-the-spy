@@ -8,12 +8,17 @@ namespace DayManagement
         public static int CluesNumber { get; private set; }
 
         [SerializeField] private DayConfig[] dayConfigs;
-
+        [SerializeField] private int clueNeeded = 5;
+        
         private int _cluesCollected = 0;
         private int _currentDay = 1;
     
         private void Start()
         {
+            _currentDay = DayState.currentDayNumber;
+            _cluesCollected = DayState.cluesCollected;
+            CluesNumber = _cluesCollected;
+            
             StartNewDay();
         }
 
@@ -23,6 +28,7 @@ namespace DayManagement
             EventManager.OnListenComplete += HandleClueCollected;
             EventManager.OnCleanerCaught += HandleCaught;
             EventManager.OnDayFailed += HandleDayFailed;
+            EventManager.OnNextDayRequested += StartNewDay;
         }
 
         private void OnDisable()
@@ -31,30 +37,26 @@ namespace DayManagement
             EventManager.OnListenComplete -= HandleClueCollected;
             EventManager.OnCleanerCaught -= HandleCaught;
             EventManager.OnDayFailed -= HandleDayFailed;
+            EventManager.OnNextDayRequested -= StartNewDay;
         }
     
         public void ResetAndStartGame()
         {
-            _cluesCollected = 0;
-            _currentDay = 1;
+            DayState.ResetState();
+            
+            _cluesCollected = DayState.cluesCollected;
+            _currentDay = DayState.currentDayNumber;
             CluesNumber = _cluesCollected;
+            
             Debug.Log("DaysHandle: Game Reset requested by UI.");
             StartNewDay();
         }
 
         private void StartNewDay()
         {
-            if (dayConfigs == null || dayConfigs.Length == 0)
-            {
-                Debug.LogError("DaysHandle: Day Configs array is empty! Please assign configs in the Inspector.");
-                return;
-            }
+            if (dayConfigs == null || dayConfigs.Length == 0) return;
 
-            if (_currentDay - 1 >= dayConfigs.Length)
-            {
-                Debug.LogError($"DaysHandle: Trying to access day index {_currentDay - 1} but max config length is {dayConfigs.Length}!");
-                return;
-            }
+            if (_currentDay - 1 >= dayConfigs.Length) return;
 
             Debug.Log("Day " + _currentDay + " started");
             EventManager.OnDayStarted?.Invoke(dayConfigs[_currentDay - 1]);
@@ -63,19 +65,18 @@ namespace DayManagement
         private void HandleClueCollected()
         {
             _cluesCollected++;
+            _currentDay++;
+            
+            DayState.cluesCollected = _cluesCollected;
+            DayState.currentDayNumber = _currentDay;
             CluesNumber = _cluesCollected;
             Debug.Log("Clue collected! Total clues: " + _cluesCollected);
-
-            _currentDay++;
-
-            if (_cluesCollected >= 5)
+            
+            if (_cluesCollected >= clueNeeded)
             {
                 Debug.Log("All clues collected! Player can solve the puzzle.");
-                EventManager.OnAllCluesCollected?.Invoke(); // Open the Victory screen
-                return;
+                EventManager.OnAllCluesCollected?.Invoke();
             }
-
-            StartNewDay();
         }
 
         private void HandleCaught()
@@ -93,14 +94,13 @@ namespace DayManagement
         private void MoveOnToNextDay()
         {
             _currentDay++;
+            DayState.currentDayNumber = _currentDay;
+            
             if (_currentDay > dayConfigs.Length)
             {
-                Debug.Log("You got passed maximum days and lost!"); 
                 EventManager.OnPassMaxDays?.Invoke();
-                EventManager.OnGameOver?.Invoke(); // Open the Game Over/Loss screen
-                return;
+                EventManager.OnGameOver?.Invoke(); 
             }
-            StartNewDay();
         }
     }
 }
