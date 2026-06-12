@@ -41,7 +41,15 @@ public class UIManager : MonoBehaviour
 
     private void Start()
     {
-        HandleReturnToMainMenu();
+        if (DayState.isReturningToGame)
+        {
+            DayState.isReturningToGame = false;
+            HandleContinueGame();
+        }
+        else
+        {
+            HandleReturnToMainMenu();
+        }
     }
 
     private void Update()
@@ -75,6 +83,8 @@ public class UIManager : MonoBehaviour
 
     private void HandleGameStarted()
     {
+        if (_isGamePlaying) return;
+
         _isGamePlaying = true;
         Time.timeScale = 1f;
 
@@ -88,6 +98,18 @@ public class UIManager : MonoBehaviour
             daysHandle.ResetAndStartGame();
         else
             Debug.LogWarning("UIManager: DaysHandle reference is missing in the Inspector!");
+    }
+
+    private void HandleContinueGame()
+    {
+        _isGamePlaying = true;
+        Time.timeScale = 1f;
+
+        mainMenuPanel.TogglePanel(false);
+        pauseMenuPanel.TogglePanel(false);
+
+        if (gameplayUI != null)
+            gameplayUI.SetActive(true);
     }
 
     private void HandleGamePaused()

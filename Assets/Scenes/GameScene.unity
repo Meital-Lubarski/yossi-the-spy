@@ -4057,6 +4057,7 @@ MonoBehaviour:
       m_Action: Move To By Button
       m_Flags: 0
     m_Flags: 0
+  returningToGame: 1
 --- !u!1 &1214607243
 GameObject:
   m_ObjectHideFlags: 0
@@ -6196,7 +6197,7 @@ MonoBehaviour:
     lookingTime: 2
     mistakeGracePeriod: 1
   - totalDayTime: 30
-    requiredListeningTime: 5
+    requiredListeningTime: 1
     maxContinuousListenTime: 3
     cooldownRate: 0.5
     minSuspicionInterval: 2
@@ -6205,7 +6206,7 @@ MonoBehaviour:
     lookingTime: 2
     mistakeGracePeriod: 1
   - totalDayTime: 30
-    requiredListeningTime: 5
+    requiredListeningTime: 1
     maxContinuousListenTime: 3
     cooldownRate: 0.5
     minSuspicionInterval: 2
@@ -6214,7 +6215,7 @@ MonoBehaviour:
     lookingTime: 2
     mistakeGracePeriod: 1
   - totalDayTime: 30
-    requiredListeningTime: 5
+    requiredListeningTime: 1
     maxContinuousListenTime: 3
     cooldownRate: 0.5
     minSuspicionInterval: 2
@@ -6223,7 +6224,7 @@ MonoBehaviour:
     lookingTime: 2
     mistakeGracePeriod: 1
   - totalDayTime: 30
-    requiredListeningTime: 5
+    requiredListeningTime: 1
     maxContinuousListenTime: 3
     cooldownRate: 0.5
     minSuspicionInterval: 2
@@ -6232,7 +6233,25 @@ MonoBehaviour:
     lookingTime: 2
     mistakeGracePeriod: 1
   - totalDayTime: 30
-    requiredListeningTime: 5
+    requiredListeningTime: 1
+    maxContinuousListenTime: 3
+    cooldownRate: 0.5
+    minSuspicionInterval: 2
+    maxSuspicionInterval: 4
+    reactionTime: 2
+    lookingTime: 2
+    mistakeGracePeriod: 1
+  - totalDayTime: 30
+    requiredListeningTime: 1
+    maxContinuousListenTime: 3
+    cooldownRate: 0.5
+    minSuspicionInterval: 2
+    maxSuspicionInterval: 4
+    reactionTime: 2
+    lookingTime: 2
+    mistakeGracePeriod: 1
+  - totalDayTime: 30
+    requiredListeningTime: 1
     maxContinuousListenTime: 3
     cooldownRate: 0.5
     minSuspicionInterval: 2
