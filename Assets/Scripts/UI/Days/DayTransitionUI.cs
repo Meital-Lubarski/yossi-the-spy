@@ -16,7 +16,9 @@ namespace UI
 
         private void OnEnable()
         {
-            clueImage.enabled = false;
+            if (clueImage != null)
+                clueImage.enabled = false;
+
             EventManager.OnListenComplete += HandleDayWon;
             EventManager.OnCleanerCaught += HandleCaught;
             EventManager.OnDayFailed += HandleTimeOut;
@@ -31,7 +33,8 @@ namespace UI
 
         private void Start()
         {
-            transitionPanel.SetActive(false);
+            if (transitionPanel != null)
+                transitionPanel.SetActive(false);
         }
 
         private void HandleDayWon()
@@ -39,9 +42,16 @@ namespace UI
             ShowPanel("Clue Collected:", true);
 
             int spriteIndex = DaysHandle.CluesNumber - 1;
+
             if (spriteIndex >= 0 && spriteIndex < clueSprites.Length)
             {
-                clueImage.sprite = clueSprites[spriteIndex +1];
+                clueImage.sprite = clueSprites[spriteIndex + 1];
+                clueImage.enabled = true;
+            }
+            else
+            {
+                clueImage.enabled = false;
+                Debug.LogWarning("No clue sprite for index: " + spriteIndex);
             }
         }
 
@@ -60,10 +70,9 @@ namespace UI
             clueImage.enabled = showClueImage;
             titleText.text = message;
             transitionPanel.SetActive(true);
-            Time.timeScale = 0f; 
+            Time.timeScale = 0f;
         }
-        
-        //option to continue without moving between scenes (not in use right now)
+
         public void ContinueToNextDay()
         {
             transitionPanel.SetActive(false);
