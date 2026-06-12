@@ -269,7 +269,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColor: {r: 0.1, g: 0.1, b: 0.1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -424,7 +424,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &76432025
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1434,10 +1434,8 @@ MonoBehaviour:
   correctHomePlanetRow: 1
   emptyOptionIndex: 0
   earthOptionIndex: 2
-  confirmPanel: {fileID: 695499821}
-  confirmText: {fileID: 51078230}
-  bombButtonText: {fileID: 362955807}
-  bombButtonFirstSelected: {fileID: 76432024}
+  bombPanel: {fileID: 695499821}
+  bombPanelText: {fileID: 51078230}
   winPanel: {fileID: 1169003632}
   losePanel: {fileID: 849092590}
 --- !u!4 &159884846
@@ -5756,7 +5754,7 @@ RectTransform:
   m_GameObject: {fileID: 695499821}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.9, y: 0.8, z: 1}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 51078228}
@@ -5764,11 +5762,11 @@ RectTransform:
   - {fileID: 1496430182}
   m_Father: {fileID: 1011260962}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 30, y: 0}
+  m_SizeDelta: {x: 924, y: 520}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &695499823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9620,7 +9618,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardEndPanel
   panelObject: {fileID: 1169003627}
-  mainMenuButton: {fileID: 0}
+  mainMenuButton: {fileID: 528918780}
   mainMenuSceneName: MainMenuScene
 --- !u!1 &1174610913
 GameObject:
@@ -11494,7 +11492,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1496430182
 RectTransform:
   m_ObjectHideFlags: 0

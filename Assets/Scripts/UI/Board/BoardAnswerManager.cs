@@ -1,8 +1,5 @@
-using System;
-using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 public class BoardAnswerManager : MonoBehaviour
 {
@@ -24,17 +21,16 @@ public class BoardAnswerManager : MonoBehaviour
     [Header("Earth Option")]
     [SerializeField] private int earthOptionIndex = 3;
 
-    [Header("Confirmation Panel")]
-    [SerializeField] private GameObject confirmPanel;
-    [SerializeField] private TextMeshProUGUI confirmText;
-    [SerializeField] private TextMeshProUGUI bombButtonText;
-    [SerializeField] private GameObject bombButtonFirstSelected;
+    [Header("Small Bomb Panel")]
+    [SerializeField] private GameObject bombPanel;
+    [SerializeField] private TextMeshProUGUI bombPanelText;
 
     [Header("Result Panels")]
     [SerializeField] private BoardEndPanel winPanel;
     [SerializeField] private BoardEndPanel losePanel;
 
     private int suspectedRow = -1;
+    private bool canBomb = false;
 
     private static int[] savedDropdownValues;
 
@@ -42,9 +38,30 @@ public class BoardAnswerManager : MonoBehaviour
     {
         RestoreDropdownValues();
 
+        if (bombPanel != null)
+            bombPanel.SetActive(false);
+
         foreach (TMP_Dropdown dropdown in allDropdowns)
         {
-            dropdown.onValueChanged.AddListener(_ => SaveDropdownValues());
+            dropdown.onValueChanged.AddListener(_ =>
+            {
+                SaveDropdownValues();
+                CheckBoard();
+            });
+        }
+
+        CheckBoard();
+    }
+
+    private void Update()
+    {
+        if (!canBomb)
+            return;
+
+        if (UnityEngine.InputSystem.Keyboard.current != null &&
+            UnityEngine.InputSystem.Keyboard.current.bKey.wasPressedThisFrame)
+        {
+            BombSelectedPlanet();
         }
     }
 
@@ -59,26 +76,40 @@ public class BoardAnswerManager : MonoBehaviour
     public void CheckBoard()
     {
         if (!IsBoardComplete())
+        {
+            HideBombPanel();
             return;
+        }
 
         suspectedRow = FindRowThatTargetsEarth();
 
         if (suspectedRow == -1)
+        {
+            HideBombPanel();
             return;
+        }
 
         string planetName = homePlanetNames[suspectedRow];
 
-        confirmText.text = $"The alien from planet {planetName} wants to bomb Earth.";
-        bombButtonText.text = $"Bomb planet {planetName}";
+        if (bombPanel != null)
+            bombPanel.SetActive(true);
 
-        confirmPanel.SetActive(true);
-        SetDropdownsInteractable(false);
-        StartCoroutine(SetFocusNextFrame(bombButtonFirstSelected));
+        if (bombPanelText != null)
+        {
+            bombPanelText.text =
+                $"The alien from Planet {planetName} wants to destroy Earth.\n\nPress B to bomb Planet {planetName}.";
+        }
+
+        canBomb = true;
     }
 
-    public void ConfirmBomb()
+    private void BombSelectedPlanet()
     {
-        confirmPanel.SetActive(false);
+        canBomb = false;
+
+        if (bombPanel != null)
+            bombPanel.SetActive(false);
+
         SetDropdownsInteractable(false);
 
         if (suspectedRow == correctHomePlanetRow)
@@ -87,11 +118,13 @@ public class BoardAnswerManager : MonoBehaviour
             losePanel.TogglePanel(true);
     }
 
-    public void CancelBomb()
+    private void HideBombPanel()
     {
-        confirmPanel.SetActive(false);
-        SetDropdownsInteractable(true);
-        StartCoroutine(SetFocusNextFrame(allDropdowns[0].gameObject));
+        canBomb = false;
+        suspectedRow = -1;
+
+        if (bombPanel != null)
+            bombPanel.SetActive(false);
     }
 
     private bool IsBoardComplete()
@@ -145,19 +178,8 @@ public class BoardAnswerManager : MonoBehaviour
         }
     }
 
-    private IEnumerator SetFocusNextFrame(GameObject selectedObject)
-    {
-        yield return null;
-
-        if (EventSystem.current != null && selectedObject != null)
-        {
-            EventSystem.current.SetSelectedGameObject(null);
-            EventSystem.current.SetSelectedGameObject(selectedObject);
-        }
-    }
     public static void ResetBoard()
     {
         savedDropdownValues = null;
     }
-    
 }
