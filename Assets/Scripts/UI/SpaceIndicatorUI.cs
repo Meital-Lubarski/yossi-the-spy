@@ -1,3 +1,4 @@
+using Enemy;
 using GeneralScripts;
 using UnityEngine;
 
@@ -11,7 +12,6 @@ namespace UI
 
         private void Awake()
         {
-            // Ensure it is turned off by default when the game starts
             if (promptVisual != null)
             {
                 promptVisual.SetActive(false);
@@ -20,19 +20,18 @@ namespace UI
 
         private void OnEnable()
         {
-            EventManager.OnListenZoneTriggered += UpdateIndicator;
+            EventManager.OnGroupZoneTriggered += UpdateIndicator;
         }
 
         private void OnDisable()
         {
-            EventManager.OnListenZoneTriggered -= UpdateIndicator;
+            EventManager.OnGroupZoneTriggered -= UpdateIndicator;
         }
 
-        private void UpdateIndicator(bool isInsideZone)
+        private void UpdateIndicator(ListeningGroup group, bool isInsideZone)
         {
             if (promptVisual != null)
             {
-                // Activate the visual prompt if inside the zone, deactivate if outside
                 promptVisual.SetActive(isInsideZone);
             }
         }
