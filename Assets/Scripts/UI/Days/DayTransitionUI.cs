@@ -41,17 +41,16 @@ namespace UI
         {
             ShowPanel("Clue Collected:", true);
 
-            int spriteIndex = DaysHandle.CluesNumber - 1;
+            int spriteIndex = DaysHandle.CluesNumber;
 
             if (spriteIndex >= 0 && spriteIndex < clueSprites.Length)
             {
-                clueImage.sprite = clueSprites[spriteIndex + 1];
+                clueImage.sprite = clueSprites[spriteIndex];
                 clueImage.enabled = true;
             }
             else
             {
                 clueImage.enabled = false;
-                Debug.LogWarning("No clue sprite for index: " + spriteIndex);
             }
         }
 

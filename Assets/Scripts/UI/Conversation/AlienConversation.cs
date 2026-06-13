@@ -23,23 +23,25 @@ namespace Enemy
 
         public void StartConversation()
         {
+            StopConversation();
+            conversationCoroutine = StartCoroutine(PlayConversation());
+        }
+
+        public void StopConversation()
+        {
             if (conversationCoroutine != null)
             {
                 StopCoroutine(conversationCoroutine);
+                conversationCoroutine = null;
             }
 
-            conversationCoroutine = StartCoroutine(PlayConversation());
+            EventManager.OnAlienStoppedTalking?.Invoke();
         }
 
         private IEnumerator PlayConversation()
         {
             foreach (ConversationLine line in lines)
             {
-                if (line.speakerSpeechPoint == null)
-                {
-                    continue;
-                }
-
                 EventManager.OnAlienStartedTalking?.Invoke(
                     line.speakerSpeechPoint,
                     line.text
@@ -48,8 +50,8 @@ namespace Enemy
                 yield return new WaitForSeconds(line.duration);
             }
 
-            EventManager.OnAlienStoppedTalking?.Invoke();
             conversationCoroutine = null;
+            EventManager.OnAlienStoppedTalking?.Invoke();
         }
     }
 }
