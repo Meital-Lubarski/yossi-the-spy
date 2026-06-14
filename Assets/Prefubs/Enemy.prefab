@@ -172,11 +172,18 @@ MonoBehaviour:
   listenZone: {fileID: -6318588557478442101}
   suspicionTest: {fileID: 7948764984627790885}
   spriteRenderer: {fileID: 8765688336911144330}
+  spritePool:
+  - {fileID: -4152017387142239352, guid: e2ed130cc164c3e41b8a503f14cf0c79, type: 3}
+  - {fileID: -3434184250216860557, guid: d56ed638fcc536e48818495c8148073c, type: 3}
+  - {fileID: -1204629266534403844, guid: bb500769ca7f737498742ed1ba6d1e2a, type: 3}
   regularEnemyColor: {r: 1, g: 1, b: 1, a: 1}
   targetEnemyColor: {r: 1, g: 0, b: 1, a: 1}
+  groupAlienColor: {r: 0, g: 1, b: 1, a: 1}
   moveSpeed: 3
   minTalkTime: 3
   maxTalkTime: 4
+  idleSwayRadius: 0.3
+  idleSwaySpeed: 0.5
 --- !u!114 &-6318588557478442101
 MonoBehaviour:
   m_ObjectHideFlags: 0
