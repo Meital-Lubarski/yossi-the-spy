@@ -62,24 +62,16 @@ namespace Enemy
             if (chooseLineByCollectedClues)
             {
                 int clueIndex = Mathf.Clamp(DayState.cluesCollected, 0, lines.Length - 1);
-
-                if (PlayerPrefs.GetInt(gameObject.name + "_LastShownHint", -1) == clueIndex && clueIndex < lines.Length - 1)
-                {
-                    clueIndex++;
-                }
-
-                PlayerPrefs.SetInt(gameObject.name + "_LastShownHint", clueIndex);
-
                 yield return PlayLine(lines[clueIndex]);
             }
             else
             {
-                // Fake conversations: play all lines in order
                 foreach (ConversationLine line in lines)
                 {
                     yield return PlayLine(line);
                 }
             }
+
             conversationCoroutine = null;
             EventManager.OnAlienStoppedTalking?.Invoke();
         }

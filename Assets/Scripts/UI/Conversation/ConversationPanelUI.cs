@@ -1,5 +1,6 @@
 using System.Collections;
 using Character;
+using DayManagement;
 using Enemy;
 using GeneralScripts;
 using TMPro;
@@ -31,6 +32,9 @@ namespace UI.Conversation
 
         private void OnEnable()
         {
+            EventManager.OnGameStarted += HandleGameStarted;
+            EventManager.OnDayStarted += HandleDayStarted;
+
             EventManager.OnListenStateChanged += HandleListenStateChanged;
             EventManager.OnAlienStartedTalking += HandleAlienStartedTalking;
             EventManager.OnAlienStoppedTalking += HandleAlienStoppedTalking;
@@ -39,10 +43,25 @@ namespace UI.Conversation
 
         private void OnDisable()
         {
+            EventManager.OnGameStarted -= HandleGameStarted;
+            EventManager.OnDayStarted -= HandleDayStarted;
+
             EventManager.OnListenStateChanged -= HandleListenStateChanged;
             EventManager.OnAlienStartedTalking -= HandleAlienStartedTalking;
             EventManager.OnAlienStoppedTalking -= HandleAlienStoppedTalking;
             EventManager.OnConfusingHintCompleted -= HandleConfusingCompleted;
+        }
+
+        private void HandleGameStarted()
+        {
+            ShowPanel();
+            ClearText();
+        }
+
+        private void HandleDayStarted(DayConfig dayConfig)
+        {
+            ShowPanel();
+            ClearText();
         }
 
         private void HandleListenStateChanged(bool listening)
@@ -51,7 +70,6 @@ namespace UI.Conversation
 
             if (_isListening)
             {
-                ShowPanel();
                 ClearText();
 
                 AlienConversation conversation = GetActiveConversation();
@@ -71,7 +89,6 @@ namespace UI.Conversation
 
                 StopTyping();
                 ClearText();
-                HidePanel();
             }
         }
 
@@ -89,18 +106,19 @@ namespace UI.Conversation
 
         private AlienConversation GetActiveConversation()
         {
-            if (characterListening == null || characterListening.CurrentGroup == null) return null;
+            if (characterListening == null || characterListening.CurrentGroup == null)
+            {
+                return null;
+            }
+
             return characterListening.CurrentGroup.Conversation;
         }
 
         private void HandleAlienStartedTalking(Transform speakerSpeechPoint, string text)
         {
             if (!_isListening) return;
-
-            ShowPanel();
-
             if (conversationText == null) return;
-            
+
             StopTyping();
             _typingCoroutine = StartCoroutine(TypeText(text));
         }
@@ -109,11 +127,6 @@ namespace UI.Conversation
         {
             StopTyping();
             ClearText();
-
-            if (!_isListening)
-            {
-                HidePanel();
-            }
         }
 
         private IEnumerator TypeText(string fullText)
