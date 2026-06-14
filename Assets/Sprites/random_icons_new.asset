@@ -166,4 +166,5 @@ MonoBehaviour:
     m_ClassDefinitionType: 0
     sprite: {fileID: 2816303382449043302, guid: 30cb4b1f60a2c21428a9c80a88d4f2b0, type: 3}
   spriteInfoList: []
-  fallbackSpriteAssets: []
+  fallbackSpriteAssets:
+  - {fileID: 11400000, guid: 85e8152db5172db4a8a5f0c2920e8ec1, type: 2}

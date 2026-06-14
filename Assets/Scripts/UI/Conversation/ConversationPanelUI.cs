@@ -100,7 +100,7 @@ namespace UI.Conversation
             ShowPanel();
 
             if (conversationText == null) return;
-
+            
             StopTyping();
             _typingCoroutine = StartCoroutine(TypeText(text));
         }
