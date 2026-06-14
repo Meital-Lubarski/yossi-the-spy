@@ -1,3 +1,4 @@
+using System.Collections;
 using DayManagement;
 using Enemy;
 using GeneralScripts;
@@ -17,6 +18,10 @@ namespace Character
 
         [Header("References")]
         [SerializeField] private CharacterListening characterListening;
+
+        [Header("Hint Collected Delay")]
+        [Tooltip("Seconds to pause after collecting a real hint before ending the day")]
+        [SerializeField] private float hintCollectedDelay = 2f;
 
         private DayConfig _currentDayConfig;
 
@@ -153,7 +158,7 @@ namespace Character
             if (_activeListeningGroup != null && _activeListeningGroup.IsRealHint)
             {
                 _isGameActive = false;
-                EventManager.OnListenComplete?.Invoke();
+                StartCoroutine(DelayedHintCollected());
             }
             else
             {
@@ -164,6 +169,12 @@ namespace Character
                 ResetListeningProgress();
                 EventManager.OnConfusingHintCompleted?.Invoke();
             }
+        }
+
+        private IEnumerator DelayedHintCollected()
+        {
+            yield return new WaitForSeconds(hintCollectedDelay);
+            EventManager.OnListenComplete?.Invoke();
         }
 
         private void ResetListeningProgress()
