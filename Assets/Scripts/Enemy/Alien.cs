@@ -13,12 +13,13 @@ namespace Enemy
         {
             MovingToWaypoint,
             Talking,
-            Exiting
+            Exiting,
+            GroupIdle
         }
 
         [Header("Components")]
         [Tooltip("The trigger area for listening")]
-        [SerializeField] private ListenZone listenZone; 
+        [SerializeField] private ListenZone listenZone;
         [Tooltip("The script that handles visual suspicion")]
         [SerializeField] private EnemySuspiciousTest suspicionTest;
         [SerializeField] private SpriteRenderer spriteRenderer;
@@ -26,22 +27,32 @@ namespace Enemy
         [Header("Visuals (Debug)")]
         [SerializeField] private Color regularEnemyColor = Color.white;
         [SerializeField] private Color targetEnemyColor = Color.magenta;
+        [SerializeField] private Color groupAlienColor = Color.cyan;
 
         [Header("Movement Settings")]
         [SerializeField] private float moveSpeed = 3f;
         [SerializeField] private float minTalkTime = 2f;
         [SerializeField] private float maxTalkTime = 5f;
 
+        [Header("Group Idle Settings")]
+        [SerializeField] private float idleSwayRadius = 0.3f;
+        [SerializeField] private float idleSwaySpeed = 0.5f;
+
         public bool IsTarget { get; private set; }
-        
+
         private EnemyState _currentState;
-        
+
         // Navigation Variables
         private AlienSpawner _spawner;
         private Transform _currentWaypoint;
         private Vector3 _currentDestination;
         private Transform _exitPoint;
-        
+
+        // Group Idle Variables
+        private Vector3 _idleCenter;
+        private Vector3 _idleTargetOffset;
+        private float _idleSwayTimer;
+
         // Timers & Logic
         private float _leaveTimer;
         private float _talkTimer;
@@ -52,7 +63,7 @@ namespace Enemy
             _leaveTimer = 0f;
             _talkTimer = 0f;
             _currentState = EnemyState.MovingToWaypoint;
-            
+
             if (_currentWaypoint != null && _spawner != null)
             {
                 _spawner.ReleaseWaypoint(_currentWaypoint);
@@ -63,7 +74,7 @@ namespace Enemy
         public void Initialize(bool isTarget, DayConfig dayConfig, Transform startPoint, Transform exitPoint, AlienSpawner spawner, Action<Alien> onReturnCallback)
         {
             Reset();
-                
+
             IsTarget = isTarget;
             _exitPoint = exitPoint;
             _spawner = spawner;
@@ -71,8 +82,8 @@ namespace Enemy
 
             transform.position = startPoint.position;
             gameObject.SetActive(true);
-            
-            if (listenZone != null) 
+
+            if (listenZone != null)
             {
                 Collider2D zoneCollider = listenZone.GetComponent<Collider2D>();
                 if (zoneCollider != null)
@@ -81,28 +92,84 @@ namespace Enemy
                 }
                 listenZone.enabled = isTarget;
             }
-            
+
             if (suspicionTest != null) suspicionTest.enabled = isTarget;
 
             if (IsTarget)
             {
                 spriteRenderer.color = targetEnemyColor;
-                // Target stays infinitely until the player finishes listening or the day ends!
                 _leaveTimer = Mathf.Infinity;
             }
             else
             {
                 spriteRenderer.color = regularEnemyColor;
-                _leaveTimer = Random.Range(10f, 25f); 
+                _leaveTimer = Random.Range(10f, 25f);
             }
 
             PickNextDestination();
         }
 
+        public void InitializeAsGroupMember(Transform idlePosition)
+        {
+            Reset();
+
+            IsTarget = false;
+            _spawner = null;
+            _onReturnToPool = null;
+            _currentState = EnemyState.GroupIdle;
+
+            transform.position = idlePosition.position;
+            _idleCenter = idlePosition.position;
+            _idleSwayTimer = Random.Range(0f, 10f);
+            PickNewIdleTarget();
+
+            gameObject.SetActive(true);
+
+            if (listenZone != null)
+            {
+                Collider2D zoneCollider = listenZone.GetComponent<Collider2D>();
+                if (zoneCollider != null)
+                {
+                    zoneCollider.enabled = false;
+                }
+                listenZone.enabled = false;
+            }
+
+            if (suspicionTest != null) suspicionTest.enabled = false;
+
+            spriteRenderer.color = groupAlienColor;
+        }
+
         private void Update()
         {
+            if (_currentState == EnemyState.GroupIdle)
+            {
+                HandleGroupIdle();
+                return;
+            }
+
             HandleGlobalTimer();
             HandleStateMachine();
+        }
+
+        private void HandleGroupIdle()
+        {
+            _idleSwayTimer -= Time.deltaTime;
+
+            if (_idleSwayTimer <= 0f)
+            {
+                PickNewIdleTarget();
+            }
+
+            Vector3 targetPosition = _idleCenter + _idleTargetOffset;
+            transform.position = Vector3.MoveTowards(transform.position, targetPosition, idleSwaySpeed * Time.deltaTime);
+        }
+
+        private void PickNewIdleTarget()
+        {
+            Vector2 randomOffset = Random.insideUnitCircle * idleSwayRadius;
+            _idleTargetOffset = new Vector3(randomOffset.x, randomOffset.y, 0f);
+            _idleSwayTimer = Random.Range(1.5f, 3.5f);
         }
 
         private void HandleGlobalTimer()
@@ -110,7 +177,7 @@ namespace Enemy
             if (_currentState == EnemyState.Exiting) return;
 
             _leaveTimer -= Time.deltaTime;
-            
+
             if (_leaveTimer <= 0)
             {
                 _currentState = EnemyState.Exiting;
@@ -163,7 +230,7 @@ namespace Enemy
         {
             _currentState = EnemyState.Talking;
             _talkTimer = Random.Range(minTalkTime, maxTalkTime);
-            
+
             EventManager.OnEnemyStartedTalking?.Invoke(this.transform);
         }
 
@@ -171,16 +238,14 @@ namespace Enemy
         {
             Transform oldWaypoint = _currentWaypoint;
 
-            // Release the point we are currently standing on so others can use it
             if (_currentWaypoint != null)
             {
                 _spawner.ReleaseWaypoint(_currentWaypoint);
                 _currentWaypoint = null;
             }
 
-            // Ask the spawner for a free point, ignoring the one we just stood on
             Transform newWaypoint = _spawner.GetFreeWaypoint(oldWaypoint);
-            
+
             if (newWaypoint != null)
             {
                 _currentState = EnemyState.MovingToWaypoint;
@@ -190,16 +255,15 @@ namespace Enemy
             }
             else
             {
-                // If there are literally no free points in the room, just exit early
                 StartExiting();
             }
         }
+
         private void StartExiting()
         {
             _currentState = EnemyState.Exiting;
             _currentDestination = _exitPoint.position;
-            
-            // Release waypoint immediately so another enemy can take it while this one walks out
+
             if (_currentWaypoint != null)
             {
                 _spawner.ReleaseWaypoint(_currentWaypoint);

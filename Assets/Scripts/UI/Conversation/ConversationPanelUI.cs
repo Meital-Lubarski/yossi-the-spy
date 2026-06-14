@@ -1,4 +1,5 @@
 using System.Collections;
+using Character;
 using Enemy;
 using GeneralScripts;
 using TMPro;
@@ -12,14 +13,15 @@ namespace UI.Conversation
         [SerializeField] private GameObject conversationPanel;
         [SerializeField] private TextMeshProUGUI conversationText;
 
-        [Header("Conversation")]
-        [SerializeField] private AlienConversation alienConversation;
+        [Header("Player Reference")]
+        [SerializeField] private CharacterListening characterListening;
 
         [Header("Typewriter Settings")]
         [SerializeField] private float typingSpeed = 0.02f;
 
-        private bool isListening;
-        private Coroutine typingCoroutine;
+        private bool _isListening;
+        private AlienConversation _activeConversation;
+        private Coroutine _typingCoroutine;
 
         private void Awake()
         {
@@ -32,6 +34,7 @@ namespace UI.Conversation
             EventManager.OnListenStateChanged += HandleListenStateChanged;
             EventManager.OnAlienStartedTalking += HandleAlienStartedTalking;
             EventManager.OnAlienStoppedTalking += HandleAlienStoppedTalking;
+            EventManager.OnConfusingHintCompleted += HandleConfusingCompleted;
         }
 
         private void OnDisable()
@@ -39,31 +42,31 @@ namespace UI.Conversation
             EventManager.OnListenStateChanged -= HandleListenStateChanged;
             EventManager.OnAlienStartedTalking -= HandleAlienStartedTalking;
             EventManager.OnAlienStoppedTalking -= HandleAlienStoppedTalking;
+            EventManager.OnConfusingHintCompleted -= HandleConfusingCompleted;
         }
 
         private void HandleListenStateChanged(bool listening)
         {
-            isListening = listening;
+            _isListening = listening;
 
-            if (isListening)
+            if (_isListening)
             {
                 ShowPanel();
                 ClearText();
 
-                if (alienConversation != null)
+                AlienConversation conversation = GetActiveConversation();
+                if (conversation != null)
                 {
-                    alienConversation.StartConversation();
-                }
-                else
-                {
-                    Debug.LogWarning("AlienConversation is missing.");
+                    _activeConversation = conversation;
+                    _activeConversation.StartConversation();
                 }
             }
             else
             {
-                if (alienConversation != null)
+                if (_activeConversation != null)
                 {
-                    alienConversation.StopConversation();
+                    _activeConversation.StopConversation();
+                    _activeConversation = null;
                 }
 
                 StopTyping();
@@ -72,20 +75,34 @@ namespace UI.Conversation
             }
         }
 
-        private void HandleAlienStartedTalking(Transform speakerSpeechPoint, string text)
+        private void HandleConfusingCompleted()
         {
-            if (!isListening) return;
-
-            ShowPanel();
-
-            if (conversationText == null)
+            if (_activeConversation != null)
             {
-                Debug.LogWarning("ConversationText is missing.");
-                return;
+                _activeConversation.StopConversation();
+                _activeConversation = null;
             }
 
             StopTyping();
-            typingCoroutine = StartCoroutine(TypeText(text));
+            ClearText();
+        }
+
+        private AlienConversation GetActiveConversation()
+        {
+            if (characterListening == null || characterListening.CurrentGroup == null) return null;
+            return characterListening.CurrentGroup.Conversation;
+        }
+
+        private void HandleAlienStartedTalking(Transform speakerSpeechPoint, string text)
+        {
+            if (!_isListening) return;
+
+            ShowPanel();
+
+            if (conversationText == null) return;
+
+            StopTyping();
+            _typingCoroutine = StartCoroutine(TypeText(text));
         }
 
         private void HandleAlienStoppedTalking()
@@ -93,7 +110,7 @@ namespace UI.Conversation
             StopTyping();
             ClearText();
 
-            if (!isListening)
+            if (!_isListening)
             {
                 HidePanel();
             }
@@ -113,15 +130,15 @@ namespace UI.Conversation
                 yield return new WaitForSeconds(typingSpeed);
             }
 
-            typingCoroutine = null;
+            _typingCoroutine = null;
         }
 
         private void StopTyping()
         {
-            if (typingCoroutine != null)
+            if (_typingCoroutine != null)
             {
-                StopCoroutine(typingCoroutine);
-                typingCoroutine = null;
+                StopCoroutine(_typingCoroutine);
+                _typingCoroutine = null;
             }
         }
 

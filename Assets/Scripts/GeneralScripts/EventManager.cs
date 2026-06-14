@@ -1,5 +1,6 @@
 using System;
 using DayManagement;
+using Enemy;
 using UnityEngine;
 
 namespace GeneralScripts
@@ -20,37 +21,38 @@ namespace GeneralScripts
 
         // Random Suspicion Events
         public static Action OnSuspicionWarningStarted;
-        //Enemy is currently looking
         public static Action OnSuspicionLookingStarted;
-        // Safe again
         public static Action OnSuspicionWarningEnded;
-        
-        //Day Management
+
+        // Day Management
         public static Action<DayConfig> OnDayStarted;
         public static Action OnPassMaxDays;
-        
-        // Add this line inside your EventManager class:
-        public static Action<bool> OnListenZoneTriggered; // true = inside zone, false = outside zone
-        
+
+        // Listening Zone (legacy single-target)
+        public static Action<bool> OnListenZoneTriggered;
+
+        // Group Listening System
+        public static Action<ListeningGroup, bool> OnGroupZoneTriggered;
+        public static Action OnConfusingHintCompleted;
+
         public static Action<Transform> OnEnemyStartedTalking;
-        
-        //events for transition between doors
+
+        // Transition between doors
         public static Action<Transform> OnTeleport;
-        
-        // --- UI & Game State Navigation Events ---
-        // These are required by UIManager, MainMenuPanel, PauseMenuPanel, and GameOverPanel
-        public static Action OnGameStarted;       // Triggered when clicking Start in Main Menu
-        public static Action OnGamePaused;        // Triggered when entering pause state
-        public static Action OnGameResumed;       // Triggered when resuming from pause state
-        public static Action OnAllCluesCollected; // Triggered on final victory (e.g., 5 clues collected)
-        public static Action OnGameOver;          // Triggered on final loss (e.g., max days passed)
-        public static Action OnReturnToMainMenu;  // Triggered when returning to the Main Menu
+
+        // UI & Game State Navigation Events
+        public static Action OnGameStarted;
+        public static Action OnGamePaused;
+        public static Action OnGameResumed;
+        public static Action OnAllCluesCollected;
+        public static Action OnGameOver;
+        public static Action OnReturnToMainMenu;
         public static Action OnNextDayRequested;
-        
+
         public static Action ResetGame;
-        //Conversations
+
+        // Conversations
         public static Action<Transform, string> OnAlienStartedTalking;
         public static Action OnAlienStoppedTalking;
     }
-    
 }

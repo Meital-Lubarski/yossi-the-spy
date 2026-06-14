@@ -1,4 +1,5 @@
 using DayManagement;
+using Enemy;
 using GeneralScripts;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -7,16 +8,18 @@ namespace Character
 {
     public class CharacterTimeManagement : MonoBehaviour
     {
-        // Enum to manage the three stages of suspicion just like in the game "Murder"
         private enum SuspicionState
         {
             Idle,
             Warning,
             Looking
         }
-        
+
+        [Header("References")]
+        [SerializeField] private CharacterListening characterListening;
+
         private DayConfig _currentDayConfig;
-    
+
         private bool _isListening = false;
         private bool _isGameActive = false;
 
@@ -24,47 +27,70 @@ namespace Character
         private float _currentRiskTime = 0f;
         private float _dayTimer = 0f;
         private float _mistakeTimer = 0f;
-        
+
+        // Group tracking
+        private ListeningGroup _activeListeningGroup;
+
         // Random Suspicion Variables
         private float _nextSuspicionTimer = 0f;
         private float _stateTimer = 0f;
         private SuspicionState _suspicionState = SuspicionState.Idle;
-        
+
         private void OnEnable()
         {
             EventManager.OnListenStateChanged += HandleStateChange;
             EventManager.OnDayStarted += StartDay;
+            EventManager.OnGroupZoneTriggered += HandleGroupZoneChanged;
         }
 
         private void OnDisable()
         {
             EventManager.OnListenStateChanged -= HandleStateChange;
             EventManager.OnDayStarted -= StartDay;
+            EventManager.OnGroupZoneTriggered -= HandleGroupZoneChanged;
         }
 
-        // Calling this from GameManager when a day starts
         private void StartDay(DayConfig newConfig)
         {
             _currentDayConfig = newConfig;
             _currentProgressTime = 0f;
             _currentRiskTime = 0f;
             _dayTimer = 0f;
-            
-            // Reset suspicion state when a new day starts
+            _activeListeningGroup = null;
+
             _suspicionState = SuspicionState.Idle;
-        
+
             ScheduleNextSuspicion();
             _isGameActive = true;
+        }
+
+        private void HandleGroupZoneChanged(ListeningGroup group, bool entered)
+        {
+            if (!_isGameActive) return;
+
+            if (entered)
+            {
+                if (_activeListeningGroup != null && _activeListeningGroup != group)
+                {
+                    ResetListeningProgress();
+                }
+                _activeListeningGroup = group;
+            }
+            else
+            {
+                if (group == _activeListeningGroup)
+                {
+                    _activeListeningGroup = null;
+                }
+            }
         }
 
         private void HandleStateChange(bool isListening)
         {
             _isListening = isListening;
-            if (_isGameActive &&
-                isListening &&
-                _suspicionState == SuspicionState.Looking)
+
+            if (_isGameActive && isListening && _suspicionState == SuspicionState.Looking)
             {
-                Debug.Log("Caught Reason: Player listened while enemy was looking!");
                 TriggerCaught();
             }
         }
@@ -94,30 +120,25 @@ namespace Character
         {
             if (_isListening)
             {
-                // Progress Update
                 _currentProgressTime += Time.deltaTime;
                 EventManager.OnProgressUpdated?.Invoke(_currentProgressTime / _currentDayConfig.requiredListeningTime);
 
                 if (_currentProgressTime >= _currentDayConfig.requiredListeningTime)
                 {
-                    _isGameActive = false;
-                    EventManager.OnListenComplete?.Invoke();
+                    HandleListeningCompleted();
                     return;
                 }
 
-                // Risk Update
                 _currentRiskTime += Time.deltaTime;
                 EventManager.OnContinuousRiskUpdated?.Invoke(_currentRiskTime / _currentDayConfig.maxContinuousListenTime);
 
                 if (_currentRiskTime >= _currentDayConfig.maxContinuousListenTime)
                 {
-                    Debug.Log("Caught Reason: Continuous listen time (Risk) hit maximum!");
                     TriggerCaught();
                 }
             }
             else
             {
-                // Cooldown when cleaning
                 if (_currentRiskTime > 0)
                 {
                     _currentRiskTime -= Time.deltaTime * _currentDayConfig.cooldownRate;
@@ -125,6 +146,30 @@ namespace Character
                     EventManager.OnContinuousRiskUpdated?.Invoke(_currentRiskTime / _currentDayConfig.maxContinuousListenTime);
                 }
             }
+        }
+
+        private void HandleListeningCompleted()
+        {
+            if (_activeListeningGroup != null && _activeListeningGroup.IsRealHint)
+            {
+                _isGameActive = false;
+                EventManager.OnListenComplete?.Invoke();
+            }
+            else
+            {
+                if (_activeListeningGroup != null)
+                {
+                    _activeListeningGroup.HasBeenCompleted = true;
+                }
+                ResetListeningProgress();
+                EventManager.OnConfusingHintCompleted?.Invoke();
+            }
+        }
+
+        private void ResetListeningProgress()
+        {
+            _currentProgressTime = 0f;
+            EventManager.OnProgressUpdated?.Invoke(0f);
         }
 
         private void HandleRandomSuspicion()
@@ -135,7 +180,6 @@ namespace Character
                     _nextSuspicionTimer -= Time.deltaTime;
                     if (_nextSuspicionTimer <= 0)
                     {
-                        // Trigger Warning (e.g., enemy starts turning their head)
                         _suspicionState = SuspicionState.Warning;
                         _stateTimer = _currentDayConfig.reactionTime;
                         EventManager.OnSuspicionWarningStarted?.Invoke();
@@ -146,15 +190,12 @@ namespace Character
                     _stateTimer -= Time.deltaTime;
                     if (_stateTimer <= 0)
                     {
-                        // Reaction time is over! Check if player is still listening
                         if (_isListening)
                         {
-                            Debug.Log("Caught Reason: Failed to stop listening before reaction time ended!");
                             TriggerCaught();
                         }
                         else
                         {
-                            // Player stopped in time. Now the enemy stares.
                             _suspicionState = SuspicionState.Looking;
                             _stateTimer = _currentDayConfig.lookingTime;
                             EventManager.OnSuspicionLookingStarted?.Invoke();
@@ -164,25 +205,21 @@ namespace Character
 
                 case SuspicionState.Looking:
                     _stateTimer -= Time.deltaTime;
-                    
-                    // If the player starts listening WHILE the enemy is looking, they are caught instantly!
+
                     if (_isListening)
                     {
                         _mistakeTimer += Time.deltaTime;
                         if (_mistakeTimer >= _currentDayConfig.mistakeGracePeriod)
                         {
-                            Debug.Log("Caught Reason: Listened too long while enemy was actively looking!");
                             TriggerCaught();
                         }
                     }
                     else
                     {
-                        // Reset the mistake timer if they let go quickly enough
-                        _mistakeTimer = 0f; 
-        
+                        _mistakeTimer = 0f;
+
                         if (_stateTimer <= 0)
                         {
-                            // Enemy finished staring and turns back around
                             _suspicionState = SuspicionState.Idle;
                             EventManager.OnSuspicionWarningEnded?.Invoke();
                             ScheduleNextSuspicion();
