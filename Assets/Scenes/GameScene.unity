@@ -492,10 +492,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.AlienConversation
   lines:
   - speakerSpeechPoint: {fileID: 59792631}
-    text: This is fake
+    text: 'This is fake <sprite name="ball">
+
+      This <sprite name="alarm"> is
+      fake2'
+    duration: 6
+  - speakerSpeechPoint: {fileID: 59792631}
+    text: This is <sprite name="sardines"> fake2
     duration: 2
   - speakerSpeechPoint: {fileID: 59792631}
-    text: This is fake2
+    text: This <sprite name="alarm"> is fake2
     duration: 2
 --- !u!1 &64941942
 GameObject:
@@ -5722,8 +5728,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 76
+  m_fontSizeBase: 76
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -6886,7 +6892,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.AlienConversation
   lines:
   - speakerSpeechPoint: {fileID: 1770107717}
-    text: This is real
+    text: This is <sprite name="sardines"> real
     duration: 2
 --- !u!1 &1788656277
 GameObject:
