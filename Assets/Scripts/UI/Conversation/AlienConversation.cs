@@ -72,7 +72,14 @@ namespace Enemy
 
                 yield return PlayLine(lines[clueIndex]);
             }
-
+            else
+            {
+                // Fake conversations: play all lines in order
+                foreach (ConversationLine line in lines)
+                {
+                    yield return PlayLine(line);
+                }
+            }
             conversationCoroutine = null;
             EventManager.OnAlienStoppedTalking?.Invoke();
         }

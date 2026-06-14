@@ -137,7 +137,7 @@ namespace Enemy
 
             if (suspicionTest != null) suspicionTest.enabled = false;
 
-            spriteRenderer.color = groupAlienColor;
+            //spriteRenderer.color = groupAlienColor;
         }
 
         private void Update()
