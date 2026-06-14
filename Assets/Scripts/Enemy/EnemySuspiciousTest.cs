@@ -1,11 +1,12 @@
 using GeneralScripts;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Enemy
 {
     public class EnemySuspiciousTest : MonoBehaviour
     {
-        [SerializeField] private SpriteRenderer enemyRenderer; 
+        [SerializeField] private RawImage enemyRenderer; 
     
         [Header("Colors")]
         [SerializeField] private Color relaxedColor = Color.yellow;
