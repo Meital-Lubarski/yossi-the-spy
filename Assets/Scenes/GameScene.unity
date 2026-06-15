@@ -2302,14 +2302,14 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 507597185}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 527220818}
   - {fileID: 687430054}
-  m_Father: {fileID: 1026487332}
+  m_Father: {fileID: 1601742299}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -3112,6 +3112,81 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &627354998
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 627354999}
+  - component: {fileID: 627355001}
+  - component: {fileID: 627355000}
+  m_Layer: 5
+  m_Name: CalenderImage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &627354999
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 627354998}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1790699538}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 297, y: -48}
+  m_SizeDelta: {x: 416, y: 367}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &627355000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 627354998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 7471662971390783774, guid: 6d1168622692c7b48a23581575d70a51, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &627355001
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 627354998}
+  m_CullTransparentMesh: 1
 --- !u!1 &687430053
 GameObject:
   m_ObjectHideFlags: 0
@@ -4882,7 +4957,6 @@ RectTransform:
   - {fileID: 474815316}
   - {fileID: 213087164}
   - {fileID: 1875435420}
-  - {fileID: 507597186}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -6789,7 +6863,8 @@ RectTransform:
   m_Children:
   - {fileID: 1492874864}
   - {fileID: 2066287463}
-  - {fileID: 1788656278}
+  - {fileID: 507597186}
+  - {fileID: 1790699538}
   m_Father: {fileID: 1026487332}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -7426,7 +7501,7 @@ MonoBehaviour:
     - purpleweapon
   - speakerSpeechPoint: {fileID: 1770107717}
     text: "Blap Blip blup blu bli <sprite name=\"greenplanet\"> \nBlap Blip blup
-      blu bli <sprite name=\"jupiter\"> "
+      blu <sprite name=\"jupiter\"> "
     duration: 6
     randomizeFakeIcon: 0
     useRealIcons: 1
@@ -7495,18 +7570,18 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1788656277}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1601742299}
+  m_Father: {fileID: 1790699538}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 490, y: -30}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 360, y: -5}
   m_SizeDelta: {x: 200, y: 50}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1788656279
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7554,8 +7629,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 100
-  m_fontSizeBase: 100
+  m_fontSize: 90
+  m_fontSizeBase: 90
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -7620,6 +7695,43 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI.Days.DayCounterUI
   dayCounterText: {fileID: 1788656279}
+--- !u!1 &1790699537
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1790699538}
+  m_Layer: 5
+  m_Name: DaysIndicator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1790699538
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790699537}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 627354999}
+  - {fileID: 1788656278}
+  m_Father: {fileID: 1601742299}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0, y: 1}
 --- !u!1 &1821245944
 GameObject:
   m_ObjectHideFlags: 0
@@ -7771,6 +7883,7 @@ GameObject:
   - component: {fileID: 1875435420}
   - component: {fileID: 1875435422}
   - component: {fileID: 1875435421}
+  - component: {fileID: 1875435423}
   m_Layer: 5
   m_Name: Speaker
   m_TagString: Untagged
@@ -7835,6 +7948,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1875435419}
   m_CullTransparentMesh: 1
+--- !u!114 &1875435423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1875435419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d96562950ed2a54faa1d3b552a8ae3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI.Conversation.RandomSpeakerUI
+  speakerImage: {fileID: 1875435421}
+  spritePool:
+  - {fileID: -276960254412417177, guid: d0d8681cdf1bd8a42a715390d7bed1a2, type: 3}
+  - {fileID: -8226149904325325115, guid: d0d8681cdf1bd8a42a715390d7bed1a2, type: 3}
+  - {fileID: 6293065566413832098, guid: d0d8681cdf1bd8a42a715390d7bed1a2, type: 3}
 --- !u!1 &1946836316
 GameObject:
   m_ObjectHideFlags: 0
@@ -8292,7 +8422,7 @@ MonoBehaviour:
   - totalDayTime: 30
     requiredListeningTime: 4
     maxContinuousListenTime: 3
-    cooldownRate: 0.5
+    cooldownRate: 2
     minSuspicionInterval: 2
     maxSuspicionInterval: 4
     reactionTime: 2
@@ -8303,7 +8433,7 @@ MonoBehaviour:
   - totalDayTime: 30
     requiredListeningTime: 4
     maxContinuousListenTime: 3
-    cooldownRate: 0.5
+    cooldownRate: 2
     minSuspicionInterval: 2
     maxSuspicionInterval: 4
     reactionTime: 2
@@ -8314,7 +8444,7 @@ MonoBehaviour:
   - totalDayTime: 30
     requiredListeningTime: 4
     maxContinuousListenTime: 3
-    cooldownRate: 0.5
+    cooldownRate: 2
     minSuspicionInterval: 2
     maxSuspicionInterval: 4
     reactionTime: 2
@@ -8325,7 +8455,7 @@ MonoBehaviour:
   - totalDayTime: 30
     requiredListeningTime: 4
     maxContinuousListenTime: 3
-    cooldownRate: 0.5
+    cooldownRate: 2
     minSuspicionInterval: 2
     maxSuspicionInterval: 4
     reactionTime: 2
@@ -8336,7 +8466,7 @@ MonoBehaviour:
   - totalDayTime: 40
     requiredListeningTime: 7
     maxContinuousListenTime: 3
-    cooldownRate: 0.5
+    cooldownRate: 2
     minSuspicionInterval: 2
     maxSuspicionInterval: 4
     reactionTime: 2
@@ -8347,7 +8477,7 @@ MonoBehaviour:
   - totalDayTime: 20
     requiredListeningTime: 3
     maxContinuousListenTime: 3
-    cooldownRate: 0.5
+    cooldownRate: 2
     minSuspicionInterval: 2
     maxSuspicionInterval: 4
     reactionTime: 2
@@ -8358,7 +8488,7 @@ MonoBehaviour:
   - totalDayTime: 30
     requiredListeningTime: 3
     maxContinuousListenTime: 3
-    cooldownRate: 0.5
+    cooldownRate: 2
     minSuspicionInterval: 2
     maxSuspicionInterval: 4
     reactionTime: 2
