@@ -192,7 +192,7 @@ namespace Character
                     {
                         _suspicionState = SuspicionState.Warning;
                         _stateTimer = _currentDayConfig.reactionTime;
-                        EventManager.OnSuspicionWarningStarted?.Invoke();
+                        EventManager.OnSuspicionWarningStarted?.Invoke(_currentDayConfig.reactionTime);
                     }
                     break;
 
