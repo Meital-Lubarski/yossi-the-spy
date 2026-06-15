@@ -14,6 +14,7 @@ namespace Enemy
         [SerializeField] private Color suspiciousColor = Color.red; // Red for actually looking
 
         private bool _isDoingRandomSuspicion = false;
+        private float _lastContinuousRisk = 0f;
         private void OnEnable()
         {
             EventManager.OnContinuousRiskUpdated += HandleContinuousRisk;
@@ -34,8 +35,8 @@ namespace Enemy
 
         private void HandleContinuousRisk(float normalizedRisk)
         {
+            _lastContinuousRisk = normalizedRisk;
             if (_isDoingRandomSuspicion) return;
-            // Optional: you can change this to Lerp between relaxed and warning color if you want!
             if (enemyRenderer != null)
             {
                 enemyRenderer.color = Color.Lerp(relaxedColor, suspiciousColor, normalizedRisk);
@@ -66,7 +67,7 @@ namespace Enemy
             _isDoingRandomSuspicion = false;
             if (enemyRenderer != null)
             {
-                enemyRenderer.color = relaxedColor;
+                enemyRenderer.color = Color.Lerp(relaxedColor, suspiciousColor, _lastContinuousRisk);
             }
         }
     }
