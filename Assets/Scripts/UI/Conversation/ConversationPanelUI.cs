@@ -17,13 +17,11 @@ namespace UI.Conversation
         [Header("Player Reference")]
         [SerializeField] private CharacterListening characterListening;
 
-        [Header("Typewriter Settings")]
-        [SerializeField] private float typingSpeed = 0.02f;
-
         private bool _isListening;
         private AlienConversation _activeConversation;
         private Coroutine _typingCoroutine;
         private ListeningGroup _lastListenedGroup;
+        private float _currentTypingSpeed;
 
         private void Awake()
         {
@@ -127,13 +125,24 @@ namespace UI.Conversation
             return characterListening.CurrentGroup.Conversation;
         }
 
-        private void HandleAlienStartedTalking(Transform speakerSpeechPoint, string text)
+        private void HandleAlienStartedTalking(Transform speakerSpeechPoint, string text, float duration)
         {
             if (!_isListening) return;
             if (conversationText == null) return;
 
             StopTyping();
+            _currentTypingSpeed = CalculateTypingSpeed(text, duration);
             _typingCoroutine = StartCoroutine(TypeText(text));
+        }
+
+        private float CalculateTypingSpeed(string text, float duration)
+        {
+            if (string.IsNullOrEmpty(text) || duration <= 0f) return 0.02f;
+            conversationText.text = text;
+            conversationText.ForceMeshUpdate();
+            int charCount = conversationText.textInfo.characterCount;
+            if (charCount <= 0) return 0.02f;
+            return duration / charCount;
         }
 
         private void HandleAlienStoppedTalking()
@@ -176,7 +185,7 @@ namespace UI.Conversation
             while (conversationText.maxVisibleCharacters < totalCharacters)
             {
                 conversationText.maxVisibleCharacters++;
-                yield return new WaitForSeconds(typingSpeed);
+                yield return new WaitForSeconds(_currentTypingSpeed);
             }
 
             _typingCoroutine = null;

@@ -37,6 +37,22 @@ namespace Enemy
         private int _currentLineIndex;
         private float _lineTimeElapsed;
         private bool _isFinished;
+        private float _requiredListeningTime;
+
+        private void OnEnable()
+        {
+            EventManager.OnDayStarted += HandleDayStarted;
+        }
+
+        private void OnDisable()
+        {
+            EventManager.OnDayStarted -= HandleDayStarted;
+        }
+
+        private void HandleDayStarted(DayConfig config)
+        {
+            _requiredListeningTime = config.requiredListeningTime;
+        }
 
         public bool IsFinished => _isFinished;
 
@@ -93,19 +109,27 @@ namespace Enemy
             if (chooseLineByCollectedClues)
             {
                 int clueIndex = Mathf.Clamp(DayState.cluesCollected, 0, lines.Length - 1);
+                float lineDuration = _requiredListeningTime;
                 float startTime = resuming ? _lineTimeElapsed : 0f;
-                yield return PlayLine(lines[clueIndex], startTime, !resuming);
+                yield return PlayLine(lines[clueIndex], lineDuration, startTime, !resuming);
             }
             else
             {
+                int totalTextLength = 0;
+                foreach (ConversationLine line in lines)
+                {
+                    totalTextLength += Mathf.Max(line.text.Length, 1);
+                }
+
                 int startIndex = resuming ? _currentLineIndex : 0;
                 for (int i = startIndex; i < lines.Length; i++)
                 {
                     _currentLineIndex = i;
                     bool isResumedLine = resuming && i == startIndex;
                     float startTime = isResumedLine ? _lineTimeElapsed : 0f;
+                    float lineDuration = _requiredListeningTime * ((float)Mathf.Max(lines[i].text.Length, 1) / totalTextLength);
 
-                    yield return PlayLine(lines[i], startTime, !isResumedLine);
+                    yield return PlayLine(lines[i], lineDuration, startTime, !isResumedLine);
                     _lineTimeElapsed = 0f;
                 }
             }
@@ -115,7 +139,7 @@ namespace Enemy
             EventManager.OnAlienStoppedTalking?.Invoke();
         }
 
-        private IEnumerator PlayLine(ConversationLine line, float startTime, bool fireStartEvent)
+        private IEnumerator PlayLine(ConversationLine line, float duration, float startTime, bool fireStartEvent)
         {
             string finalText = line.text;
 
@@ -133,12 +157,13 @@ namespace Enemy
             {
                 EventManager.OnAlienStartedTalking?.Invoke(
                     line.speakerSpeechPoint,
-                    finalText
+                    finalText,
+                    duration
                 );
             }
 
             _lineTimeElapsed = startTime;
-            while (_lineTimeElapsed < line.duration)
+            while (_lineTimeElapsed < duration)
             {
                 _lineTimeElapsed += Time.deltaTime;
                 yield return null;

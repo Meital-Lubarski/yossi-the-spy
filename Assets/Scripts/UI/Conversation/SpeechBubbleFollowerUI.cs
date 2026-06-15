@@ -50,7 +50,7 @@ namespace UI
             bubbleRect.position = screenPosition;
         }
 
-        private void ShowBubble(Transform target, string text)
+        private void ShowBubble(Transform target, string text, float duration)
         {
             currentTarget = target;
             bubbleText.text = text;

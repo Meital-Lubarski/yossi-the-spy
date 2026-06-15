@@ -52,7 +52,7 @@ namespace GeneralScripts
         public static Action ResetGame;
 
         // Conversations
-        public static Action<Transform, string> OnAlienStartedTalking;
+        public static Action<Transform, string, float> OnAlienStartedTalking;
         public static Action OnAlienStoppedTalking;
     }
 }
