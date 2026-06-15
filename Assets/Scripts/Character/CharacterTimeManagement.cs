@@ -93,11 +93,6 @@ namespace Character
         private void HandleStateChange(bool isListening)
         {
             _isListening = isListening;
-
-            if (_isGameActive && isListening && _suspicionState == SuspicionState.Looking)
-            {
-                TriggerCaught();
-            }
         }
 
         private void Update()

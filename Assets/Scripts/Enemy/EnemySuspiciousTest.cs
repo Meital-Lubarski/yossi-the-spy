@@ -44,9 +44,9 @@ namespace Enemy
 
         private void HandleWarningStarted()
         {
+            _isDoingRandomSuspicion = true;
             if (enemyRenderer != null)
             {
-                // Set to Orange (Reaction time phase)
                 enemyRenderer.color = warningColor;
             }
         }
@@ -63,9 +63,9 @@ namespace Enemy
 
         private void HandleWarningEnded()
         {
+            _isDoingRandomSuspicion = false;
             if (enemyRenderer != null)
             {
-                // Back to Yellow (Safe phase)
                 enemyRenderer.color = relaxedColor;
             }
         }
