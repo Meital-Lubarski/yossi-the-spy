@@ -34,11 +34,42 @@ namespace Enemy
         [SerializeField] private string[] randomSpriteNames = { "ball", "sardines", "banana", "alarm" };
 
         private Coroutine conversationCoroutine;
+        private int _currentLineIndex;
+        private float _lineTimeElapsed;
+        private bool _isFinished;
+
+        public bool IsFinished => _isFinished;
 
         public void StartConversation()
         {
             StopConversation();
-            conversationCoroutine = StartCoroutine(PlayConversation());
+            _currentLineIndex = 0;
+            _lineTimeElapsed = 0f;
+            _isFinished = false;
+            conversationCoroutine = StartCoroutine(PlayConversation(false));
+        }
+
+        public void PauseConversation()
+        {
+            if (conversationCoroutine != null)
+            {
+                StopCoroutine(conversationCoroutine);
+                conversationCoroutine = null;
+            }
+        }
+
+        public void ResumeConversation()
+        {
+            if (conversationCoroutine != null || _isFinished) return;
+            conversationCoroutine = StartCoroutine(PlayConversation(true));
+        }
+
+        public void ResetConversationState()
+        {
+            PauseConversation();
+            _currentLineIndex = 0;
+            _lineTimeElapsed = 0f;
+            _isFinished = false;
         }
 
         public void StopConversation()
@@ -52,7 +83,7 @@ namespace Enemy
             EventManager.OnAlienStoppedTalking?.Invoke();
         }
 
-        private IEnumerator PlayConversation()
+        private IEnumerator PlayConversation(bool resuming)
         {
             if (lines == null || lines.Length == 0)
             {
@@ -62,21 +93,29 @@ namespace Enemy
             if (chooseLineByCollectedClues)
             {
                 int clueIndex = Mathf.Clamp(DayState.cluesCollected, 0, lines.Length - 1);
-                yield return PlayLine(lines[clueIndex]);
+                float startTime = resuming ? _lineTimeElapsed : 0f;
+                yield return PlayLine(lines[clueIndex], startTime, !resuming);
             }
             else
             {
-                foreach (ConversationLine line in lines)
+                int startIndex = resuming ? _currentLineIndex : 0;
+                for (int i = startIndex; i < lines.Length; i++)
                 {
-                    yield return PlayLine(line);
+                    _currentLineIndex = i;
+                    bool isResumedLine = resuming && i == startIndex;
+                    float startTime = isResumedLine ? _lineTimeElapsed : 0f;
+
+                    yield return PlayLine(lines[i], startTime, !isResumedLine);
+                    _lineTimeElapsed = 0f;
                 }
             }
 
+            _isFinished = true;
             conversationCoroutine = null;
             EventManager.OnAlienStoppedTalking?.Invoke();
         }
 
-        private IEnumerator PlayLine(ConversationLine line)
+        private IEnumerator PlayLine(ConversationLine line, float startTime, bool fireStartEvent)
         {
             string finalText = line.text;
 
@@ -90,12 +129,20 @@ namespace Enemy
                 finalText = InsertRealIcons(finalText, line.realIconNames);
             }
 
-            EventManager.OnAlienStartedTalking?.Invoke(
-                line.speakerSpeechPoint,
-                finalText
-            );
+            if (fireStartEvent)
+            {
+                EventManager.OnAlienStartedTalking?.Invoke(
+                    line.speakerSpeechPoint,
+                    finalText
+                );
+            }
 
-            yield return new WaitForSeconds(line.duration);
+            _lineTimeElapsed = startTime;
+            while (_lineTimeElapsed < line.duration)
+            {
+                _lineTimeElapsed += Time.deltaTime;
+                yield return null;
+            }
         }
 
         private string InsertRandomFakeIconAtRandomPosition(string originalText)

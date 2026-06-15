@@ -23,6 +23,7 @@ namespace UI.Conversation
         private bool _isListening;
         private AlienConversation _activeConversation;
         private Coroutine _typingCoroutine;
+        private ListeningGroup _lastListenedGroup;
 
         private void Awake()
         {
@@ -55,13 +56,13 @@ namespace UI.Conversation
         private void HandleGameStarted()
         {
             ShowPanel();
-            ClearText();
+            ResetConversationState();
         }
 
         private void HandleDayStarted(DayConfig dayConfig)
         {
             ShowPanel();
-            ClearText();
+            ResetConversationState();
         }
 
         private void HandleListenStateChanged(bool listening)
@@ -70,11 +71,25 @@ namespace UI.Conversation
 
             if (_isListening)
             {
-                ClearText();
-
                 AlienConversation conversation = GetActiveConversation();
-                if (conversation != null)
+                if (conversation == null) return;
+
+                ListeningGroup currentGroup = characterListening.CurrentGroup;
+                bool isSameGroup = currentGroup == _lastListenedGroup;
+                _lastListenedGroup = currentGroup;
+
+                if (isSameGroup && _activeConversation != null && !_activeConversation.IsFinished)
                 {
+                    _activeConversation.ResumeConversation();
+                    ResumeTyping();
+                }
+                else if (!isSameGroup || _activeConversation == null)
+                {
+                    if (_activeConversation != null)
+                    {
+                        _activeConversation.ResetConversationState();
+                    }
+                    ClearText();
                     _activeConversation = conversation;
                     _activeConversation.StartConversation();
                 }
@@ -83,12 +98,9 @@ namespace UI.Conversation
             {
                 if (_activeConversation != null)
                 {
-                    _activeConversation.StopConversation();
-                    _activeConversation = null;
+                    _activeConversation.PauseConversation();
                 }
-
                 StopTyping();
-                ClearText();
             }
         }
 
@@ -96,12 +108,13 @@ namespace UI.Conversation
         {
             if (_activeConversation != null)
             {
-                _activeConversation.StopConversation();
+                _activeConversation.ResetConversationState();
                 _activeConversation = null;
             }
 
             StopTyping();
             ClearText();
+            _lastListenedGroup = null;
         }
 
         private AlienConversation GetActiveConversation()
@@ -129,11 +142,31 @@ namespace UI.Conversation
             ClearText();
         }
 
-        private IEnumerator TypeText(string fullText)
+        private void ResumeTyping()
+        {
+            if (conversationText == null || string.IsNullOrEmpty(conversationText.text)) return;
+            StopTyping();
+            int currentVisible = conversationText.maxVisibleCharacters;
+            _typingCoroutine = StartCoroutine(TypeText(conversationText.text, currentVisible));
+        }
+
+        private void ResetConversationState()
+        {
+            if (_activeConversation != null)
+            {
+                _activeConversation.ResetConversationState();
+                _activeConversation = null;
+            }
+            StopTyping();
+            ClearText();
+            _lastListenedGroup = null;
+        }
+
+        private IEnumerator TypeText(string fullText, int startFrom = 0)
         {
             conversationText.text = fullText;
             conversationText.ForceMeshUpdate();
-            conversationText.maxVisibleCharacters = 0;
+            conversationText.maxVisibleCharacters = startFrom;
 
             int totalCharacters = conversationText.textInfo.characterCount;
 

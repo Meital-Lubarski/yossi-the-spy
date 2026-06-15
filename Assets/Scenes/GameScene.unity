@@ -492,20 +492,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.AlienConversation
   lines:
   - speakerSpeechPoint: {fileID: 59792631}
-    text: This is fake
-    duration: 3
+    text: Blip blap
+    duration: 4
     randomizeFakeIcon: 1
     useRealIcons: 0
     realIconNames: []
   - speakerSpeechPoint: {fileID: 59792631}
-    text: This is  fake2
-    duration: 2
+    text: Blaaaaaap
+    duration: 4
     randomizeFakeIcon: 1
     useRealIcons: 0
     realIconNames: []
   - speakerSpeechPoint: {fileID: 59792631}
-    text: This is fake2
-    duration: 2
+    text: Bloopie blu
+    duration: 4
     randomizeFakeIcon: 1
     useRealIcons: 0
     realIconNames: []
@@ -7213,10 +7213,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.AlienConversation
   lines:
   - speakerSpeechPoint: {fileID: 1770107717}
-    text: 'This is <sprite name="yellowplanet> real
-
-      This is real <sprite name="purpleweapon"> '
-    duration: 6
+    text: 'Blip <sprite name="yellowplanet> Blap Blip <sprite name="purpleweapon">
+      blup blu bli '
+    duration: 4
     randomizeFakeIcon: 0
     useRealIcons: 1
     realIconNames:
@@ -8003,6 +8002,83 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   dayConfigs:
+  - totalDayTime: 40
+    requiredListeningTime: 4
+    maxContinuousListenTime: 3
+    cooldownRate: 0.5
+    minSuspicionInterval: 2
+    maxSuspicionInterval: 4
+    reactionTime: 2
+    lookingTime: 2
+    mistakeGracePeriod: 4
+    numberOfGroups: 1
+    aliensPerGroup: 2
+  - totalDayTime: 30
+    requiredListeningTime: 4
+    maxContinuousListenTime: 3
+    cooldownRate: 0.5
+    minSuspicionInterval: 2
+    maxSuspicionInterval: 4
+    reactionTime: 2
+    lookingTime: 2
+    mistakeGracePeriod: 2
+    numberOfGroups: 2
+    aliensPerGroup: 2
+  - totalDayTime: 30
+    requiredListeningTime: 4
+    maxContinuousListenTime: 3
+    cooldownRate: 0.5
+    minSuspicionInterval: 2
+    maxSuspicionInterval: 4
+    reactionTime: 2
+    lookingTime: 2
+    mistakeGracePeriod: 2
+    numberOfGroups: 2
+    aliensPerGroup: 3
+  - totalDayTime: 30
+    requiredListeningTime: 4
+    maxContinuousListenTime: 3
+    cooldownRate: 0.5
+    minSuspicionInterval: 2
+    maxSuspicionInterval: 4
+    reactionTime: 2
+    lookingTime: 2
+    mistakeGracePeriod: 2
+    numberOfGroups: 3
+    aliensPerGroup: 2
+  - totalDayTime: 30
+    requiredListeningTime: 4
+    maxContinuousListenTime: 3
+    cooldownRate: 0.5
+    minSuspicionInterval: 2
+    maxSuspicionInterval: 4
+    reactionTime: 2
+    lookingTime: 2
+    mistakeGracePeriod: 2
+    numberOfGroups: 3
+    aliensPerGroup: 3
+  - totalDayTime: 40
+    requiredListeningTime: 7
+    maxContinuousListenTime: 3
+    cooldownRate: 0.5
+    minSuspicionInterval: 2
+    maxSuspicionInterval: 4
+    reactionTime: 2
+    lookingTime: 2
+    mistakeGracePeriod: 2
+    numberOfGroups: 0
+    aliensPerGroup: 3
+  - totalDayTime: 20
+    requiredListeningTime: 3
+    maxContinuousListenTime: 3
+    cooldownRate: 0.5
+    minSuspicionInterval: 2
+    maxSuspicionInterval: 4
+    reactionTime: 2
+    lookingTime: 2
+    mistakeGracePeriod: 2
+    numberOfGroups: 2
+    aliensPerGroup: 3
   - totalDayTime: 30
     requiredListeningTime: 3
     maxContinuousListenTime: 3
@@ -8011,84 +8087,7 @@ MonoBehaviour:
     maxSuspicionInterval: 4
     reactionTime: 2
     lookingTime: 2
-    mistakeGracePeriod: 1
-    numberOfGroups: 1
-    aliensPerGroup: 2
-  - totalDayTime: 30
-    requiredListeningTime: 1
-    maxContinuousListenTime: 3
-    cooldownRate: 0.5
-    minSuspicionInterval: 2
-    maxSuspicionInterval: 4
-    reactionTime: 2
-    lookingTime: 2
-    mistakeGracePeriod: 1
-    numberOfGroups: 2
-    aliensPerGroup: 2
-  - totalDayTime: 30
-    requiredListeningTime: 1
-    maxContinuousListenTime: 3
-    cooldownRate: 0.5
-    minSuspicionInterval: 2
-    maxSuspicionInterval: 4
-    reactionTime: 2
-    lookingTime: 2
-    mistakeGracePeriod: 1
-    numberOfGroups: 2
-    aliensPerGroup: 3
-  - totalDayTime: 30
-    requiredListeningTime: 1
-    maxContinuousListenTime: 3
-    cooldownRate: 0.5
-    minSuspicionInterval: 2
-    maxSuspicionInterval: 4
-    reactionTime: 2
-    lookingTime: 2
-    mistakeGracePeriod: 1
-    numberOfGroups: 3
-    aliensPerGroup: 2
-  - totalDayTime: 30
-    requiredListeningTime: 1
-    maxContinuousListenTime: 3
-    cooldownRate: 0.5
-    minSuspicionInterval: 2
-    maxSuspicionInterval: 4
-    reactionTime: 2
-    lookingTime: 2
-    mistakeGracePeriod: 1
-    numberOfGroups: 3
-    aliensPerGroup: 3
-  - totalDayTime: 30
-    requiredListeningTime: 1
-    maxContinuousListenTime: 3
-    cooldownRate: 0.5
-    minSuspicionInterval: 2
-    maxSuspicionInterval: 4
-    reactionTime: 2
-    lookingTime: 2
-    mistakeGracePeriod: 1
-    numberOfGroups: 0
-    aliensPerGroup: 3
-  - totalDayTime: 30
-    requiredListeningTime: 1
-    maxContinuousListenTime: 3
-    cooldownRate: 0.5
-    minSuspicionInterval: 2
-    maxSuspicionInterval: 4
-    reactionTime: 2
-    lookingTime: 2
-    mistakeGracePeriod: 1
-    numberOfGroups: 2
-    aliensPerGroup: 3
-  - totalDayTime: 30
-    requiredListeningTime: 1
-    maxContinuousListenTime: 3
-    cooldownRate: 0.5
-    minSuspicionInterval: 2
-    maxSuspicionInterval: 4
-    reactionTime: 2
-    lookingTime: 2
-    mistakeGracePeriod: 1
+    mistakeGracePeriod: 2
     numberOfGroups: 3
     aliensPerGroup: 3
   minDays: 6
