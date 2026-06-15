@@ -4582,7 +4582,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press C to continue...
+  m_text: Press X to continue...
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c06cf28c6aa9b254fa5aa7067f37676b, type: 2}
   m_sharedMaterial: {fileID: 7121292272537316602, guid: c06cf28c6aa9b254fa5aa7067f37676b, type: 2}
@@ -5839,8 +5839,8 @@ MonoBehaviour:
     m_Interactions: 
     m_SingletonActionBindings:
     - m_Name: 
-      m_Id: 9811e830-3eab-4c01-839e-914ff686e240
-      m_Path: <Keyboard>/c
+      m_Id: 194a3c70-8866-4863-b380-78513124c2de
+      m_Path: <Keyboard>/x
       m_Interactions: 
       m_Processors: 
       m_Groups: 
@@ -6288,7 +6288,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1311358761
