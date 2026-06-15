@@ -35,6 +35,7 @@ namespace Character
 
         // Group tracking
         private ListeningGroup _activeListeningGroup;
+        private ListeningGroup _lastProgressGroup;
 
         // Random Suspicion Variables
         private float _nextSuspicionTimer = 0f;
@@ -62,6 +63,7 @@ namespace Character
             _currentRiskTime = 0f;
             _dayTimer = 0f;
             _activeListeningGroup = null;
+            _lastProgressGroup = null;
 
             _suspicionState = SuspicionState.Idle;
 
@@ -75,10 +77,6 @@ namespace Character
 
             if (entered)
             {
-                if (_activeListeningGroup != null && _activeListeningGroup != group)
-                {
-                    ResetListeningProgress();
-                }
                 _activeListeningGroup = group;
             }
             else
@@ -120,6 +118,12 @@ namespace Character
         {
             if (_isListening)
             {
+                if (_activeListeningGroup != _lastProgressGroup)
+                {
+                    ResetListeningProgress();
+                    _lastProgressGroup = _activeListeningGroup;
+                }
+
                 _currentProgressTime += Time.deltaTime;
                 EventManager.OnProgressUpdated?.Invoke(_currentProgressTime / _currentDayConfig.requiredListeningTime);
 

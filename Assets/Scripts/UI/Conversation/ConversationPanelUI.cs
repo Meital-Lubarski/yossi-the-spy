@@ -139,7 +139,10 @@ namespace UI.Conversation
         private void HandleAlienStoppedTalking()
         {
             StopTyping();
-            ClearText();
+            if (!_isListening)
+            {
+                ClearText();
+            }
         }
 
         private void ResumeTyping()

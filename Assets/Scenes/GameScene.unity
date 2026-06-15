@@ -492,7 +492,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.AlienConversation
   lines:
   - speakerSpeechPoint: {fileID: 59792631}
-    text: Blip blap
+    text: 'Blip blap blaap '
     duration: 4
     randomizeFakeIcon: 1
     useRealIcons: 0
@@ -7213,8 +7213,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.AlienConversation
   lines:
   - speakerSpeechPoint: {fileID: 1770107717}
-    text: 'Blip <sprite name="yellowplanet> Blap Blip <sprite name="purpleweapon">
-      blup blu bli '
+    text: 'Blip <sprite name="yellowplanet> Blap Blip blup blu bli blu bli <sprite
+      name="purpleweapon"> blup blu bli '
     duration: 4
     randomizeFakeIcon: 0
     useRealIcons: 1
@@ -7222,9 +7222,8 @@ MonoBehaviour:
     - yellowplanet
     - purpleweapon
   - speakerSpeechPoint: {fileID: 1770107717}
-    text: 'This is <sprite name="greenplanet"> real
-
-      This is real <sprite name="jupiter"> '
+    text: 'Blap Blip blup blu bli blu bli  <sprite name="greenplanet"> Blap Blip
+      blup blu bli blu bli <sprite name="jupiter"> '
     duration: 6
     randomizeFakeIcon: 0
     useRealIcons: 1
@@ -7232,10 +7231,10 @@ MonoBehaviour:
     - greenplanet
     - jupiter
   - speakerSpeechPoint: {fileID: 1770107717}
-    text: 'This is real <sprite name="purplealien">
+    text: 'blu ai ia uu oo u I k <sprite name="purplealien">
 
-      This is <sprite name="atomic">
-      real '
+      blaat blit bloop
+      loop <sprite name="atomic"> '
     duration: 6
     randomizeFakeIcon: 0
     useRealIcons: 1
@@ -7243,9 +7242,7 @@ MonoBehaviour:
     - purplealien
     - atomic
   - speakerSpeechPoint: {fileID: 1770107717}
-    text: 'This <sprite name="atomic"> is real
-
-      This is real <sprite name="jupiter"> '
+    text: 'blaap laap<sprite name="atomic">bloop blap blo bli bla bluul <sprite name="jupiter"> '
     duration: 6
     randomizeFakeIcon: 0
     useRealIcons: 1
@@ -7253,9 +7250,10 @@ MonoBehaviour:
     - atomic
     - jupiter
   - speakerSpeechPoint: {fileID: 1770107717}
-    text: 'This <sprite name="bluealien"> is real
+    text: 'blu <sprite name="bluealien"> bla bla blee blu boop shoop
 
-      This is real <sprite name="mars"> '
+      moop
+      blup <sprite name="mars"> '
     duration: 6
     randomizeFakeIcon: 0
     useRealIcons: 1
