@@ -8078,7 +8078,7 @@ MonoBehaviour:
   - totalDayTime: 40
     requiredListeningTime: 4
     maxContinuousListenTime: 3
-    cooldownRate: 0.5
+    cooldownRate: 2
     minSuspicionInterval: 2
     maxSuspicionInterval: 4
     reactionTime: 2
