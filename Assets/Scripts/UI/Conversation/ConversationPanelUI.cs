@@ -17,12 +17,11 @@ namespace UI.Conversation
         [Header("Player Reference")]
         [SerializeField] private CharacterListening characterListening;
 
-        [Header("Typewriter Settings")]
-        [SerializeField] private float typingSpeed = 0.02f;
-
         private bool _isListening;
         private AlienConversation _activeConversation;
         private Coroutine _typingCoroutine;
+        private ListeningGroup _lastListenedGroup;
+        private float _currentTypingSpeed;
 
         private void Awake()
         {
@@ -55,13 +54,13 @@ namespace UI.Conversation
         private void HandleGameStarted()
         {
             ShowPanel();
-            ClearText();
+            ResetConversationState();
         }
 
         private void HandleDayStarted(DayConfig dayConfig)
         {
             ShowPanel();
-            ClearText();
+            ResetConversationState();
         }
 
         private void HandleListenStateChanged(bool listening)
@@ -70,11 +69,25 @@ namespace UI.Conversation
 
             if (_isListening)
             {
-                ClearText();
-
                 AlienConversation conversation = GetActiveConversation();
-                if (conversation != null)
+                if (conversation == null) return;
+
+                ListeningGroup currentGroup = characterListening.CurrentGroup;
+                bool isSameGroup = currentGroup == _lastListenedGroup;
+                _lastListenedGroup = currentGroup;
+
+                if (isSameGroup && _activeConversation != null && !_activeConversation.IsFinished)
                 {
+                    _activeConversation.ResumeConversation();
+                    ResumeTyping();
+                }
+                else if (!isSameGroup || _activeConversation == null)
+                {
+                    if (_activeConversation != null)
+                    {
+                        _activeConversation.ResetConversationState();
+                    }
+                    ClearText();
                     _activeConversation = conversation;
                     _activeConversation.StartConversation();
                 }
@@ -83,12 +96,9 @@ namespace UI.Conversation
             {
                 if (_activeConversation != null)
                 {
-                    _activeConversation.StopConversation();
-                    _activeConversation = null;
+                    _activeConversation.PauseConversation();
                 }
-
                 StopTyping();
-                ClearText();
             }
         }
 
@@ -96,12 +106,13 @@ namespace UI.Conversation
         {
             if (_activeConversation != null)
             {
-                _activeConversation.StopConversation();
+                _activeConversation.ResetConversationState();
                 _activeConversation = null;
             }
 
             StopTyping();
             ClearText();
+            _lastListenedGroup = null;
         }
 
         private AlienConversation GetActiveConversation()
@@ -114,33 +125,67 @@ namespace UI.Conversation
             return characterListening.CurrentGroup.Conversation;
         }
 
-        private void HandleAlienStartedTalking(Transform speakerSpeechPoint, string text)
+        private void HandleAlienStartedTalking(Transform speakerSpeechPoint, string text, float duration)
         {
             if (!_isListening) return;
             if (conversationText == null) return;
 
             StopTyping();
+            _currentTypingSpeed = CalculateTypingSpeed(text, duration);
             _typingCoroutine = StartCoroutine(TypeText(text));
+        }
+
+        private float CalculateTypingSpeed(string text, float duration)
+        {
+            if (string.IsNullOrEmpty(text) || duration <= 0f) return 0.02f;
+            conversationText.text = text;
+            conversationText.ForceMeshUpdate();
+            int charCount = conversationText.textInfo.characterCount;
+            if (charCount <= 0) return 0.02f;
+            return duration / charCount;
         }
 
         private void HandleAlienStoppedTalking()
         {
             StopTyping();
-            ClearText();
+            if (!_isListening)
+            {
+                ClearText();
+            }
         }
 
-        private IEnumerator TypeText(string fullText)
+        private void ResumeTyping()
+        {
+            if (conversationText == null || string.IsNullOrEmpty(conversationText.text)) return;
+            StopTyping();
+            int currentVisible = conversationText.maxVisibleCharacters;
+            _typingCoroutine = StartCoroutine(TypeText(conversationText.text, currentVisible));
+        }
+
+        private void ResetConversationState()
+        {
+            if (_activeConversation != null)
+            {
+                _activeConversation.ResetConversationState();
+                _activeConversation = null;
+            }
+            StopTyping();
+            ClearText();
+            _lastListenedGroup = null;
+        }
+
+        private IEnumerator TypeText(string fullText, int startFrom = 0)
         {
             conversationText.text = fullText;
             conversationText.ForceMeshUpdate();
-            conversationText.maxVisibleCharacters = 0;
+            conversationText.maxVisibleCharacters = startFrom;
 
             int totalCharacters = conversationText.textInfo.characterCount;
 
             while (conversationText.maxVisibleCharacters < totalCharacters)
             {
                 conversationText.maxVisibleCharacters++;
-                yield return new WaitForSeconds(typingSpeed);
+                yield return new WaitForSeconds(_currentTypingSpeed);
             }
 
             _typingCoroutine = null;

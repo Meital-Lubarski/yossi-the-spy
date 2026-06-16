@@ -3,19 +3,11 @@ using DayManagement;
 using Enemy;
 using GeneralScripts;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 namespace Character
 {
     public class CharacterTimeManagement : MonoBehaviour
     {
-        private enum SuspicionState
-        {
-            Idle,
-            Warning,
-            Looking
-        }
-
         [Header("References")]
         [SerializeField] private CharacterListening characterListening;
 
@@ -31,15 +23,10 @@ namespace Character
         private float _currentProgressTime = 0f;
         private float _currentRiskTime = 0f;
         private float _dayTimer = 0f;
-        private float _mistakeTimer = 0f;
 
         // Group tracking
         private ListeningGroup _activeListeningGroup;
-
-        // Random Suspicion Variables
-        private float _nextSuspicionTimer = 0f;
-        private float _stateTimer = 0f;
-        private SuspicionState _suspicionState = SuspicionState.Idle;
+        private ListeningGroup _lastProgressGroup;
 
         private void OnEnable()
         {
@@ -62,10 +49,8 @@ namespace Character
             _currentRiskTime = 0f;
             _dayTimer = 0f;
             _activeListeningGroup = null;
+            _lastProgressGroup = null;
 
-            _suspicionState = SuspicionState.Idle;
-
-            ScheduleNextSuspicion();
             _isGameActive = true;
         }
 
@@ -75,10 +60,6 @@ namespace Character
 
             if (entered)
             {
-                if (_activeListeningGroup != null && _activeListeningGroup != group)
-                {
-                    ResetListeningProgress();
-                }
                 _activeListeningGroup = group;
             }
             else
@@ -93,11 +74,6 @@ namespace Character
         private void HandleStateChange(bool isListening)
         {
             _isListening = isListening;
-
-            if (_isGameActive && isListening && _suspicionState == SuspicionState.Looking)
-            {
-                TriggerCaught();
-            }
         }
 
         private void Update()
@@ -106,7 +82,6 @@ namespace Character
 
             HandleDayTimer();
             HandleListeningAndRisk();
-            HandleRandomSuspicion();
         }
 
         private void HandleDayTimer()
@@ -125,6 +100,12 @@ namespace Character
         {
             if (_isListening)
             {
+                if (_activeListeningGroup != _lastProgressGroup)
+                {
+                    ResetListeningProgress();
+                    _lastProgressGroup = _activeListeningGroup;
+                }
+
                 _currentProgressTime += Time.deltaTime;
                 EventManager.OnProgressUpdated?.Invoke(_currentProgressTime / _currentDayConfig.requiredListeningTime);
 
@@ -181,68 +162,6 @@ namespace Character
         {
             _currentProgressTime = 0f;
             EventManager.OnProgressUpdated?.Invoke(0f);
-        }
-
-        private void HandleRandomSuspicion()
-        {
-            switch (_suspicionState)
-            {
-                case SuspicionState.Idle:
-                    _nextSuspicionTimer -= Time.deltaTime;
-                    if (_nextSuspicionTimer <= 0)
-                    {
-                        _suspicionState = SuspicionState.Warning;
-                        _stateTimer = _currentDayConfig.reactionTime;
-                        EventManager.OnSuspicionWarningStarted?.Invoke();
-                    }
-                    break;
-
-                case SuspicionState.Warning:
-                    _stateTimer -= Time.deltaTime;
-                    if (_stateTimer <= 0)
-                    {
-                        if (_isListening)
-                        {
-                            TriggerCaught();
-                        }
-                        else
-                        {
-                            _suspicionState = SuspicionState.Looking;
-                            _stateTimer = _currentDayConfig.lookingTime;
-                            EventManager.OnSuspicionLookingStarted?.Invoke();
-                        }
-                    }
-                    break;
-
-                case SuspicionState.Looking:
-                    _stateTimer -= Time.deltaTime;
-
-                    if (_isListening)
-                    {
-                        _mistakeTimer += Time.deltaTime;
-                        if (_mistakeTimer >= _currentDayConfig.mistakeGracePeriod)
-                        {
-                            TriggerCaught();
-                        }
-                    }
-                    else
-                    {
-                        _mistakeTimer = 0f;
-
-                        if (_stateTimer <= 0)
-                        {
-                            _suspicionState = SuspicionState.Idle;
-                            EventManager.OnSuspicionWarningEnded?.Invoke();
-                            ScheduleNextSuspicion();
-                        }
-                    }
-                    break;
-            }
-        }
-
-        private void ScheduleNextSuspicion()
-        {
-            _nextSuspicionTimer = Random.Range(_currentDayConfig.minSuspicionInterval, _currentDayConfig.maxSuspicionInterval);
         }
 
         private void TriggerCaught()

@@ -20,7 +20,7 @@ namespace GeneralScripts
         public static Action OnDayFailed; // Day ended before gathering enough clues
 
         // Random Suspicion Events
-        public static Action OnSuspicionWarningStarted;
+        public static Action<float> OnSuspicionWarningStarted;
         public static Action OnSuspicionLookingStarted;
         public static Action OnSuspicionWarningEnded;
 
@@ -52,7 +52,7 @@ namespace GeneralScripts
         public static Action ResetGame;
 
         // Conversations
-        public static Action<Transform, string> OnAlienStartedTalking;
+        public static Action<Transform, string, float> OnAlienStartedTalking;
         public static Action OnAlienStoppedTalking;
     }
 }
