@@ -6,12 +6,7 @@ namespace Enemy
 {
     public class EnemySuspiciousTest : MonoBehaviour
     {
-        [SerializeField] private RawImage enemyRenderer;
-
-        [Header("Colors")]
-        [SerializeField] private Color relaxedColor = Color.yellow;
-        [SerializeField] private Color warningColor = new Color(1f, 0.5f, 0f);
-        [SerializeField] private Color suspiciousColor = Color.red;
+        [SerializeField] private Slider suspicionBar;
 
         private bool _isDoingRandomSuspicion = false;
         private float _lastContinuousRisk = 0f;
@@ -19,6 +14,7 @@ namespace Enemy
         private bool _isInWarningCountdown = false;
         private float _warningDuration;
         private float _warningElapsed;
+        private float _warningStartValue;
 
         private void OnEnable()
         {
@@ -38,24 +34,26 @@ namespace Enemy
             EventManager.OnSuspicionWarningEnded -= HandleWarningEnded;
         }
 
+        private void Start()
+        {
+            SetBar(0f);
+        }
+
         private void Update()
         {
             if (!_isInWarningCountdown) return;
-            if (enemyRenderer == null) return;
+            if (suspicionBar == null) return;
 
             _warningElapsed += Time.deltaTime;
             float t = Mathf.Clamp01(_warningElapsed / _warningDuration);
-            enemyRenderer.color = Color.Lerp(warningColor, suspiciousColor, t);
+            SetBar(Mathf.Lerp(_warningStartValue, 1f, t));
         }
 
         private void HandleContinuousRisk(float normalizedRisk)
         {
             _lastContinuousRisk = normalizedRisk;
             if (_isDoingRandomSuspicion) return;
-            if (enemyRenderer != null)
-            {
-                enemyRenderer.color = Color.Lerp(relaxedColor, suspiciousColor, normalizedRisk);
-            }
+            SetBar(normalizedRisk);
         }
 
         private void HandleWarningStarted(float reactionTime)
@@ -64,29 +62,26 @@ namespace Enemy
             _isInWarningCountdown = true;
             _warningDuration = reactionTime;
             _warningElapsed = 0f;
-            if (enemyRenderer != null)
-            {
-                enemyRenderer.color = warningColor;
-            }
+            _warningStartValue = suspicionBar != null ? suspicionBar.value : 0f;
         }
 
         private void HandleLookingStarted()
         {
             _isInWarningCountdown = false;
-            if (enemyRenderer != null)
-            {
-                enemyRenderer.color = suspiciousColor;
-            }
+            SetBar(1f);
         }
 
         private void HandleWarningEnded()
         {
             _isDoingRandomSuspicion = false;
             _isInWarningCountdown = false;
-            if (enemyRenderer != null)
-            {
-                enemyRenderer.color = Color.Lerp(relaxedColor, suspiciousColor, _lastContinuousRisk);
-            }
+            SetBar(_lastContinuousRisk);
+        }
+
+        private void SetBar(float value)
+        {
+            if (suspicionBar != null)
+                suspicionBar.value = Mathf.Clamp01(value);
         }
     }
 }
