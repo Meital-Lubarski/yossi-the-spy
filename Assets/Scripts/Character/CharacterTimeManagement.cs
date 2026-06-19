@@ -131,7 +131,11 @@ namespace Character
 
         private void TriggerCaught()
         {
-            _isGameActive = false;
+            Debug.Log("1. CharacterTimeManagement: CLEANER CAUGHT");
+            _currentRiskTime = 0f;
+            _isListening = false;
+
+            EventManager.OnContinuousRiskUpdated?.Invoke(0f);
             EventManager.OnCleanerCaught?.Invoke();
         }
     }

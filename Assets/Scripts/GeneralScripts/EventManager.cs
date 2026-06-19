@@ -45,6 +45,7 @@ namespace GeneralScripts
         public static Action OnGameResumed;
         public static Action OnAllCluesCollected;
         public static Action OnGameOver;
+        public static Action OnCaughtGameOver;
         public static Action OnReturnToMainMenu;
         public static Action ResetGame;
 
