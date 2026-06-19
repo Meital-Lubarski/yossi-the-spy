@@ -1,4 +1,3 @@
-using DayManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -10,7 +9,6 @@ namespace GeneralScripts
     {
         [SerializeField] private string sceneToMove;
         [SerializeField] private InputAction moveToByButton;
-        [SerializeField] private bool returningToGame = false;
 
         private bool _canPress = false; 
         private void OnEnable()
@@ -36,9 +34,6 @@ namespace GeneralScripts
         private void MoveToSceneAction(InputAction.CallbackContext obj)
         {
             if (!_canPress) return;
-
-            if (returningToGame)
-                DayState.isReturningToGame = true;
 
             Time.timeScale = 1f;
             SceneManager.LoadScene(sceneToMove);

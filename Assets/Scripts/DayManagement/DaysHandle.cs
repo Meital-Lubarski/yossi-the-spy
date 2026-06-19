@@ -33,14 +33,12 @@ namespace DayManagement
         {
             EventManager.OnListenComplete += HandleClueCollected;
             EventManager.OnCleanerCaught += HandleCaught;
-            EventManager.OnDayFailed += HandleTimeOut;
         }
 
         private void OnDisable()
         {
             EventManager.OnListenComplete -= HandleClueCollected;
             EventManager.OnCleanerCaught -= HandleCaught;
-            EventManager.OnDayFailed -= HandleTimeOut;
         }
 
         public void ResetAndStartGame()
@@ -104,11 +102,6 @@ namespace DayManagement
             }
 
             StartRound();
-        }
-
-        private void HandleTimeOut()
-        {
-            EndGame();
         }
 
         private void EndGame()

@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 using GeneralScripts;
 using UI;
+using UI.Board;
 using UnityEngine.SceneManagement;
 
 public class UIManager : MonoBehaviour
@@ -18,6 +19,9 @@ public class UIManager : MonoBehaviour
 
     [Header("Game Loop Reference")]
     [SerializeField] private DaysHandle daysHandle;
+
+    [Header("Board Overlay")]
+    [SerializeField] private BoardOverlayController boardOverlay;
 
     [Header("Keyboard Navigation First Selected Buttons")]
     [SerializeField] private GameObject mainMenuFirstButton;
@@ -50,20 +54,13 @@ public class UIManager : MonoBehaviour
 
     private void Start()
     {
-        if (DayState.isReturningToGame)
-        {
-            DayState.isReturningToGame = false;
-            HandleContinueGame();
-        }
-        else
-        {
-            HandleStartPanel();
-        }
+        HandleStartPanel();
     }
 
     private void Update()
     {
         if (!_isGamePlaying) return;
+        if (boardOverlay != null && boardOverlay.IsBoardOpen) return;
 
         if (Keyboard.current != null &&
             (Keyboard.current.escapeKey.wasPressedThisFrame ||

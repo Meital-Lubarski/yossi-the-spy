@@ -4,7 +4,6 @@ namespace DayManagement
     {
         public static int cluesCollected = 0;
         public static int strikes = 0;
-        public static bool isReturningToGame = false;
 
         public static void ResetState()
         {

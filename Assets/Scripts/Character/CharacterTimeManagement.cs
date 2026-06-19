@@ -12,7 +12,7 @@ namespace Character
         [SerializeField] private CharacterListening characterListening;
 
         [Header("Hint Collected Delay")]
-        [Tooltip("Seconds to pause after collecting a real hint before ending the day")]
+        [Tooltip("Seconds to pause after collecting a real hint before firing the event")]
         [SerializeField] private float hintCollectedDelay = 2f;
 
         private DayConfig _currentDayConfig;
@@ -20,15 +20,9 @@ namespace Character
         private bool _isListening = false;
         private bool _isGameActive = false;
 
-        private float _currentProgressTime = 0f;
         private float _currentRiskTime = 0f;
-        private float _dayTimer = 0f;
 
-        private bool _timerInitialized = false;
-
-        // Group tracking
         private ListeningGroup _activeListeningGroup;
-        private ListeningGroup _lastProgressGroup;
 
         private void OnEnable()
         {
@@ -47,16 +41,8 @@ namespace Character
         private void StartDay(DayConfig newConfig)
         {
             _currentDayConfig = newConfig;
-            _currentProgressTime = 0f;
             _currentRiskTime = 0f;
             _activeListeningGroup = null;
-            _lastProgressGroup = null;
-
-            if (!_timerInitialized)
-            {
-                _dayTimer = 0f;
-                _timerInitialized = true;
-            }
 
             _isGameActive = true;
         }
@@ -86,37 +72,16 @@ namespace Character
         private void Update()
         {
             if (!_isGameActive) return;
-
-            HandleDayTimer();
             HandleListeningAndRisk();
-        }
-
-        private void HandleDayTimer()
-        {
-            _dayTimer += Time.deltaTime;
-            EventManager.OnDayTimeUpdated?.Invoke(_dayTimer / _currentDayConfig.totalDayTime);
-
-            if (_dayTimer >= _currentDayConfig.totalDayTime)
-            {
-                _isGameActive = false;
-                EventManager.OnDayFailed?.Invoke();
-            }
         }
 
         private void HandleListeningAndRisk()
         {
             if (_isListening)
             {
-                if (_activeListeningGroup != _lastProgressGroup)
-                {
-                    ResetListeningProgress();
-                    _lastProgressGroup = _activeListeningGroup;
-                }
-
-                _currentProgressTime += Time.deltaTime;
-                EventManager.OnProgressUpdated?.Invoke(_currentProgressTime / _currentDayConfig.requiredListeningTime);
-
-                if (_currentProgressTime >= _currentDayConfig.requiredListeningTime)
+                if (_activeListeningGroup != null &&
+                    _activeListeningGroup.Conversation != null &&
+                    _activeListeningGroup.Conversation.IsFinished)
                 {
                     HandleListeningCompleted();
                     return;
@@ -154,7 +119,6 @@ namespace Character
                 {
                     _activeListeningGroup.HasBeenCompleted = true;
                 }
-                ResetListeningProgress();
                 EventManager.OnConfusingHintCompleted?.Invoke();
             }
         }
@@ -163,12 +127,6 @@ namespace Character
         {
             yield return new WaitForSeconds(hintCollectedDelay);
             EventManager.OnListenComplete?.Invoke();
-        }
-
-        private void ResetListeningProgress()
-        {
-            _currentProgressTime = 0f;
-            EventManager.OnProgressUpdated?.Invoke(0f);
         }
 
         private void TriggerCaught()

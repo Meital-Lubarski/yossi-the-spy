@@ -1492,7 +1492,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28be131cfc16f7d43a73c75c8bc93c1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI.GameOpenerPanel
-  sceneToMove: GameScene
+  sceneToMove: OneDayScene
 --- !u!4 &1811960696
 Transform:
   m_ObjectHideFlags: 0
