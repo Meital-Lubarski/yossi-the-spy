@@ -26,7 +26,9 @@ namespace GeneralScripts
 
         // Day Management
         public static Action<DayConfig> OnDayStarted;
-        public static Action OnPassMaxDays;
+
+        // Strikes
+        public static Action<int> OnStrikeAdded;
 
         // Listening Zone (legacy single-target)
         public static Action<bool> OnListenZoneTriggered;
@@ -47,8 +49,6 @@ namespace GeneralScripts
         public static Action OnAllCluesCollected;
         public static Action OnGameOver;
         public static Action OnReturnToMainMenu;
-        public static Action OnNextDayRequested;
-
         public static Action ResetGame;
 
         // Conversations

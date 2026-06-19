@@ -25,17 +25,13 @@ namespace Enemy
         private void OnEnable()
         {
             EventManager.OnDayStarted += HandleDayStarted;
-            EventManager.OnDayFailed += HandleDayEnded;
-            EventManager.OnListenComplete += HandleDayEnded;
-            EventManager.OnCleanerCaught += HandleDayEnded;
+            EventManager.OnGameOver += HandleDayEnded;
         }
 
         private void OnDisable()
         {
             EventManager.OnDayStarted -= HandleDayStarted;
-            EventManager.OnDayFailed -= HandleDayEnded;
-            EventManager.OnListenComplete -= HandleDayEnded;
-            EventManager.OnCleanerCaught -= HandleDayEnded;
+            EventManager.OnGameOver -= HandleDayEnded;
         }
 
         private void HandleDayStarted(DayConfig dayConfig)

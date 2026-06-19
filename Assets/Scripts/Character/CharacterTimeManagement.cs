@@ -24,6 +24,8 @@ namespace Character
         private float _currentRiskTime = 0f;
         private float _dayTimer = 0f;
 
+        private bool _timerInitialized = false;
+
         // Group tracking
         private ListeningGroup _activeListeningGroup;
         private ListeningGroup _lastProgressGroup;
@@ -47,9 +49,14 @@ namespace Character
             _currentDayConfig = newConfig;
             _currentProgressTime = 0f;
             _currentRiskTime = 0f;
-            _dayTimer = 0f;
             _activeListeningGroup = null;
             _lastProgressGroup = null;
+
+            if (!_timerInitialized)
+            {
+                _dayTimer = 0f;
+                _timerInitialized = true;
+            }
 
             _isGameActive = true;
         }

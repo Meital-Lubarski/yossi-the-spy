@@ -11,6 +11,7 @@ namespace DayManagement
 
         private SpriteRenderer _spriteRenderer;
         private bool _isRendererNull;
+        private bool _hasInitialized = false;
 
         private void Awake()
         {
@@ -36,7 +37,9 @@ namespace DayManagement
 
         private void HandleDayStarted(DayConfig config)
         {
-            // Reset the sprite color to the very beginning of the gradient (time = 0)
+            if (_hasInitialized) return;
+            _hasInitialized = true;
+
             if (!_isRendererNull)
             {
                 _spriteRenderer.color = skyColorGradient.Evaluate(0f);

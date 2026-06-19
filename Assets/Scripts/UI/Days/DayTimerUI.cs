@@ -14,6 +14,8 @@ namespace UI.Days
 
         [SerializeField] private Image timerImage;
 
+        private bool _hasInitialized = false;
+
         private void OnEnable()
         {
             EventManager.OnDayTimeUpdated += HandleDayTimeUpdated;
@@ -28,6 +30,9 @@ namespace UI.Days
 
         private void HandleDayStarted(DayConfig config)
         {
+            if (_hasInitialized) return;
+            _hasInitialized = true;
+
             timerImage.fillAmount = invertFill ? 1f : 0f;
         }
 

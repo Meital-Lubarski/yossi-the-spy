@@ -1,3 +1,4 @@
+using System.Collections;
 using GeneralScripts;
 using UnityEngine;
 
@@ -7,42 +8,39 @@ namespace DayManagement
     {
         public static int CluesNumber { get; private set; }
 
-        [SerializeField] private DayConfig[] dayConfigs;
-
-        [Header("Day Limits")]
-        [SerializeField] private int minDays = 6;
-        [SerializeField] private int maxDays = 8;
+        [SerializeField] private DayConfig dayConfig;
 
         [Header("Clues")]
         [SerializeField] private int clueNeeded = 5;
 
+        [Header("Strikes")]
+        [SerializeField] private int maxStrikes = 3;
+
         private int _cluesCollected = 0;
-        private int _currentDay = 1;
+        private int _strikes = 0;
         private bool _gameEnded = false;
 
         private void Start()
         {
-            _currentDay = DayState.currentDayNumber;
             _cluesCollected = DayState.cluesCollected;
+            _strikes = DayState.strikes;
             CluesNumber = _cluesCollected;
 
-            StartNewDay();
+            StartRound();
         }
 
         private void OnEnable()
         {
             EventManager.OnListenComplete += HandleClueCollected;
             EventManager.OnCleanerCaught += HandleCaught;
-            EventManager.OnDayFailed += HandleDayFailed;
-            EventManager.OnNextDayRequested += StartNewDay;
+            EventManager.OnDayFailed += HandleTimeOut;
         }
 
         private void OnDisable()
         {
             EventManager.OnListenComplete -= HandleClueCollected;
             EventManager.OnCleanerCaught -= HandleCaught;
-            EventManager.OnDayFailed -= HandleDayFailed;
-            EventManager.OnNextDayRequested -= StartNewDay;
+            EventManager.OnDayFailed -= HandleTimeOut;
         }
 
         public void ResetAndStartGame()
@@ -50,34 +48,24 @@ namespace DayManagement
             DayState.ResetState();
 
             _cluesCollected = DayState.cluesCollected;
-            _currentDay = DayState.currentDayNumber;
+            _strikes = DayState.strikes;
             CluesNumber = _cluesCollected;
             _gameEnded = false;
 
-            Debug.Log("DaysHandle: Game Reset requested by UI.");
-            StartNewDay();
+            StartRound();
         }
 
-        private void StartNewDay()
+        private void StartRound()
         {
             if (_gameEnded) return;
+            StartCoroutine(StartRoundNextFrame());
+        }
 
-            if (dayConfigs == null || dayConfigs.Length == 0)
-            {
-                Debug.LogWarning("No day configs assigned.");
-                return;
-            }
-
-            if (_currentDay > maxDays)
-            {
-                EndGame();
-                return;
-            }
-
-            int configIndex = Mathf.Min(_currentDay - 1, dayConfigs.Length - 1);
-
-            Debug.Log("Day " + _currentDay + " started");
-            EventManager.OnDayStarted?.Invoke(dayConfigs[configIndex]);
+        private IEnumerator StartRoundNextFrame()
+        {
+            yield return null;
+            if (!_gameEnded)
+                EventManager.OnDayStarted?.Invoke(dayConfig);
         }
 
         private void HandleClueCollected()
@@ -85,50 +73,42 @@ namespace DayManagement
             if (_gameEnded) return;
 
             _cluesCollected++;
-            _currentDay++;
-
             DayState.cluesCollected = _cluesCollected;
-            DayState.currentDayNumber = _currentDay;
             CluesNumber = _cluesCollected;
 
             Debug.Log("Clue collected! Total clues: " + _cluesCollected);
 
-            if (_currentDay > maxDays)
+            if (_cluesCollected >= clueNeeded)
+            {
+                EventManager.OnAllCluesCollected?.Invoke();
+                return;
+            }
+
+            StartRound();
+        }
+
+        private void HandleCaught()
+        {
+            if (_gameEnded) return;
+
+            _strikes++;
+            DayState.strikes = _strikes;
+            EventManager.OnStrikeAdded?.Invoke(_strikes);
+
+            Debug.Log("Strike " + _strikes + "/" + maxStrikes);
+
+            if (_strikes >= maxStrikes)
             {
                 EndGame();
                 return;
             }
 
-            if (_cluesCollected >= clueNeeded && _currentDay > minDays)
-            {
-                Debug.Log("Enough clues collected and minimum days passed! Player can solve the puzzle.");
-                EventManager.OnAllCluesCollected?.Invoke();
-            }
+            StartRound();
         }
 
-        private void HandleCaught()
+        private void HandleTimeOut()
         {
-            Debug.Log("Yossi got caught! Moving to next cleaning day.");
-            MoveOnToNextDay();
-        }
-
-        private void HandleDayFailed()
-        {
-            Debug.Log("Day ended without clue.");
-            MoveOnToNextDay();
-        }
-
-        private void MoveOnToNextDay()
-        {
-            if (_gameEnded) return;
-
-            _currentDay++;
-            DayState.currentDayNumber = _currentDay;
-
-            if (_currentDay > maxDays)
-            {
-                EndGame();
-            }
+            EndGame();
         }
 
         private void EndGame()
@@ -136,9 +116,7 @@ namespace DayManagement
             if (_gameEnded) return;
 
             _gameEnded = true;
-
-            Debug.Log("Max days reached. Game over.");
-            EventManager.OnPassMaxDays?.Invoke();
+            Debug.Log("Game over.");
             EventManager.OnGameOver?.Invoke();
         }
     }

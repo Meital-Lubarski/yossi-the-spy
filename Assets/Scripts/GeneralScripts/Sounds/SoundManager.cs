@@ -100,7 +100,7 @@ public class SoundManager : MonoSingleton<SoundManager>
         {
             StopVacuumLoop();
 
-            if (DayState.currentDayNumber > 1 || DayState.isReturningToGame)
+            if (DayState.isReturningToGame)
             {
                 _gameplayStarted = true;
                 _vacuumRequestedBeforeGameplayStarted = false;
