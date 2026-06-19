@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/OneDayScene.unity
     guid: e1305ca7c09037a4ba2eee7870f65948
+  - enabled: 1
+    path: Assets/Scenes/IntroScene.unity
+    guid: 64663e66dff6017478bafa45568a280f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

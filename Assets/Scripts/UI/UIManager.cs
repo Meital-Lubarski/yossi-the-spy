@@ -37,13 +37,6 @@ public class UIManager : MonoBehaviour
         EventManager.OnReturnToMainMenu += HandleReturnToMainMenu;
     }
 
-    private void HandleReturnToMainMenu()
-    {
-        //This is not best practice and should add this to event
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(mainMenuSceneName);
-    }
-
     private void OnDisable()
     {
         EventManager.OnGameStarted -= HandleGameStarted;
@@ -87,7 +80,6 @@ public class UIManager : MonoBehaviour
         SetFocus(mainMenuFirstButton);
     }
 
-    
     private void HandleGameStarted()
     {
         if (_isGamePlaying) return;
@@ -107,18 +99,6 @@ public class UIManager : MonoBehaviour
             Debug.LogWarning("UIManager: DaysHandle reference is missing in the Inspector!");
     }
 
-    private void HandleContinueGame()
-    {
-        _isGamePlaying = true;
-        Time.timeScale = 1f;
-
-        mainMenuPanel.TogglePanel(false);
-        pauseMenuPanel.TogglePanel(false);
-
-        if (gameplayUI != null)
-            gameplayUI.SetActive(true);
-    }
-
     private void HandleGamePaused()
     {
         Time.timeScale = 0f;
@@ -130,6 +110,12 @@ public class UIManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         pauseMenuPanel.TogglePanel(false);
+    }
+
+    private void HandleReturnToMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(mainMenuSceneName);
     }
 
     private void SetFocus(GameObject buttonToSelect)

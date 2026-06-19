@@ -40,12 +40,13 @@ namespace GeneralScripts
         public static Action<Transform> OnTeleport;
 
         // UI & Game State Navigation Events
+        public static Action OnIntroFinished;
         public static Action OnGameStarted;
         public static Action OnGamePaused;
         public static Action OnGameResumed;
         public static Action OnAllCluesCollected;
-        public static Action OnGameOver;
         public static Action OnCaughtGameOver;
+        public static Action OnGameOver;
         public static Action OnReturnToMainMenu;
         public static Action ResetGame;
 

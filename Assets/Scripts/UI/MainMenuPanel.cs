@@ -11,19 +11,36 @@ namespace UI
         [SerializeField] private InputAction gameStartButton;
 
         private bool _canPress = false;
-
-        private void OnEnable()
-        {
-            gameStartButton.Enable();
-            gameStartButton.performed += StartGame;
-            _canPress = false;
-            StartCoroutine(EnableInputAfterDelay());
-        }
+        private bool _isPanelActive = false;
 
         private void OnDisable()
         {
             gameStartButton.performed -= StartGame;
             gameStartButton.Disable();
+        }
+
+        public void TogglePanel(bool active)
+        {
+            _isPanelActive = active;
+
+            if (panelObject != null)
+                panelObject.SetActive(active);
+
+            if (active)
+            {
+                gameStartButton.Enable();
+                gameStartButton.performed -= StartGame;
+                gameStartButton.performed += StartGame;
+
+                _canPress = false;
+                StartCoroutine(EnableInputAfterDelay());
+            }
+            else
+            {
+                _canPress = false;
+                gameStartButton.performed -= StartGame;
+                gameStartButton.Disable();
+            }
         }
 
         private IEnumerator EnableInputAfterDelay()
@@ -32,14 +49,11 @@ namespace UI
             _canPress = true;
         }
 
-        public void TogglePanel(bool active)
-        {
-            panelObject.SetActive(active);
-        }
-
         private void StartGame(InputAction.CallbackContext callbackContext)
         {
+            if (!_isPanelActive) return;
             if (!_canPress) return;
+
             EventManager.OnGameStarted?.Invoke();
         }
     }
