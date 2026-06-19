@@ -59,7 +59,9 @@ public class SoundManager : MonoSingleton<SoundManager>
         EventManager.OnDayStarted += HandleVacuumOnDayStarted;
         EventManager.OnListenComplete += StopVacuumLoop;
         EventManager.OnCleanerCaught += StopVacuumLoop;
-        EventManager.OnDayFailed += StopVacuumLoop;
+
+        EventManager.OnBoardOpened += HandleBoardOpened;
+        EventManager.OnBoardClosed += HandleBoardClosed;
     }
 
     private void OnDisable()
@@ -77,7 +79,9 @@ public class SoundManager : MonoSingleton<SoundManager>
         EventManager.OnDayStarted -= HandleVacuumOnDayStarted;
         EventManager.OnListenComplete -= StopVacuumLoop;
         EventManager.OnCleanerCaught -= StopVacuumLoop;
-        EventManager.OnDayFailed -= StopVacuumLoop;
+
+        EventManager.OnBoardOpened -= HandleBoardOpened;
+        EventManager.OnBoardClosed -= HandleBoardClosed;
     }
 
     private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -99,26 +103,9 @@ public class SoundManager : MonoSingleton<SoundManager>
         else if (sceneName == "GameScene")
         {
             StopVacuumLoop();
-
-            if (DayState.currentDayNumber > 1 || DayState.isReturningToGame)
-            {
-                _gameplayStarted = true;
-                _vacuumRequestedBeforeGameplayStarted = false;
-                PlayBGM(playingBGM);
-            }
-            else
-            {
-                _gameplayStarted = false;
-                _vacuumRequestedBeforeGameplayStarted = false;
-                PlayBGM(titleBGM);
-            }
-        }
-        else if (sceneName == "SpyBoardScene")
-        {
             _gameplayStarted = false;
             _vacuumRequestedBeforeGameplayStarted = false;
-            StopVacuumLoop();
-            PlayBGM(boardBGM);
+            PlayBGM(titleBGM);
         }
     }
 
@@ -318,6 +305,26 @@ public class SoundManager : MonoSingleton<SoundManager>
             _currentBgmSource.Source.DOKill();
             _currentBgmSource.Source.DOFade(_prePauseVolume, 0.2f);
         }
+
+        if (_vacuumSource)
+        {
+            _vacuumSource.Source.UnPause();
+        }
+    }
+
+    private void HandleBoardOpened()
+    {
+        if (_vacuumSource)
+        {
+            _vacuumSource.Source.Pause();
+        }
+
+        PlayBGM(boardBGM);
+    }
+
+    private void HandleBoardClosed()
+    {
+        PlayBGM(playingBGM);
 
         if (_vacuumSource)
         {

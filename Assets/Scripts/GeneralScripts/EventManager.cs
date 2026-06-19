@@ -10,14 +10,11 @@ namespace GeneralScripts
         public static Action<bool> OnListenStateChanged; // true = listening, false = cleaning
 
         // Progress Events (Values between 0 and 1)
-        public static Action<float> OnProgressUpdated;
         public static Action<float> OnContinuousRiskUpdated;
-        public static Action<float> OnDayTimeUpdated;
 
         // Core Game Events
-        public static Action OnListenComplete; // Finished required listening for the day
-        public static Action OnCleanerCaught; // Caught by over-listening or random suspicion
-        public static Action OnDayFailed; // Day ended before gathering enough clues
+        public static Action OnListenComplete;
+        public static Action OnCleanerCaught;
 
         // Random Suspicion Events
         public static Action<float> OnSuspicionWarningStarted;
@@ -26,7 +23,9 @@ namespace GeneralScripts
 
         // Day Management
         public static Action<DayConfig> OnDayStarted;
-        public static Action OnPassMaxDays;
+
+        // Strikes
+        public static Action<int> OnStrikeAdded;
 
         // Listening Zone (legacy single-target)
         public static Action<bool> OnListenZoneTriggered;
@@ -47,9 +46,11 @@ namespace GeneralScripts
         public static Action OnAllCluesCollected;
         public static Action OnGameOver;
         public static Action OnReturnToMainMenu;
-        public static Action OnNextDayRequested;
-
         public static Action ResetGame;
+
+        // Board Overlay
+        public static Action OnBoardOpened;
+        public static Action OnBoardClosed;
 
         // Conversations
         public static Action<Transform, string, float> OnAlienStartedTalking;

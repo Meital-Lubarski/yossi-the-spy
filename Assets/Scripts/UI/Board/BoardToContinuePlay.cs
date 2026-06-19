@@ -16,13 +16,13 @@ namespace UI.Board
 
         private void OnEnable()
         {
-            EventManager.OnPassMaxDays += ChangeContinueFalse;
+            EventManager.OnGameOver += ChangeContinueFalse;
             EventManager.OnAllCluesCollected += ChangeContinueFalse;
         }
 
         private void OnDisable()
         {
-            EventManager.OnPassMaxDays -= ChangeContinueFalse;
+            EventManager.OnGameOver -= ChangeContinueFalse;
             EventManager.OnAllCluesCollected -=  ChangeContinueFalse;
         }
         private void ChangeContinueFalse()

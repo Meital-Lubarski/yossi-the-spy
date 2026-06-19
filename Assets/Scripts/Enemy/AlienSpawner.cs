@@ -25,17 +25,13 @@ namespace Enemy
         private void OnEnable()
         {
             EventManager.OnDayStarted += StartSpawning;
-            EventManager.OnDayFailed += StopSpawning;
-            EventManager.OnListenComplete += StopSpawning;
-            EventManager.OnCleanerCaught += StopSpawning;
+            EventManager.OnGameOver += StopSpawning;
         }
 
         private void OnDisable()
         {
             EventManager.OnDayStarted -= StartSpawning;
-            EventManager.OnDayFailed -= StopSpawning;
-            EventManager.OnListenComplete -= StopSpawning;
-            EventManager.OnCleanerCaught -= StopSpawning;
+            EventManager.OnGameOver -= StopSpawning;
         }
 
         private void StartSpawning(DayConfig dayConfig)
