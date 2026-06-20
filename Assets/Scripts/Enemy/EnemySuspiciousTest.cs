@@ -19,19 +19,11 @@ namespace Enemy
         private void OnEnable()
         {
             EventManager.OnContinuousRiskUpdated += HandleContinuousRisk;
-
-            EventManager.OnSuspicionWarningStarted += HandleWarningStarted;
-            EventManager.OnSuspicionLookingStarted += HandleLookingStarted;
-            EventManager.OnSuspicionWarningEnded += HandleWarningEnded;
         }
 
         private void OnDisable()
         {
             EventManager.OnContinuousRiskUpdated -= HandleContinuousRisk;
-
-            EventManager.OnSuspicionWarningStarted -= HandleWarningStarted;
-            EventManager.OnSuspicionLookingStarted -= HandleLookingStarted;
-            EventManager.OnSuspicionWarningEnded -= HandleWarningEnded;
         }
 
         private void Start()
