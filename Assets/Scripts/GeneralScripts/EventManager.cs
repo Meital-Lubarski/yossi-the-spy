@@ -16,9 +16,6 @@ namespace GeneralScripts
         public static Action OnListenComplete;
         public static Action OnCleanerCaught;
 
-        // Day Management
-        public static Action<DayConfig> OnDayStarted;
-
         // Strikes
         public static Action<int> OnStrikeAdded;
 
@@ -36,7 +33,7 @@ namespace GeneralScripts
 
         // UI & Game State Navigation Events
         public static Action OnIntroFinished;
-        public static Action OnGameStarted;
+        public static Action<DayConfig> OnGameStarted;
         public static Action OnGamePaused;
         public static Action OnGameResumed;
         public static Action OnAllCluesCollected;

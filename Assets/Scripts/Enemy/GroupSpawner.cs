@@ -24,13 +24,13 @@ namespace Enemy
 
         private void OnEnable()
         {
-            EventManager.OnDayStarted += HandleDayStarted;
+            EventManager.OnGameStarted += HandleDayStarted;
             EventManager.OnGameOver += HandleDayEnded;
         }
 
         private void OnDisable()
         {
-            EventManager.OnDayStarted -= HandleDayStarted;
+            EventManager.OnGameStarted -= HandleDayStarted;
             EventManager.OnGameOver -= HandleDayEnded;
         }
 

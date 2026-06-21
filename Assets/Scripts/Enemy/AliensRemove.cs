@@ -9,12 +9,12 @@ namespace Enemy
         private void OnEnable()
         {
             // Whenever a new day starts, wipe the room clean
-            EventManager.OnDayStarted += ResetAllEnemies;
+            EventManager.OnGameStarted += ResetAllEnemies;
         }
 
         private void OnDisable()
         {
-            EventManager.OnDayStarted -= ResetAllEnemies;
+            EventManager.OnGameStarted -= ResetAllEnemies;
         }
 
         private void ResetAllEnemies(DayConfig config)

@@ -23,14 +23,14 @@ namespace Character
         private void OnEnable()
         {
             EventManager.OnListenStateChanged += HandleStateChange;
-            EventManager.OnDayStarted += StartDay;
+            EventManager.OnGameStarted += StartDay;
             EventManager.OnGroupZoneTriggered += HandleGroupZoneChanged;
         }
 
         private void OnDisable()
         {
             EventManager.OnListenStateChanged -= HandleStateChange;
-            EventManager.OnDayStarted -= StartDay;
+            EventManager.OnGameStarted -= StartDay;
             EventManager.OnGroupZoneTriggered -= HandleGroupZoneChanged;
         }
 

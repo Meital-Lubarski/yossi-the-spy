@@ -32,7 +32,6 @@ namespace UI.Conversation
         private void OnEnable()
         {
             EventManager.OnGameStarted += HandleGameStarted;
-            EventManager.OnDayStarted += HandleDayStarted;
 
             EventManager.OnListenStateChanged += HandleListenStateChanged;
             EventManager.OnAlienStartedTalking += HandleAlienStartedTalking;
@@ -43,7 +42,6 @@ namespace UI.Conversation
         private void OnDisable()
         {
             EventManager.OnGameStarted -= HandleGameStarted;
-            EventManager.OnDayStarted -= HandleDayStarted;
 
             EventManager.OnListenStateChanged -= HandleListenStateChanged;
             EventManager.OnAlienStartedTalking -= HandleAlienStartedTalking;
@@ -51,13 +49,7 @@ namespace UI.Conversation
             EventManager.OnConfusingHintCompleted -= HandleConfusingCompleted;
         }
 
-        private void HandleGameStarted()
-        {
-            ShowPanel();
-            ResetConversationState();
-        }
-
-        private void HandleDayStarted(DayConfig dayConfig)
+        private void HandleGameStarted(DayConfig dayConfig)
         {
             ShowPanel();
             ResetConversationState();

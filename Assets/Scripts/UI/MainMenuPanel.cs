@@ -1,5 +1,5 @@
+using System;
 using System.Collections;
-using GeneralScripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,6 +7,8 @@ namespace UI
 {
     public class MainMenuPanel : MonoBehaviour
     {
+        public event Action OnPlayClicked;
+
         [SerializeField] private GameObject panelObject;
         [SerializeField] private InputAction gameStartButton;
 
@@ -54,7 +56,7 @@ namespace UI
             if (!_isPanelActive) return;
             if (!_canPress) return;
 
-            EventManager.OnGameStarted?.Invoke();
+            OnPlayClicked?.Invoke();
         }
     }
 }
