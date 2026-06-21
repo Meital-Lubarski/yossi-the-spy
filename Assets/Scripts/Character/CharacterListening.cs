@@ -25,14 +25,24 @@ namespace Character
 
             _inputActions.Character.Listen.started += OnListenStarted;
             _inputActions.Character.Listen.canceled += OnListenCanceled;
+
             EventManager.OnGroupZoneTriggered += HandleGroupZoneChanged;
+            EventManager.OnListenComplete += ForceStopListening;
+            EventManager.OnCleanerCaught += ForceStopListening;
+            EventManager.OnCaughtGameOver += ForceStopListening;
+            EventManager.OnGameOver += ForceStopListening;
         }
 
         private void OnDisable()
         {
             _inputActions.Character.Listen.started -= OnListenStarted;
             _inputActions.Character.Listen.canceled -= OnListenCanceled;
+
             EventManager.OnGroupZoneTriggered -= HandleGroupZoneChanged;
+            EventManager.OnListenComplete -= ForceStopListening;
+            EventManager.OnCleanerCaught -= ForceStopListening;
+            EventManager.OnCaughtGameOver -= ForceStopListening;
+            EventManager.OnGameOver -= ForceStopListening;
 
             _inputActions.Disable();
         }
@@ -54,11 +64,9 @@ namespace Character
                 if (group == CurrentGroup)
                 {
                     _isInListenZone = false;
+                    CurrentGroup = null;
 
-                    if (_isHoldingListenButton)
-                    {
-                        EventManager.OnListenStateChanged?.Invoke(false);
-                    }
+                    EventManager.OnListenStateChanged?.Invoke(false);
                 }
             }
         }
@@ -74,6 +82,12 @@ namespace Character
         }
 
         private void OnListenCanceled(InputAction.CallbackContext context)
+        {
+            _isHoldingListenButton = false;
+            EventManager.OnListenStateChanged?.Invoke(false);
+        }
+
+        private void ForceStopListening()
         {
             _isHoldingListenButton = false;
             EventManager.OnListenStateChanged?.Invoke(false);

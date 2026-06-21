@@ -8,6 +8,8 @@ namespace UI
     public class StrikesUI : MonoBehaviour
     {
         [SerializeField] private Image[] heartImages;
+        [SerializeField] private Sprite fullHeartSprite;
+        [SerializeField] private Sprite emptyHeartSprite;
 
         private void OnEnable()
         {
@@ -21,12 +23,12 @@ namespace UI
             EventManager.OnGameStarted -= HandleGameStarted;
         }
 
-        private void HandleGameStarted(DayConfig config)
+        private void Start()
         {
             ResetHearts();
         }
 
-        private void Start()
+        private void HandleGameStarted(DayConfig config)
         {
             ResetHearts();
         }
@@ -34,9 +36,11 @@ namespace UI
         private void HandleStrike(int strikeCount)
         {
             int index = strikeCount - 1;
-            if (index >= 0 && index < heartImages.Length)
+
+            if (index >= 0 && index < heartImages.Length && heartImages[index] != null)
             {
-                heartImages[index].enabled = false;
+                heartImages[index].enabled = true;
+                heartImages[index].sprite = emptyHeartSprite;
             }
         }
 
@@ -45,7 +49,10 @@ namespace UI
             foreach (Image heart in heartImages)
             {
                 if (heart != null)
+                {
                     heart.enabled = true;
+                    heart.sprite = fullHeartSprite;
+                }
             }
         }
     }
