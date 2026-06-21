@@ -26,17 +26,5 @@ namespace Character
         {
             transform.position = targetPosition.position;
         }
-
-
-/*
-    private void SetPlayerState(bool isEnabled)
-    {
-        //if (_spriteRenderer != null) _spriteRenderer.enabled = isEnabled;
-        if (_rb != null)
-        {
-            _rb.linearVelocity = Vector2.zero;
-            _rb.simulated = isEnabled;
-        }
-    }*/
     }
 }

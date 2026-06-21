@@ -15,6 +15,7 @@ namespace Character
     
         private void OnEnable()
         {
+            //TODO: Remove this and only keep when losing 
             EventManager.OnDayStarted += HandleNewDayStarted;
         }
 

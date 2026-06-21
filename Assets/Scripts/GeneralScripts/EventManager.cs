@@ -16,11 +16,6 @@ namespace GeneralScripts
         public static Action OnListenComplete;
         public static Action OnCleanerCaught;
 
-        // Random Suspicion Events
-        public static Action<float> OnSuspicionWarningStarted;
-        public static Action OnSuspicionLookingStarted;
-        public static Action OnSuspicionWarningEnded;
-
         // Day Management
         public static Action<DayConfig> OnDayStarted;
 
