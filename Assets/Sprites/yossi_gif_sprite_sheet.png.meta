@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: 987ce13ae9aeeaf4f8e706cc7523a977
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6065345465887843031
+    second: yossi_gif_sprite_sheet_0
+  - first:
+      213: 2625333821757565777
+    second: yossi_gif_sprite_sheet_1
+  - first:
+      213: 7525979857247814352
+    second: yossi_gif_sprite_sheet_2
+  - first:
+      213: -7585608989907284318
+    second: yossi_gif_sprite_sheet_3
+  - first:
+      213: 5352764179087621898
+    second: yossi_gif_sprite_sheet_4
+  - first:
+      213: -7447750863607573390
+    second: yossi_gif_sprite_sheet_5
+  - first:
+      213: 3867580421187840604
+    second: yossi_gif_sprite_sheet_6
+  - first:
+      213: 1615387810294071452
+    second: yossi_gif_sprite_sheet_7
+  - first:
+      213: -507731193519644788
+    second: yossi_gif_sprite_sheet_8
+  - first:
+      213: 1740606326443164332
+    second: yossi_gif_sprite_sheet_9
+  - first:
+      213: 9119303893869729687
+    second: yossi_gif_sprite_sheet_10
+  - first:
+      213: 4479953101160587750
+    second: yossi_gif_sprite_sheet_11
+  - first:
+      213: 4611270743635031372
+    second: yossi_gif_sprite_sheet_12
+  - first:
+      213: -9021417116652400252
+    second: yossi_gif_sprite_sheet_13
+  - first:
+      213: -2247738811012174528
+    second: yossi_gif_sprite_sheet_14
+  - first:
+      213: -5013933922258214385
+    second: yossi_gif_sprite_sheet_15
+  - first:
+      213: -3547022161607901799
+    second: yossi_gif_sprite_sheet_16
+  - first:
+      213: 1291539596325645892
+    second: yossi_gif_sprite_sheet_17
+  - first:
+      213: -1565007438388948806
+    second: yossi_gif_sprite_sheet_18
+  - first:
+      213: 1133230248919294070
+    second: yossi_gif_sprite_sheet_19
+  - first:
+      213: -4882717569871896713
+    second: yossi_gif_sprite_sheet_20
+  - first:
+      213: 8948822849852959418
+    second: yossi_gif_sprite_sheet_21
+  - first:
+      213: -3719110017381639364
+    second: yossi_gif_sprite_sheet_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 1295
+        width: 186
+        height: 209
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d2654ec09f6c2450800000000000000
+      internalID: 6065345465887843031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 1296
+        width: 194
+        height: 207
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15bada6833f0f6420800000000000000
+      internalID: 2625333821757565777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 1296
+        width: 192
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d2400a4ec6a17860800000000000000
+      internalID: 7525979857247814352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 1296
+        width: 189
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ae019f50d08ab690800000000000000
+      internalID: -7585608989907284318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 1296
+        width: 187
+        height: 207
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ff3f429a6d84a40800000000000000
+      internalID: 5352764179087621898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 984
+        width: 169
+        height: 209
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 274df07ac0644a890800000000000000
+      internalID: -7447750863607573390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 983
+        width: 189
+        height: 211
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a2829d6e76ca530800000000000000
+      internalID: 3867580421187840604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 985
+        width: 182
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c90031f97a20b6610800000000000000
+      internalID: 1615387810294071452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 984
+        width: 187
+        height: 209
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8f50e86b2d24f8f0800000000000000
+      internalID: -507731193519644788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 985
+        width: 194
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca241755b30e72810800000000000000
+      internalID: 1740606326443164332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 674
+        width: 191
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79711f843964e8e70800000000000000
+      internalID: 9119303893869729687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 674
+        width: 186
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e126151c9dfb2e30800000000000000
+      internalID: 4479953101160587750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 674
+        width: 191
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c45748d4f468eff30800000000000000
+      internalID: 4611270743635031372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 674
+        width: 191
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4811e4f0eec7dc280800000000000000
+      internalID: -9021417116652400252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 674
+        width: 194
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04da2cdd57d6ec0e0800000000000000
+      internalID: -2247738811012174528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 362
+        width: 187
+        height: 209
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f02a484a9adea6ab0800000000000000
+      internalID: -5013933922258214385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 363
+        width: 182
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99d3cee032276cec0800000000000000
+      internalID: -3547022161607901799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 361
+        width: 189
+        height: 211
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44e67548b687ce110800000000000000
+      internalID: 1291539596325645892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_18
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 362
+        width: 169
+        height: 209
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab09bfbc60af74ae0800000000000000
+      internalID: -1565007438388948806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_19
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 364
+        width: 188
+        height: 206
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 670ef8348ea0abf00800000000000000
+      internalID: 1133230248919294070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_20
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 52
+        width: 189
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f1a3d6d3a1d3cb0800000000000000
+      internalID: -4882717569871896713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_21
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 52
+        width: 192
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aba626318fa903c70800000000000000
+      internalID: 8948822849852959418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yossi_gif_sprite_sheet_22
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 52
+        width: 193
+        height: 207
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3bde55d421136cc0800000000000000
+      internalID: -3719110017381639364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yossi_gif_sprite_sheet_0: 6065345465887843031
+      yossi_gif_sprite_sheet_1: 2625333821757565777
+      yossi_gif_sprite_sheet_10: 9119303893869729687
+      yossi_gif_sprite_sheet_11: 4479953101160587750
+      yossi_gif_sprite_sheet_12: 4611270743635031372
+      yossi_gif_sprite_sheet_13: -9021417116652400252
+      yossi_gif_sprite_sheet_14: -2247738811012174528
+      yossi_gif_sprite_sheet_15: -5013933922258214385
+      yossi_gif_sprite_sheet_16: -3547022161607901799
+      yossi_gif_sprite_sheet_17: 1291539596325645892
+      yossi_gif_sprite_sheet_18: -1565007438388948806
+      yossi_gif_sprite_sheet_19: 1133230248919294070
+      yossi_gif_sprite_sheet_2: 7525979857247814352
+      yossi_gif_sprite_sheet_20: -4882717569871896713
+      yossi_gif_sprite_sheet_21: 8948822849852959418
+      yossi_gif_sprite_sheet_22: -3719110017381639364
+      yossi_gif_sprite_sheet_3: -7585608989907284318
+      yossi_gif_sprite_sheet_4: 5352764179087621898
+      yossi_gif_sprite_sheet_5: -7447750863607573390
+      yossi_gif_sprite_sheet_6: 3867580421187840604
+      yossi_gif_sprite_sheet_7: 1615387810294071452
+      yossi_gif_sprite_sheet_8: -507731193519644788
+      yossi_gif_sprite_sheet_9: 1740606326443164332
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

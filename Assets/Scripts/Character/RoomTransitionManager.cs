@@ -16,12 +16,12 @@ namespace Character
         private void OnEnable()
         {
             //TODO: Remove this and only keep when losing 
-            EventManager.OnDayStarted += HandleNewDayStarted;
+            EventManager.OnGameStarted += HandleNewDayStarted;
         }
 
         private void OnDisable()
         {
-            EventManager.OnDayStarted -= HandleNewDayStarted;
+            EventManager.OnGameStarted -= HandleNewDayStarted;
         }
 
         private void HandleNewDayStarted(DayConfig config)

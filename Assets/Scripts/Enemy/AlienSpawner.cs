@@ -24,13 +24,13 @@ namespace Enemy
 
         private void OnEnable()
         {
-            EventManager.OnDayStarted += StartSpawning;
+            EventManager.OnGameStarted += StartSpawning;
             EventManager.OnGameOver += StopSpawning;
         }
 
         private void OnDisable()
         {
-            EventManager.OnDayStarted -= StartSpawning;
+            EventManager.OnGameStarted -= StartSpawning;
             EventManager.OnGameOver -= StopSpawning;
         }
 

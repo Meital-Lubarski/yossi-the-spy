@@ -13,12 +13,12 @@ namespace Character
 
         private void OnEnable()
         {
-            EventManager.OnDayStarted += HandleDayStarted;
+            EventManager.OnGameStarted += HandleDayStarted;
         }
 
         private void OnDisable()
         {
-            EventManager.OnDayStarted -= HandleDayStarted;
+            EventManager.OnGameStarted -= HandleDayStarted;
         }
 
         private void HandleDayStarted(DayConfig dayConfig)

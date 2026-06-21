@@ -31,7 +31,7 @@ public class UIManager : MonoBehaviour
 
     private void OnEnable()
     {
-        EventManager.OnGameStarted += HandleGameStarted;
+        if (mainMenuPanel != null) mainMenuPanel.OnPlayClicked += HandleGameStarted;
         EventManager.OnGamePaused += HandleGamePaused;
         EventManager.OnGameResumed += HandleGameResumed;
         EventManager.OnReturnToMainMenu += HandleReturnToMainMenu;
@@ -39,7 +39,7 @@ public class UIManager : MonoBehaviour
 
     private void OnDisable()
     {
-        EventManager.OnGameStarted -= HandleGameStarted;
+        if (mainMenuPanel != null) mainMenuPanel.OnPlayClicked -= HandleGameStarted;
         EventManager.OnGamePaused -= HandleGamePaused;
         EventManager.OnGameResumed -= HandleGameResumed;
         EventManager.OnReturnToMainMenu -= HandleReturnToMainMenu;
@@ -95,8 +95,6 @@ public class UIManager : MonoBehaviour
 
         if (daysHandle != null)
             daysHandle.ResetAndStartGame();
-        else
-            Debug.LogWarning("UIManager: DaysHandle reference is missing in the Inspector!");
     }
 
     private void HandleGamePaused()

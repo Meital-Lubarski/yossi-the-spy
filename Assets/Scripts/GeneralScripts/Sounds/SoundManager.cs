@@ -31,7 +31,6 @@ public class SoundManager : MonoSingleton<SoundManager>
     private float _prePauseVolume;
 
     private bool _gameplayStarted;
-    private bool _vacuumRequestedBeforeGameplayStarted;
 
     private void Awake()
     {
@@ -56,7 +55,6 @@ public class SoundManager : MonoSingleton<SoundManager>
         EventManager.OnReturnToMainMenu += TriggerTitleMusic;
 
         EventManager.OnListenStateChanged += HandleVacuumVolumeOnListening;
-        EventManager.OnDayStarted += HandleVacuumOnDayStarted;
         EventManager.OnListenComplete += StopVacuumLoop;
         EventManager.OnCleanerCaught += StopVacuumLoop;
 
@@ -76,7 +74,6 @@ public class SoundManager : MonoSingleton<SoundManager>
         EventManager.OnReturnToMainMenu -= TriggerTitleMusic;
 
         EventManager.OnListenStateChanged -= HandleVacuumVolumeOnListening;
-        EventManager.OnDayStarted -= HandleVacuumOnDayStarted;
         EventManager.OnListenComplete -= StopVacuumLoop;
         EventManager.OnCleanerCaught -= StopVacuumLoop;
 
@@ -96,7 +93,6 @@ public class SoundManager : MonoSingleton<SoundManager>
         if (sceneName == "MainMenuScene")
         {
             _gameplayStarted = false;
-            _vacuumRequestedBeforeGameplayStarted = false;
             StopVacuumLoop();
             PlayBGM(titleBGM);
         }
@@ -104,21 +100,15 @@ public class SoundManager : MonoSingleton<SoundManager>
         {
             StopVacuumLoop();
             _gameplayStarted = false;
-            _vacuumRequestedBeforeGameplayStarted = false;
             PlayBGM(titleBGM);
         }
     }
 
-    private void HandleGameStarted()
+    private void HandleGameStarted(DayConfig config)
     {
         _gameplayStarted = true;
         PlayBGM(playingBGM);
-
-        if (_vacuumRequestedBeforeGameplayStarted)
-        {
-            StartVacuumLoop();
-            _vacuumRequestedBeforeGameplayStarted = false;
-        }
+        StartVacuumLoop();
     }
 
     private void PlayBGM(AudioClip newClip)
@@ -179,17 +169,6 @@ public class SoundManager : MonoSingleton<SoundManager>
         source.Play();
 
         return audioSourcePoolable;
-    }
-
-    private void HandleVacuumOnDayStarted(DayConfig config)
-    {
-        if (!_gameplayStarted)
-        {
-            _vacuumRequestedBeforeGameplayStarted = true;
-            return;
-        }
-
-        StartVacuumLoop();
     }
 
     private void StartVacuumLoop()
@@ -272,7 +251,6 @@ public class SoundManager : MonoSingleton<SoundManager>
     private void TriggerTitleMusic()
     {
         _gameplayStarted = false;
-        _vacuumRequestedBeforeGameplayStarted = false;
         StopVacuumLoop();
         PlayBGM(titleBGM);
     }

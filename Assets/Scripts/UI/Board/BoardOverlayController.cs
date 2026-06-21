@@ -1,5 +1,6 @@
 using System.Collections;
 using Character;
+using DayManagement;
 using GeneralScripts;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -58,7 +59,7 @@ namespace UI.Board
             _isBoardOpen = false;
         }
 
-        private void HandleGameStarted()
+        private void HandleGameStarted(DayConfig config)
         {
             _isGamePlaying = true;
             _boardDisabled = false;

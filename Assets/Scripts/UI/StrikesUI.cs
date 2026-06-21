@@ -1,3 +1,4 @@
+using DayManagement;
 using GeneralScripts;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,13 +12,18 @@ namespace UI
         private void OnEnable()
         {
             EventManager.OnStrikeAdded += HandleStrike;
-            EventManager.OnGameStarted += ResetHearts;
+            EventManager.OnGameStarted += HandleGameStarted;
         }
 
         private void OnDisable()
         {
             EventManager.OnStrikeAdded -= HandleStrike;
-            EventManager.OnGameStarted -= ResetHearts;
+            EventManager.OnGameStarted -= HandleGameStarted;
+        }
+
+        private void HandleGameStarted(DayConfig config)
+        {
+            ResetHearts();
         }
 
         private void Start()

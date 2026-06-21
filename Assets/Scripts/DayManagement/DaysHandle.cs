@@ -6,7 +6,6 @@ namespace DayManagement
 {
     public class DaysHandle : MonoBehaviour
     {
-        //TODO: change the logic here in the hint collection
         public static int CluesNumber { get; private set; }
 
         [SerializeField] private DayConfig dayConfig;
@@ -26,8 +25,6 @@ namespace DayManagement
             _cluesCollected = DayState.cluesCollected;
             _strikes = DayState.strikes;
             CluesNumber = _cluesCollected;
-
-            StartRound();
         }
 
         private void OnEnable()
@@ -64,7 +61,7 @@ namespace DayManagement
         {
             yield return null;
             if (!_gameEnded)
-                EventManager.OnDayStarted?.Invoke(dayConfig);
+                EventManager.OnGameStarted?.Invoke(dayConfig);
         }
 
         private void HandleClueCollected()
@@ -80,10 +77,7 @@ namespace DayManagement
             if (_cluesCollected >= clueNeeded)
             {
                 EventManager.OnAllCluesCollected?.Invoke();
-                return;
             }
-
-            StartRound();
         }
 
         private void HandleCaught()
@@ -99,10 +93,7 @@ namespace DayManagement
             if (_strikes >= maxStrikes)
             {
                 EndGame();
-                return;
             }
-
-            StartRound();
         }
 
         private void EndGame()

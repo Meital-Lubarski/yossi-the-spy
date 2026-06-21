@@ -12,15 +12,20 @@ namespace DayManagement
         private void OnEnable()
         {
             EventManager.OnCleanerCaught += HandleCleanerCaught;
-            EventManager.OnGameStarted += ResetStrikes;
+            EventManager.OnGameStarted += HandleGameStarted;
             EventManager.ResetGame += ResetStrikes;
         }
 
         private void OnDisable()
         {
             EventManager.OnCleanerCaught -= HandleCleanerCaught;
-            EventManager.OnGameStarted -= ResetStrikes;
+            EventManager.OnGameStarted -= HandleGameStarted;
             EventManager.ResetGame -= ResetStrikes;
+        }
+
+        private void HandleGameStarted(DayConfig config)
+        {
+            ResetStrikes();
         }
 
         private void HandleCleanerCaught()
