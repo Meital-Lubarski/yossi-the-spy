@@ -6,12 +6,13 @@ namespace DayManagement
 {
     public class DaysHandle : MonoBehaviour
     {
+        //TODO: change the logic here in the hint collection
         public static int CluesNumber { get; private set; }
 
         [SerializeField] private DayConfig dayConfig;
 
         [Header("Clues")]
-        [SerializeField] private int clueNeeded = 5;
+        [SerializeField] private int clueNeeded = 6;
 
         [Header("Strikes")]
         [SerializeField] private int maxStrikes = 3;

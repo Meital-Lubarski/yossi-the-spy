@@ -11,10 +11,6 @@ namespace Character
         [Header("References")]
         [SerializeField] private CharacterListening characterListening;
 
-        [Header("Hint Collected Delay")]
-        [Tooltip("Seconds to pause after collecting a real hint before firing the event")]
-        [SerializeField] private float hintCollectedDelay = 2f;
-
         private DayConfig _currentDayConfig;
 
         private bool _isListening = false;
@@ -111,7 +107,8 @@ namespace Character
             if (_activeListeningGroup != null && _activeListeningGroup.IsRealHint)
             {
                 _isGameActive = false;
-                StartCoroutine(DelayedHintCollected());
+                //TODO: remove the hint collected event and change this logic
+                EventManager.OnListenComplete?.Invoke();
             }
             else
             {
@@ -121,12 +118,6 @@ namespace Character
                 }
                 EventManager.OnConfusingHintCompleted?.Invoke();
             }
-        }
-
-        private IEnumerator DelayedHintCollected()
-        {
-            yield return new WaitForSeconds(hintCollectedDelay);
-            EventManager.OnListenComplete?.Invoke();
         }
 
         private void TriggerCaught()
