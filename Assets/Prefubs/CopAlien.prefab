@@ -103,8 +103,8 @@ GameObject:
   - component: {fileID: 8765688336911144330}
   - component: {fileID: 7948764984627790885}
   - component: {fileID: 831551593186909039}
-  - component: {fileID: -6318588557478442101}
   - component: {fileID: 9036386567670665465}
+  - component: {fileID: 8789397155386469696}
   m_Layer: 0
   m_Name: CopAlien
   m_TagString: Untagged
@@ -122,7 +122,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 5.8, y: -1.6, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 5}
+  m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3969453466884138587}
@@ -212,7 +212,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e0ef5ac88a64bc44acbb83e80e6524d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.EnemyPrefub
-  listenZone: {fileID: -6318588557478442101}
+  listenZone: {fileID: 0}
   suspicionTest: {fileID: 7948764984627790885}
   spriteRenderer: {fileID: 8765688336911144330}
   regularEnemyColor: {r: 1, g: 1, b: 1, a: 1}
@@ -223,19 +223,6 @@ MonoBehaviour:
   maxTalkTime: 4
   idleSwayRadius: 0.3
   idleSwaySpeed: 0.5
---- !u!114 &-6318588557478442101
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5778902559145078728}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6ea30bb2fe680054c8e4d31b82a08ede, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy.ListenZone
-  playerTag: Player
 --- !u!70 &9036386567670665465
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -266,10 +253,24 @@ CapsuleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0.004871824, y: -0.23668443}
   m_Size: {x: 0.40301585, y: 0.19785154}
   m_Direction: 1
+--- !u!114 &8789397155386469696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5778902559145078728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9f1b63f4a4913b4fb5e29a1e54af98c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy.CopAlienStrike
+  playerTag: Player
+  timeToStrike: 1

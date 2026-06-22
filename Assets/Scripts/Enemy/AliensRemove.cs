@@ -24,7 +24,7 @@ namespace Enemy
         
             foreach (Alien alien in activeAliens)
             {
-                if (alien.gameObject.activeInHierarchy && !alien.IsWalker)
+                if (alien.gameObject.activeInHierarchy && !alien.IsCop)
                 {
                     AlienPool.Instance.Return(alien);
                 }

@@ -39,7 +39,7 @@ namespace Enemy
         [SerializeField] private float idleSwaySpeed = 0.5f;
 
         public bool IsTarget { get; private set; }
-        public bool IsWalker { get; set; }
+        public bool IsCop { get; set; }
 
         private EnemyState _currentState;
 

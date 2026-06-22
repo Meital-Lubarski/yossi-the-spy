@@ -64,7 +64,7 @@ namespace Enemy
             for (int i = 0; i < walkerPoolSize; i++)
             {
                 var alien = Instantiate(walkerPrefab, transform);
-                alien.IsWalker = true;
+                alien.IsCop = true;
                 alien.gameObject.SetActive(false);
                 _walkerPool.Push(alien);
             }
