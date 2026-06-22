@@ -6866,6 +6866,7 @@ MonoBehaviour:
   - {fileID: 1076172564}
   - {fileID: 1833085156}
   - {fileID: 1783947505}
+  doorEntryPoint: {fileID: 1023919774}
   realConversations:
   - {fileID: 1828833099}
   - {fileID: 1828833099}
