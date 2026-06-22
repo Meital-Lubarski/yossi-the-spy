@@ -26,12 +26,16 @@ namespace Enemy
         {
             EventManager.OnGameStarted += HandleDayStarted;
             EventManager.OnGameOver += HandleDayEnded;
+            EventManager.OnListenComplete += ReshuffleGroups;
+            EventManager.OnConfusingHintCompleted += ReshuffleGroups;
         }
 
         private void OnDisable()
         {
             EventManager.OnGameStarted -= HandleDayStarted;
             EventManager.OnGameOver -= HandleDayEnded;
+            EventManager.OnListenComplete -= ReshuffleGroups;
+            EventManager.OnConfusingHintCompleted -= ReshuffleGroups;
         }
 
         private void HandleDayStarted(DayConfig dayConfig)
@@ -52,6 +56,13 @@ namespace Enemy
         {
             DeactivateAllGroups();
             ReturnAllAliensToPool();
+        }
+
+        private void ReshuffleGroups()
+        {
+            DeactivateAllGroups();
+            ReturnAllAliensToPool();
+            SpawnGroups();
         }
 
         private void SpawnGroups()

@@ -9636,7 +9636,7 @@ MonoBehaviour:
   dayConfig:
     maxContinuousListenTime: 3
     cooldownRate: 2
-    numberOfGroups: 2
+    numberOfGroups: 4
     aliensPerGroup: 3
   clueNeeded: 6
   maxStrikes: 3
