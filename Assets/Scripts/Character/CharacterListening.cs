@@ -28,6 +28,7 @@ namespace Character
 
             EventManager.OnGroupZoneTriggered += HandleGroupZoneChanged;
             EventManager.OnListenComplete += ForceStopListening;
+            EventManager.OnConfusingHintCompleted += ForceStopListening;
             EventManager.OnCleanerCaught += ForceStopListening;
             EventManager.OnCaughtGameOver += ForceStopListening;
             EventManager.OnGameOver += ForceStopListening;
@@ -40,6 +41,7 @@ namespace Character
 
             EventManager.OnGroupZoneTriggered -= HandleGroupZoneChanged;
             EventManager.OnListenComplete -= ForceStopListening;
+            EventManager.OnConfusingHintCompleted -= ForceStopListening;
             EventManager.OnCleanerCaught -= ForceStopListening;
             EventManager.OnCaughtGameOver -= ForceStopListening;
             EventManager.OnGameOver -= ForceStopListening;

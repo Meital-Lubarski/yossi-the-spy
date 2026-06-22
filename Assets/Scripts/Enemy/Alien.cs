@@ -25,8 +25,6 @@ namespace Enemy
         [SerializeField] private SpriteRenderer spriteRenderer;
 
         [Header("Visuals")]
-        [Tooltip("Random sprite assigned each time the alien spawns")]
-        [SerializeField] private Sprite[] spritePool;
         [SerializeField] private Color regularEnemyColor = Color.white;
         [SerializeField] private Color targetEnemyColor = Color.magenta;
         [SerializeField] private Color groupAlienColor = Color.cyan;
@@ -84,7 +82,6 @@ namespace Enemy
 
             transform.position = startPoint.position;
             gameObject.SetActive(true);
-            RandomizeSprite();
 
             if (listenZone != null)
             {
@@ -127,7 +124,6 @@ namespace Enemy
             PickNewIdleTarget();
 
             gameObject.SetActive(true);
-            RandomizeSprite();
 
             if (listenZone != null)
             {
@@ -140,8 +136,6 @@ namespace Enemy
             }
 
             if (suspicionTest != null) suspicionTest.enabled = false;
-
-            //spriteRenderer.color = groupAlienColor;
         }
 
         private void Update()
@@ -174,12 +168,6 @@ namespace Enemy
             Vector2 randomOffset = Random.insideUnitCircle * idleSwayRadius;
             _idleTargetOffset = new Vector3(randomOffset.x, randomOffset.y, 0f);
             _idleSwayTimer = Random.Range(1.5f, 3.5f);
-        }
-
-        private void RandomizeSprite()
-        {
-            if (spritePool == null || spritePool.Length == 0) return;
-            spriteRenderer.sprite = spritePool[Random.Range(0, spritePool.Length)];
         }
 
         private void HandleGlobalTimer()
