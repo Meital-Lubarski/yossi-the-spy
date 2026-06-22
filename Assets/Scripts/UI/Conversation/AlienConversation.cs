@@ -184,7 +184,7 @@ namespace Enemy
             }
 
             string randomSpriteName = randomSpriteNames[Random.Range(0, randomSpriteNames.Length)];
-            string spriteTag = $"<sprite name=\"{randomSpriteName}\">";
+            string spriteTag = $"<sprite name=\"{randomSpriteName}\"></size>";
 
             string[] words = originalText.Split(' ');
             int randomPosition = Random.Range(0, words.Length + 1);
@@ -223,7 +223,7 @@ namespace Enemy
                 if (string.IsNullOrWhiteSpace(iconName)) continue;
 
                 string placeholder = "{" + iconName + "}";
-                string spriteTag = $"<sprite name=\"{iconName}\">";
+                string spriteTag = $"<sprite name=\"{iconName}\"></size>";
 
                 finalText = finalText.Replace(placeholder, spriteTag);
             }
