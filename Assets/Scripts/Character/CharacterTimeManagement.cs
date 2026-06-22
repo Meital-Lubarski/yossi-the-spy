@@ -25,6 +25,7 @@ namespace Character
             EventManager.OnListenStateChanged += HandleStateChange;
             EventManager.OnGameStarted += StartDay;
             EventManager.OnGroupZoneTriggered += HandleGroupZoneChanged;
+            EventManager.OnCleanerCaught += HandleCaught;
         }
 
         private void OnDisable()
@@ -32,6 +33,7 @@ namespace Character
             EventManager.OnListenStateChanged -= HandleStateChange;
             EventManager.OnGameStarted -= StartDay;
             EventManager.OnGroupZoneTriggered -= HandleGroupZoneChanged;
+            EventManager.OnCleanerCaught -= HandleCaught;
         }
 
         private void StartDay(DayConfig newConfig)
@@ -124,6 +126,14 @@ namespace Character
             {
                 EventManager.OnConfusingHintCompleted?.Invoke();
             }
+        }
+
+        private void HandleCaught()
+        {
+            _currentRiskTime = 0f;
+            _isListening = false;
+            _activeListeningGroup = null;
+            EventManager.OnContinuousRiskUpdated?.Invoke(0f);
         }
 
         private void TriggerCaught()

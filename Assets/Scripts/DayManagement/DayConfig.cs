@@ -13,7 +13,7 @@ namespace DayManagement
         
         [Header("Listening Groups")]
         [Tooltip("How many listening groups to spawn (1-3)")]
-        [Range(1, 3)] public int numberOfGroups;
+        [Range(1, 4)] public int numberOfGroups;
         [Tooltip("How many aliens per listening group (2-3)")]
         [Range(2, 3)] public int aliensPerGroup;
     }

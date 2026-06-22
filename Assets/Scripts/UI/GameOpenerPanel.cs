@@ -8,6 +8,7 @@ namespace UI
     public class GameOpenerPanel : MonoBehaviour
     {
         [SerializeField] private string sceneToMove;
+        [SerializeField] private GameObject TutorialPanel;
         
         public void StartGame()
         {
@@ -20,7 +21,7 @@ namespace UI
         
         public void ShowTutorial()
         {
-            //TODO: Might add a tutorial panel to show up
+            TutorialPanel.SetActive(true);
         }
         
         public void ExitGame()

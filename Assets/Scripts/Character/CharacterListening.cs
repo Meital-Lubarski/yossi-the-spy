@@ -92,6 +92,8 @@ namespace Character
         private void ForceStopListening()
         {
             _isHoldingListenButton = false;
+            _isInListenZone = false;
+            CurrentGroup = null;
             EventManager.OnListenStateChanged?.Invoke(false);
         }
     }

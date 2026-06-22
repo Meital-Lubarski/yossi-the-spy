@@ -14,14 +14,21 @@ namespace Character
         private void OnEnable()
         {
             EventManager.OnGameStarted += HandleDayStarted;
+            EventManager.OnCleanerCaught += SpawnCharacter;
         }
 
         private void OnDisable()
         {
             EventManager.OnGameStarted -= HandleDayStarted;
+            EventManager.OnCleanerCaught -= SpawnCharacter;
         }
 
         private void HandleDayStarted(DayConfig dayConfig)
+        {
+            SpawnCharacter();
+        }
+
+        private void SpawnCharacter()
         {
             if (character == null || spawnPoints == null || spawnPoints.Length == 0) return;
 

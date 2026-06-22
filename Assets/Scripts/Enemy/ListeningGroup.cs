@@ -25,6 +25,7 @@ namespace Enemy
             if (assignedConversation != null)
             {
                 conversation = assignedConversation;
+                conversation.ResetConversationState();
             }
 
             gameObject.SetActive(true);
