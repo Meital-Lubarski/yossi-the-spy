@@ -104,18 +104,24 @@ namespace Character
 
         private void HandleListeningCompleted()
         {
-            if (_activeListeningGroup != null && _activeListeningGroup.IsRealHint)
+            bool isReal = _activeListeningGroup != null && _activeListeningGroup.IsRealHint;
+
+            if (!isReal && _activeListeningGroup != null)
             {
-                _isGameActive = false;
-                //TODO: remove the hint collected event and change this logic
+                _activeListeningGroup.HasBeenCompleted = true;
+            }
+
+            _currentRiskTime = 0f;
+            _isListening = false;
+            _activeListeningGroup = null;
+            EventManager.OnContinuousRiskUpdated?.Invoke(0f);
+
+            if (isReal)
+            {
                 EventManager.OnListenComplete?.Invoke();
             }
             else
             {
-                if (_activeListeningGroup != null)
-                {
-                    _activeListeningGroup.HasBeenCompleted = true;
-                }
                 EventManager.OnConfusingHintCompleted?.Invoke();
             }
         }
