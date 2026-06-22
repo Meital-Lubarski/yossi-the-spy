@@ -24,10 +24,8 @@ namespace Enemy
         
             foreach (Alien alien in activeAliens)
             {
-                if (alien.gameObject.activeInHierarchy)
+                if (alien.gameObject.activeInHierarchy && !alien.IsWalker)
                 {
-                    // Force the alien back into the pool. 
-                    // The SimplePool handles turning gameObject.SetActive(false).
                     AlienPool.Instance.Return(alien);
                 }
             }

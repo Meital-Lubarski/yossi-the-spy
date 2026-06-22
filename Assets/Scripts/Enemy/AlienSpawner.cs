@@ -7,6 +7,10 @@ namespace Enemy
 {
     public class AlienSpawner : MonoBehaviour
     {
+        [Header("Walker Prefab")]
+        [SerializeField] private Alien walkerPrefab;
+        [SerializeField] private int walkerPoolSize = 5;
+
         [Header("Spawn Settings")]
         [SerializeField] private float minSpawnDelay = 1f;
         [SerializeField] private float maxSpawnDelay = 2.5f;
@@ -21,6 +25,8 @@ namespace Enemy
         private float _nextSpawnTimer = 0f;
 
         private HashSet<Transform> _occupiedWaypoints = new HashSet<Transform>();
+        private readonly Stack<Alien> _walkerPool = new Stack<Alien>();
+        private readonly List<Alien> _activeWalkers = new List<Alien>();
 
         private void OnEnable()
         {
@@ -40,12 +46,42 @@ namespace Enemy
             _isSpawningActive = true;
             _occupiedWaypoints.Clear();
 
+            ReturnAllWalkers();
+            InitializePool();
             SetNextSpawnTimer();
         }
 
         private void StopSpawning()
         {
             _isSpawningActive = false;
+            ReturnAllWalkers();
+        }
+
+        private void InitializePool()
+        {
+            if (_walkerPool.Count > 0) return;
+
+            for (int i = 0; i < walkerPoolSize; i++)
+            {
+                var alien = Instantiate(walkerPrefab, transform);
+                alien.IsWalker = true;
+                alien.gameObject.SetActive(false);
+                _walkerPool.Push(alien);
+            }
+        }
+
+        private void ReturnAllWalkers()
+        {
+            foreach (Alien walker in _activeWalkers)
+            {
+                if (walker != null && walker.gameObject.activeSelf)
+                {
+                    walker.Reset();
+                    walker.gameObject.SetActive(false);
+                    _walkerPool.Push(walker);
+                }
+            }
+            _activeWalkers.Clear();
         }
 
         private void Update()
@@ -63,8 +99,10 @@ namespace Enemy
         private void SpawnWalker()
         {
             if (_occupiedWaypoints.Count >= patrolPoints.Count) return;
+            if (_walkerPool.Count == 0) return;
 
-            Alien newAlien = AlienPool.Instance.Get();
+            Alien newAlien = _walkerPool.Pop();
+            newAlien.gameObject.SetActive(true);
             newAlien.Initialize(
                 false,
                 _currentDayConfig,
@@ -73,11 +111,14 @@ namespace Enemy
                 this,
                 ReturnToPool
             );
+            _activeWalkers.Add(newAlien);
         }
 
         private void ReturnToPool(Alien enemy)
         {
-            AlienPool.Instance.Return(enemy);
+            _activeWalkers.Remove(enemy);
+            enemy.gameObject.SetActive(false);
+            _walkerPool.Push(enemy);
         }
 
         private void SetNextSpawnTimer()

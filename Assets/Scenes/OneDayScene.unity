@@ -22791,6 +22791,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e8eb0e09efdc574e91412a808e1fe89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.EnemySpawner
+  walkerPrefab: {fileID: 831551593186909039, guid: a5a3e302c4353a54a8bb0398a5c99543, type: 3}
+  walkerPoolSize: 5
   minSpawnDelay: 5
   maxSpawnDelay: 6
   startPoint: {fileID: 125986675}
