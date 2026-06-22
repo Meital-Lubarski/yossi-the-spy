@@ -37,6 +37,7 @@ namespace UI.Conversation
             EventManager.OnAlienStartedTalking += HandleAlienStartedTalking;
             EventManager.OnAlienStoppedTalking += HandleAlienStoppedTalking;
             EventManager.OnConfusingHintCompleted += HandleConfusingCompleted;
+            EventManager.OnCleanerCaught += ResetConversationState;
         }
 
         private void OnDisable()
@@ -47,6 +48,7 @@ namespace UI.Conversation
             EventManager.OnAlienStartedTalking -= HandleAlienStartedTalking;
             EventManager.OnAlienStoppedTalking -= HandleAlienStoppedTalking;
             EventManager.OnConfusingHintCompleted -= HandleConfusingCompleted;
+            EventManager.OnCleanerCaught -= ResetConversationState;
         }
 
         private void HandleGameStarted(DayConfig dayConfig)
