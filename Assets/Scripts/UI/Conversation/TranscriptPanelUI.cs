@@ -80,10 +80,9 @@ namespace UI.Conversation
                     return;
 
                 ListeningGroup currentGroup = characterListening.CurrentGroup;
-                bool isSameGroup = currentGroup == _lastListenedGroup;
                 _lastListenedGroup = currentGroup;
 
-                if (isSameGroup && _activeConversation == conversation && !_activeConversation.IsFinished)
+                if (_activeConversation == conversation && !_activeConversation.IsFinished)
                 {
                     _activeConversation.ResumeConversation();
                     ResumeTypingCurrentLine();
@@ -187,12 +186,6 @@ namespace UI.Conversation
             transcriptText.text = _fullTranscript;
             transcriptText.maxVisibleCharacters = int.MaxValue;
 
-            if (_currentLineIsRealHint && !_advancedRealHintForCurrentLine)
-            {
-                DayState.cluesCollected++;
-                _advancedRealHintForCurrentLine = true;
-            }
-
             _currentFullTextToShow = "";
             _typingCoroutine = null;
             ScrollToBottom();
@@ -260,20 +253,19 @@ namespace UI.Conversation
         private void HandleListenCompleted()
         {
             CommitInProgressText();
-
-            if (_currentLineIsRealHint && !_advancedRealHintForCurrentLine)
-            {
-                DayState.cluesCollected++;
-                _advancedRealHintForCurrentLine = true;
-            }
-
             ResetConversationReferences();
-        }
 
+            _currentLineIsRealHint = false;
+            _advancedRealHintForCurrentLine = false;
+        }
         private void HandleCaught()
         {
-            CommitInProgressText();
-            ResetConversationReferences();
+            if (_activeConversation != null)
+            {
+                _activeConversation.PauseConversation();
+            }
+
+            PauseTypingCurrentLine();
         }
 
         private void HandleConfusingCompleted()
@@ -313,7 +305,11 @@ namespace UI.Conversation
         {
             if (_activeConversation != null)
             {
-                _activeConversation.ResetConversationState();
+                if (!_currentLineIsRealHint)
+                {
+                    _activeConversation.ResetConversationState();
+                }
+
                 _activeConversation = null;
             }
 

@@ -35,7 +35,7 @@ namespace UI.Board
 
             EventManager.OnGameStarted += HandleGameStarted;
             EventManager.OnGameOver += DisableBoard;
-            EventManager.OnAllCluesCollected += DisableBoard;
+            //EventManager.OnAllCluesCollected += DisableBoard;
 
             _canPress = false;
             StartCoroutine(EnableInputAfterDelay());
@@ -48,7 +48,7 @@ namespace UI.Board
 
             EventManager.OnGameStarted -= HandleGameStarted;
             EventManager.OnGameOver -= DisableBoard;
-            EventManager.OnAllCluesCollected -= DisableBoard;
+            //EventManager.OnAllCluesCollected -= DisableBoard;
         }
 
         private void Start()

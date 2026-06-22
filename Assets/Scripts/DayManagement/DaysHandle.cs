@@ -68,6 +68,12 @@ namespace DayManagement
         {
             if (_gameEnded) return;
 
+            if (_cluesCollected >= clueNeeded)
+            {
+                Debug.Log("Clue ignored. Already collected all clues.");
+                return;
+            }
+
             _cluesCollected++;
             DayState.cluesCollected = _cluesCollected;
             CluesNumber = _cluesCollected;

@@ -35,17 +35,33 @@ namespace Enemy
 
         private Coroutine conversationCoroutine;
         private int _currentLineIndex;
+        private int _chosenRealHintIndex = -1;
         private float _lineTimeElapsed;
         private bool _isFinished;
 
         public bool IsFinished => _isFinished;
+        public int CurrentRealHintIndex => _chosenRealHintIndex;
 
         public void StartConversation()
         {
-            StopConversation();
+            if (conversationCoroutine != null) return;
+            if (_isFinished) return;
+
+            if (_lineTimeElapsed > 0f)
+            {
+                ResumeConversation();
+                return;
+            }
+
             _currentLineIndex = 0;
             _lineTimeElapsed = 0f;
             _isFinished = false;
+
+            if (chooseLineByCollectedClues && _chosenRealHintIndex < 0)
+            {
+                _chosenRealHintIndex = Mathf.Clamp(DayState.cluesCollected, 0, lines.Length - 1);
+            }
+
             conversationCoroutine = StartCoroutine(PlayConversation(false));
         }
 
@@ -68,6 +84,7 @@ namespace Enemy
         {
             PauseConversation();
             _currentLineIndex = 0;
+            _chosenRealHintIndex = -1;
             _lineTimeElapsed = 0f;
             _isFinished = false;
         }
@@ -92,16 +109,28 @@ namespace Enemy
 
             if (chooseLineByCollectedClues)
             {
-                int clueIndex = Mathf.Clamp(DayState.cluesCollected, 0, lines.Length - 1);
+                if (_chosenRealHintIndex < 0)
+                {
+                    _chosenRealHintIndex = Mathf.Clamp(DayState.cluesCollected, 0, lines.Length - 1);
+                }
+
                 float startTime = resuming ? _lineTimeElapsed : 0f;
-                yield return PlayLine(lines[clueIndex], lines[clueIndex].duration, startTime, !resuming);
+
+                yield return PlayLine(
+                    lines[_chosenRealHintIndex],
+                    lines[_chosenRealHintIndex].duration,
+                    startTime,
+                    !resuming
+                );
             }
             else
             {
                 int startIndex = resuming ? _currentLineIndex : 0;
+
                 for (int i = startIndex; i < lines.Length; i++)
                 {
                     _currentLineIndex = i;
+
                     bool isResumedLine = resuming && i == startIndex;
                     float startTime = isResumedLine ? _lineTimeElapsed : 0f;
 
@@ -139,6 +168,7 @@ namespace Enemy
             }
 
             _lineTimeElapsed = startTime;
+
             while (_lineTimeElapsed < duration)
             {
                 _lineTimeElapsed += Time.deltaTime;
