@@ -6464,7 +6464,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec12fa001fc24a82b56e460b21ca428f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.EnemyPool
-  prefab: {fileID: 831551593186909039, guid: 44711132eb20ffc4d9eb8456bcd40cfd, type: 3}
+  prefabs:
+  - {fileID: 831551593186909039, guid: 9d0d88f79f9e36146bb1cb88398b5cfc, type: 3}
+  - {fileID: 831551593186909039, guid: a08455ecfa56f9242bcc521c44eb1eb4, type: 3}
+  - {fileID: 831551593186909039, guid: 44711132eb20ffc4d9eb8456bcd40cfd, type: 3}
   poolSize: 2
   increaseSize: 3
 --- !u!4 &575053797
@@ -8501,8 +8504,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 383, y: -16}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 520.0501, y: -16}
+  m_SizeDelta: {x: 397.6999, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &711618578
 GameObject:
