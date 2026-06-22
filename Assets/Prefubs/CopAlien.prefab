@@ -27,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 0, y: -0.236, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.31, z: 0.2}
+  m_LocalScale: {x: 0.2, y: 0.23, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2480993067241000289}
@@ -218,7 +218,7 @@ MonoBehaviour:
   regularEnemyColor: {r: 1, g: 1, b: 1, a: 1}
   targetEnemyColor: {r: 1, g: 0, b: 1, a: 1}
   groupAlienColor: {r: 0, g: 1, b: 1, a: 1}
-  moveSpeed: 3
+  moveSpeed: 1.5
   minTalkTime: 3
   maxTalkTime: 4
   idleSwayRadius: 0.3
@@ -257,8 +257,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.004871824, y: -0.23668443}
-  m_Size: {x: 0.40301585, y: 0.19785154}
+  m_Offset: {x: 0.0018194335, y: -0.23668441}
+  m_Size: {x: 0.45804065, y: 0.19785157}
   m_Direction: 1
 --- !u!114 &8789397155386469696
 MonoBehaviour:
