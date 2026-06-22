@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5489754300666122669}
   - component: {fileID: 831551593186909039}
   - component: {fileID: -6318588557478442101}
+  - component: {fileID: 159976554857387589}
   m_Layer: 0
   m_Name: PurpleAlien
   m_TagString: Untagged
@@ -190,3 +191,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.ListenZone
   playerTag: Player
+--- !u!95 &159976554857387589
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5778902559145078728}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e82a9f4e32255e243a0f97e87f7eb6c5, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

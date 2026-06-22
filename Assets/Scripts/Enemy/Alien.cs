@@ -14,7 +14,8 @@ namespace Enemy
             MovingToWaypoint,
             Talking,
             Exiting,
-            GroupIdle
+            GroupIdle,
+            GroupWalkingIn
         }
 
         [Header("Components")]
@@ -53,6 +54,10 @@ namespace Enemy
         private Vector3 _idleCenter;
         private Vector3 _idleTargetOffset;
         private float _idleSwayTimer;
+
+        // Walk-In Variables
+        private Vector3 _walkInTarget;
+        private Action _onArrivedAtGroup;
 
         // Timers & Logic
         private float _leaveTimer;
@@ -139,8 +144,43 @@ namespace Enemy
             if (suspicionTest != null) suspicionTest.enabled = false;
         }
 
+        public void InitializeAsGroupMemberWalkIn(Transform idlePosition, Vector3 startPosition, Action onArrived)
+        {
+            Reset();
+
+            IsTarget = false;
+            _spawner = null;
+            _onReturnToPool = null;
+            _currentState = EnemyState.GroupWalkingIn;
+
+            transform.position = startPosition;
+            _idleCenter = idlePosition.position;
+            _walkInTarget = idlePosition.position;
+            _onArrivedAtGroup = onArrived;
+
+            gameObject.SetActive(true);
+
+            if (listenZone != null)
+            {
+                Collider2D zoneCollider = listenZone.GetComponent<Collider2D>();
+                if (zoneCollider != null)
+                {
+                    zoneCollider.enabled = false;
+                }
+                listenZone.enabled = false;
+            }
+
+            if (suspicionTest != null) suspicionTest.enabled = false;
+        }
+
         private void Update()
         {
+            if (_currentState == EnemyState.GroupWalkingIn)
+            {
+                HandleGroupWalkIn();
+                return;
+            }
+
             if (_currentState == EnemyState.GroupIdle)
             {
                 HandleGroupIdle();
@@ -149,6 +189,20 @@ namespace Enemy
 
             HandleGlobalTimer();
             HandleStateMachine();
+        }
+
+        private void HandleGroupWalkIn()
+        {
+            transform.position = Vector3.MoveTowards(transform.position, _walkInTarget, moveSpeed * Time.deltaTime);
+
+            if (Vector3.Distance(transform.position, _walkInTarget) < 0.1f)
+            {
+                _currentState = EnemyState.GroupIdle;
+                _idleSwayTimer = Random.Range(0f, 10f);
+                PickNewIdleTarget();
+                _onArrivedAtGroup?.Invoke();
+                _onArrivedAtGroup = null;
+            }
         }
 
         private void HandleGroupIdle()

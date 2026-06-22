@@ -22,7 +22,6 @@ namespace UI.Conversation
 
         [Header("Typing Settings")]
         [SerializeField] private float defaultTypingSpeed = 0.008f;
-        [SerializeField] private float typingSpeedMultiplier = 0.45f;
 
         private bool _isListening;
         private AlienConversation _activeConversation;
@@ -33,6 +32,7 @@ namespace UI.Conversation
 
         private string _currentFullTextToShow = "";
         private int _currentTotalVisibleCharacters;
+        private int _baseVisibleCharacters;
         private float _currentTypingSpeed;
         private bool _currentLineIsRealHint;
         private bool _advancedRealHintForCurrentLine;
@@ -50,6 +50,8 @@ namespace UI.Conversation
             EventManager.OnListenStateChanged += HandleListenStateChanged;
             EventManager.OnAlienStartedTalking += HandleAlienStartedTalking;
             EventManager.OnConfusingHintCompleted += HandleConfusingCompleted;
+            EventManager.OnListenComplete += HandleListenCompleted;
+            EventManager.OnCleanerCaught += HandleCaught;
             EventManager.ResetGame += ClearTranscript;
         }
 
@@ -58,6 +60,8 @@ namespace UI.Conversation
             EventManager.OnListenStateChanged -= HandleListenStateChanged;
             EventManager.OnAlienStartedTalking -= HandleAlienStartedTalking;
             EventManager.OnConfusingHintCompleted -= HandleConfusingCompleted;
+            EventManager.OnListenComplete -= HandleListenCompleted;
+            EventManager.OnCleanerCaught -= HandleCaught;
             EventManager.ResetGame -= ClearTranscript;
         }
 
@@ -86,6 +90,8 @@ namespace UI.Conversation
                 }
                 else
                 {
+                    CommitInProgressText();
+
                     if (_activeConversation != null)
                         _activeConversation.ResetConversationState();
 
@@ -130,11 +136,11 @@ namespace UI.Conversation
             transcriptText.text = _currentFullTextToShow;
             transcriptText.ForceMeshUpdate();
 
-            int baseVisibleCharacters = GetVisibleCharacterCount(baseTranscript);
+            _baseVisibleCharacters = GetVisibleCharacterCount(baseTranscript);
             _currentTotalVisibleCharacters = transcriptText.textInfo.characterCount;
             _currentTypingSpeed = CalculateTypingSpeed(text, duration);
 
-            transcriptText.maxVisibleCharacters = baseVisibleCharacters;
+            transcriptText.maxVisibleCharacters = _baseVisibleCharacters;
             ScrollToBottom();
 
             _typingCoroutine = StartCoroutine(TypeCurrentLine());
@@ -142,13 +148,41 @@ namespace UI.Conversation
 
         private IEnumerator TypeCurrentLine()
         {
-            while (transcriptText.maxVisibleCharacters < _currentTotalVisibleCharacters)
+            int startVisible = transcriptText.maxVisibleCharacters;
+            int charsToType = _currentTotalVisibleCharacters - startVisible;
+
+            if (charsToType <= 0)
             {
-                transcriptText.maxVisibleCharacters++;
-                ScrollToBottom();
-                yield return new WaitForSeconds(_currentTypingSpeed);
+                CommitCurrentLine();
+                yield break;
             }
 
+            float totalTime = charsToType * _currentTypingSpeed;
+            float elapsed = 0f;
+
+            transcriptText.maxVisibleCharacters = startVisible + 1;
+            ScrollToBottom();
+
+            while (transcriptText.maxVisibleCharacters < _currentTotalVisibleCharacters)
+            {
+                elapsed += Time.deltaTime;
+                int revealed = 1 + Mathf.FloorToInt((elapsed / totalTime) * (charsToType - 1));
+                int newVisible = Mathf.Min(startVisible + revealed, _currentTotalVisibleCharacters);
+
+                if (newVisible > transcriptText.maxVisibleCharacters)
+                {
+                    transcriptText.maxVisibleCharacters = newVisible;
+                    ScrollToBottom();
+                }
+
+                yield return null;
+            }
+
+            CommitCurrentLine();
+        }
+
+        private void CommitCurrentLine()
+        {
             _fullTranscript = _currentFullTextToShow;
             transcriptText.text = _fullTranscript;
             transcriptText.maxVisibleCharacters = int.MaxValue;
@@ -161,7 +195,6 @@ namespace UI.Conversation
 
             _currentFullTextToShow = "";
             _typingCoroutine = null;
-
             ScrollToBottom();
         }
 
@@ -221,20 +254,69 @@ namespace UI.Conversation
             if (visibleCharacters <= 0)
                 return defaultTypingSpeed;
 
-            return Mathf.Max(0.003f, (duration / visibleCharacters) * typingSpeedMultiplier);
+            return Mathf.Max(0.003f, duration / visibleCharacters);
+        }
+
+        private void HandleListenCompleted()
+        {
+            CommitInProgressText();
+
+            if (_currentLineIsRealHint && !_advancedRealHintForCurrentLine)
+            {
+                DayState.cluesCollected++;
+                _advancedRealHintForCurrentLine = true;
+            }
+
+            ResetConversationReferences();
+        }
+
+        private void HandleCaught()
+        {
+            CommitInProgressText();
+            ResetConversationReferences();
         }
 
         private void HandleConfusingCompleted()
         {
+            CommitInProgressText();
+            ResetConversationReferences();
+        }
+
+        private void CommitInProgressText()
+        {
             PauseTypingCurrentLine();
 
+            if (string.IsNullOrEmpty(_currentFullTextToShow)) return;
+
+            transcriptText.text = _currentFullTextToShow;
+            transcriptText.ForceMeshUpdate();
+
+            int visibleChars = transcriptText.maxVisibleCharacters;
+            int totalChars = transcriptText.textInfo.characterCount;
+
+            if (visibleChars >= totalChars)
+            {
+                _fullTranscript = _currentFullTextToShow;
+            }
+            else if (visibleChars > _baseVisibleCharacters)
+            {
+                int cutIndex = transcriptText.textInfo.characterInfo[visibleChars].index;
+                _fullTranscript = _currentFullTextToShow.Substring(0, cutIndex);
+            }
+
+            transcriptText.text = _fullTranscript;
+            transcriptText.maxVisibleCharacters = int.MaxValue;
+            _currentFullTextToShow = "";
+        }
+
+        private void ResetConversationReferences()
+        {
             if (_activeConversation != null)
             {
                 _activeConversation.ResetConversationState();
                 _activeConversation = null;
             }
 
-            _currentFullTextToShow = "";
             _lastListenedGroup = null;
         }
 
@@ -244,6 +326,7 @@ namespace UI.Conversation
 
             _fullTranscript = "";
             _currentFullTextToShow = "";
+            _baseVisibleCharacters = 0;
 
             if (transcriptText != null)
             {
