@@ -1,0 +1,13 @@
+using System;
+
+namespace Tutorial
+{
+    public static class TutorialEventManager
+    {
+        public static Action OnTutorialStart;
+        public static Action OnPlayerMoved;
+        public static Action OnInsertAliens;
+        public static Action OnSpaceRecognition;
+        public static Action OnBarRecognition;
+    }
+}
