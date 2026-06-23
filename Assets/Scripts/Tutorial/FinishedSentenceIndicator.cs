@@ -1,52 +1,49 @@
 using System.Collections;
-using Enemy;
 using GeneralScripts;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Tutorial
 {
     public class FinishedSentenceIndicator : MonoBehaviour
     {
         [Header("Settings")]
-        [Tooltip("Time in seconds the player must press the movement keys continuously before the action triggers.")]
-        [SerializeField] private float delayBeforeAction = 2f;
+        [SerializeField] private float delayAfterFinish = 1f;
 
         [SerializeField] private GameObject transcriptPanel;
-        
-        private Coroutine _actionCoroutine;
-        
+
+        private bool _waitingForConversationEnd;
+
         private void OnEnable()
         {
             TutorialEventManager.OnTranscriptRecognition += StartTextPanel;
+            EventManager.OnAlienStoppedTalking += HandleConversationFinished;
         }
 
         private void OnDisable()
         {
             TutorialEventManager.OnTranscriptRecognition -= StartTextPanel;
+            EventManager.OnAlienStoppedTalking -= HandleConversationFinished;
         }
 
         private void StartTextPanel()
         {
             transcriptPanel.SetActive(true);
+            _waitingForConversationEnd = true;
         }
-/*
-        private void HandleGroupZoneChanged(ListeningGroup group, bool entered)
-        {
-            _isInListenZone = entered;
 
-            if (!entered && _actionCoroutine != null)
-            {
-                StopCoroutine(_actionCoroutine);
-                _actionCoroutine = null;
-            }
-        }*/
-        private IEnumerator WaitAndPerformAction()
+        private void HandleConversationFinished()
         {
-            yield return new WaitForSeconds(delayBeforeAction);
-            
+            if (!_waitingForConversationEnd) return;
+            _waitingForConversationEnd = false;
+
+            StartCoroutine(AdvanceAfterDelay());
+        }
+
+        private IEnumerator AdvanceAfterDelay()
+        {
+            yield return new WaitForSeconds(delayAfterFinish);
+
             transcriptPanel.SetActive(false);
-            
             TutorialEventManager.OnBarRecognition?.Invoke();
         }
     }
