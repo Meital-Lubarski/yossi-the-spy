@@ -8,6 +8,8 @@ namespace Tutorial
         public static Action OnPlayerMoved;
         public static Action OnInsertAliens;
         public static Action OnSpaceRecognition;
+        public static Action OnTranscriptRecognition;
         public static Action OnBarRecognition;
+        public static Action OnCopRecognition;
     }
 }

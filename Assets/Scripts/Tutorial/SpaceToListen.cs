@@ -1,4 +1,6 @@
 using System.Collections;
+using Enemy;
+using GeneralScripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,6 +16,9 @@ namespace Tutorial
 
         private InputSystem_Actions _inputActions;
         private Coroutine _actionCoroutine;
+        
+        private bool _isInListenZone = false;
+        private bool _isTutorialStepActive = false;
 
         private void Awake()
         {
@@ -27,11 +32,13 @@ namespace Tutorial
             _inputActions.Character.Listen.canceled += OnListenCanceled;
 
             TutorialEventManager.OnSpaceRecognition += StartDetectingListening;
+            EventManager.OnGroupZoneTriggered += HandleGroupZoneChanged;
         }
 
         private void OnDisable()
         {
             TutorialEventManager.OnSpaceRecognition -= StartDetectingListening;
+            EventManager.OnGroupZoneTriggered -= HandleGroupZoneChanged;
             
             _inputActions.Character.Listen.performed -= OnListenPerformed;
             _inputActions.Character.Listen.canceled -= OnListenCanceled;
@@ -40,11 +47,27 @@ namespace Tutorial
 
         private void StartDetectingListening()
         {
+            _isTutorialStepActive = true;
             spacePanel.SetActive(true);
         }
+
+        private void HandleGroupZoneChanged(ListeningGroup group, bool entered)
+        {
+            _isInListenZone = entered;
+
+            if (!entered && _actionCoroutine != null)
+            {
+                StopCoroutine(_actionCoroutine);
+                _actionCoroutine = null;
+            }
+        }
+
         private void OnListenPerformed(InputAction.CallbackContext context)
         {
-            _actionCoroutine = StartCoroutine(WaitAndPerformAction());
+            if (_isTutorialStepActive && _isInListenZone)
+            {
+                _actionCoroutine = StartCoroutine(WaitAndPerformAction());
+            }
         }
 
         private void OnListenCanceled(InputAction.CallbackContext context)
@@ -61,8 +84,9 @@ namespace Tutorial
             yield return new WaitForSeconds(delayBeforeAction);
             
             spacePanel.SetActive(false);
+            _isTutorialStepActive = false;
             
-            TutorialEventManager.OnBarRecognition?.Invoke();
+            TutorialEventManager.OnTranscriptRecognition?.Invoke();
         }
     }
 }
