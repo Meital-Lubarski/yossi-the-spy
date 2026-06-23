@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3969453466884138587}
   - component: {fileID: 7832287130943574126}
+  - component: {fileID: 2002816529710489799}
   m_Layer: 0
   m_Name: Capsule
   m_TagString: Untagged
@@ -91,6 +92,23 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &2002816529710489799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4201300968459447353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d6b08913cf70534dbee95f50235c6cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy.DangerRadiusPulse
+  radiusRenderer: {fileID: 0}
+  pulseSpeed: 3
+  minAlpha: 0.25
+  maxAlpha: 0.65
+  scaleAmount: 0.08
 --- !u!1 &5778902559145078728
 GameObject:
   m_ObjectHideFlags: 0
