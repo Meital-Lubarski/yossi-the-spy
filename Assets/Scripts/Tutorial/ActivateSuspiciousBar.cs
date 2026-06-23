@@ -32,7 +32,7 @@ namespace Tutorial
             yield return new WaitForSeconds(delayAfterFinish);
 
             suspiciousBarPanel.SetActive(false);
-            TutorialEventManager.OnCopRecognition?.Invoke();
+            TutorialEventManager.OnPressToBoard?.Invoke();
         }
     }
 }

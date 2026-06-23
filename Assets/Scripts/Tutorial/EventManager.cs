@@ -10,11 +10,11 @@ namespace Tutorial
         public static Action OnSpaceRecognition;
         public static Action OnTranscriptRecognition;
         public static Action OnBarRecognition;
-        public static Action OnCopRecognition;
-        public static Action OnHeartLost;
-        public static Action OnShowHearts;
         public static Action OnPressToBoard;
         public static Action ToggleOptionsInBar;
+        public static Action OnCopRecognition;
+        public static Action OnShowHearts;
+        public static Action OnTutorialEnd;
         public static Action ExitBarAndStartPlay;
         
     }
