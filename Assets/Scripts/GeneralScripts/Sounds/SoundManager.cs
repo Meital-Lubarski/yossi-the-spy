@@ -50,16 +50,20 @@ public class SoundManager : MonoSingleton<SoundManager>
         EventManager.OnGameStarted += HandleGameStarted;
         EventManager.OnGamePaused += HandleGamePaused;
         EventManager.OnGameResumed += HandleGameResumed;
-        EventManager.OnAllCluesCollected += TriggerVictoryMusic;
+
         EventManager.OnGameOver += TriggerGameOverMusic;
+        EventManager.OnCaughtGameOver += TriggerGameOverMusic;
         EventManager.OnReturnToMainMenu += TriggerTitleMusic;
 
         EventManager.OnListenStateChanged += HandleVacuumVolumeOnListening;
-        EventManager.OnListenComplete += StopVacuumLoop;
-        EventManager.OnCleanerCaught += StopVacuumLoop;
+        EventManager.OnCleanerCaught += EnsureVacuumLoop;
 
         EventManager.OnBoardOpened += HandleBoardOpened;
         EventManager.OnBoardClosed += HandleBoardClosed;
+
+        // Do NOT connect OnListenComplete to StopVacuumLoop.
+        // Do NOT connect OnCleanerCaught to StopVacuumLoop.
+        // Do NOT connect OnAllCluesCollected to TriggerVictoryMusic.
     }
 
     private void OnDisable()
@@ -69,13 +73,13 @@ public class SoundManager : MonoSingleton<SoundManager>
         EventManager.OnGameStarted -= HandleGameStarted;
         EventManager.OnGamePaused -= HandleGamePaused;
         EventManager.OnGameResumed -= HandleGameResumed;
-        EventManager.OnAllCluesCollected -= TriggerVictoryMusic;
+
         EventManager.OnGameOver -= TriggerGameOverMusic;
+        EventManager.OnCaughtGameOver -= TriggerGameOverMusic;
         EventManager.OnReturnToMainMenu -= TriggerTitleMusic;
 
         EventManager.OnListenStateChanged -= HandleVacuumVolumeOnListening;
-        EventManager.OnListenComplete -= StopVacuumLoop;
-        EventManager.OnCleanerCaught -= StopVacuumLoop;
+        EventManager.OnCleanerCaught -= EnsureVacuumLoop;
 
         EventManager.OnBoardOpened -= HandleBoardOpened;
         EventManager.OnBoardClosed -= HandleBoardClosed;
@@ -181,6 +185,18 @@ public class SoundManager : MonoSingleton<SoundManager>
         }
     }
 
+    private void EnsureVacuumLoop()
+    {
+        if (!_gameplayStarted) return;
+
+        if (_vacuumSource == null ||
+            _vacuumSource.Source == null ||
+            !_vacuumSource.Source.isPlaying)
+        {
+            StartVacuumLoop();
+        }
+    }
+
     private void StopVacuumLoop()
     {
         if (_vacuumSource == null) return;
@@ -234,6 +250,8 @@ public class SoundManager : MonoSingleton<SoundManager>
 
     private void HandleVacuumVolumeOnListening(bool isListening)
     {
+        EnsureVacuumLoop();
+
         if (_vacuumSource == null || _vacuumSource.Source == null) return;
 
         _vacuumSource.Source.DOKill();
@@ -244,6 +262,7 @@ public class SoundManager : MonoSingleton<SoundManager>
 
     private void TriggerGameOverMusic()
     {
+        _gameplayStarted = false;
         StopVacuumLoop();
         PlayBGM(gameOverBGM);
     }
@@ -257,6 +276,7 @@ public class SoundManager : MonoSingleton<SoundManager>
 
     private void TriggerVictoryMusic()
     {
+        _gameplayStarted = false;
         StopVacuumLoop();
         PlayBGM(victoryBGM);
     }
@@ -288,6 +308,10 @@ public class SoundManager : MonoSingleton<SoundManager>
         {
             _vacuumSource.Source.UnPause();
         }
+        else
+        {
+            EnsureVacuumLoop();
+        }
     }
 
     private void HandleBoardOpened()
@@ -308,5 +332,15 @@ public class SoundManager : MonoSingleton<SoundManager>
         {
             _vacuumSource.Source.UnPause();
         }
+        else
+        {
+            EnsureVacuumLoop();
+        }
+    }
+
+    // Call this from the real victory result panel only.
+    public void PlayVictoryMusicFromResultPanel()
+    {
+        TriggerVictoryMusic();
     }
 }

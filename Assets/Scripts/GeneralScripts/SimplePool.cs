@@ -16,6 +16,10 @@ public class SimplePool<T> : MonoSingleton<SimplePool<T>> where T: MonoBehaviour
 
     public T Get()
     {
+        if (_available.Count < 1)
+        {
+            IncreasePoolSize(increaseSize > 0 ? increaseSize : 1);
+        }
         var pooledObject = _available.Pop();
         // C# Knows this object is a MonoBehaviour!
         pooledObject.gameObject.SetActive(true);
