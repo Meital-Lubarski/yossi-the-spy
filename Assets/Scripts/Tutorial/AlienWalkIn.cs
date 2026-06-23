@@ -12,10 +12,8 @@ namespace Tutorial
         [SerializeField] private Transform entryPoint;
         
         [Header("Listening Group Integration")]
-        [Tooltip("גררי לכאן את ה-ListeningGroup שהכנת עבור הטוטוריאל")]
         [SerializeField] private ListeningGroup tutorialGroup;
         
-        [Tooltip("גררי לכאן את השיחה שהם אמורים לנהל")]
         [SerializeField] private AlienConversation tutorialConversation;
 
         private bool _hasTriggered = false;
@@ -51,23 +49,26 @@ namespace Tutorial
 
         private IEnumerator WaitForGroupToArrive()
         {
-            yield return new WaitForSeconds(0.5f);
+            // מחכים פריים אחד כדי לתת ל-ListeningGroup זמן להתאפס ולכבות את הטריגר
+            yield return null;
 
             var listenZone = tutorialGroup.GetComponentInChildren<GroupListenZone>(true);
             
             if (listenZone != null)
             {
+                // מחכים *רק* עד שהטריגר נדלק חזרה (וזה קורה כשהאחרון מגיע)
                 while (!listenZone.gameObject.activeInHierarchy)
                 {
                     yield return null;
                 }
+
+                // הקבוצה הגיעה! מפעילים את האירוע
+                TutorialEventManager.OnSpaceRecognition?.Invoke();
             }
             else
             {
-                yield return new WaitForSeconds(3f);
+                Debug.LogError("AlienWalkIn: Could not find GroupListenZone in the tutorialGroup!");
             }
-
-            TutorialEventManager.OnSpaceRecognition?.Invoke();
         }
     }
 }
