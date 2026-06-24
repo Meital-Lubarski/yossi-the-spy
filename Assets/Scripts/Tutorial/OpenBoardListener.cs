@@ -10,23 +10,30 @@ namespace Tutorial
 
         private void Start()
         {
-            boardIndicatorPanel.SetActive(true);
-            boardPanel.SetActive(true);
+            boardIndicatorPanel.SetActive(false);
+            boardPanel.SetActive(false);
+        }
+        private void OnEnable()
+        {
+            TutorialEventManager.OnPressToBoard += OpenBoard;
+            TutorialEventManager.OnCopRecognition += CloseBoardPanel;
         }
         private void OnDisable()
         {
-            TutorialEventManager.OnPressToBoard += OpenBoard;
+            TutorialEventManager.OnPressToBoard -= OpenBoard;
+            TutorialEventManager.OnCopRecognition -= CloseBoardPanel;
         }
 
-        private void OnEnable()
-        {
-            TutorialEventManager.OnPressToBoard -= OpenBoard;
-        }
 
         private void OpenBoard()
         {
             boardIndicatorPanel.SetActive(true);
             boardPanel.SetActive(true);
+        }
+
+        private void CloseBoardPanel()
+        {
+            boardPanel.SetActive(false);
         }
     }
 }
