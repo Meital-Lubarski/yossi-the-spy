@@ -23,14 +23,19 @@ namespace UI.Conversation
         [Header("Typing Settings")]
         [SerializeField] private float defaultTypingSpeed = 0.008f;
 
+        [Header("Auto Scroll Settings")]
+        [SerializeField] private float linesBeforeBottom = 5f;
+
         private bool _isListening;
         private AlienConversation _activeConversation;
         private ListeningGroup _lastListenedGroup;
+
         private Coroutine _typingCoroutine;
+        private Coroutine _scrollCoroutine;
 
         private string _fullTranscript = "";
-
         private string _currentFullTextToShow = "";
+
         private int _currentTotalVisibleCharacters;
         private int _baseVisibleCharacters;
         private float _currentTypingSpeed;
@@ -76,9 +81,6 @@ namespace UI.Conversation
 
                 bool isRealHintConversation = IsRealHintConversation(conversation);
 
-                if (isRealHintConversation && DayState.cluesCollected >= GetConversationLinesCount(conversation))
-                    return;
-
                 ListeningGroup currentGroup = characterListening.CurrentGroup;
                 _lastListenedGroup = currentGroup;
 
@@ -105,15 +107,10 @@ namespace UI.Conversation
                     _activeConversation.PauseConversation();
 
                 PauseTypingCurrentLine();
+
+                if (!_currentLineIsRealHint)
+                    SaveFakeVisibleTextSoFar();
             }
-        }
-
-        private AlienConversation GetActiveConversation()
-        {
-            if (characterListening == null || characterListening.CurrentGroup == null)
-                return null;
-
-            return characterListening.CurrentGroup.Conversation;
         }
 
         private void HandleAlienStartedTalking(Transform speakerSpeechPoint, string text, float duration)
@@ -140,8 +137,8 @@ namespace UI.Conversation
             _currentTypingSpeed = CalculateTypingSpeed(text, duration);
 
             transcriptText.maxVisibleCharacters = _baseVisibleCharacters;
-            ScrollToBottom();
 
+            AutoScrollIfNeeded();
             _typingCoroutine = StartCoroutine(TypeCurrentLine());
         }
 
@@ -160,7 +157,7 @@ namespace UI.Conversation
             float elapsed = 0f;
 
             transcriptText.maxVisibleCharacters = startVisible + 1;
-            ScrollToBottom();
+            AutoScrollIfNeeded();
 
             while (transcriptText.maxVisibleCharacters < _currentTotalVisibleCharacters)
             {
@@ -171,7 +168,7 @@ namespace UI.Conversation
                 if (newVisible > transcriptText.maxVisibleCharacters)
                 {
                     transcriptText.maxVisibleCharacters = newVisible;
-                    ScrollToBottom();
+                    AutoScrollIfNeeded();
                 }
 
                 yield return null;
@@ -188,7 +185,8 @@ namespace UI.Conversation
 
             _currentFullTextToShow = "";
             _typingCoroutine = null;
-            ScrollToBottom();
+
+            AutoScrollIfNeeded();
         }
 
         private void ResumeTypingCurrentLine()
@@ -209,6 +207,32 @@ namespace UI.Conversation
                 StopCoroutine(_typingCoroutine);
                 _typingCoroutine = null;
             }
+        }
+
+        private void SaveFakeVisibleTextSoFar()
+        {
+            if (_currentLineIsRealHint) return;
+            if (string.IsNullOrEmpty(_currentFullTextToShow)) return;
+            if (transcriptText == null) return;
+
+            transcriptText.text = _currentFullTextToShow;
+            transcriptText.ForceMeshUpdate();
+
+            int visibleChars = transcriptText.maxVisibleCharacters;
+            int totalChars = transcriptText.textInfo.characterCount;
+
+            if (visibleChars <= _baseVisibleCharacters) return;
+
+            if (visibleChars >= totalChars)
+            {
+                _fullTranscript = _currentFullTextToShow;
+                return;
+            }
+
+            int safeIndex = Mathf.Clamp(visibleChars, 0, totalChars - 1);
+            int cutIndex = transcriptText.textInfo.characterInfo[safeIndex].index;
+
+            _fullTranscript = _currentFullTextToShow.Substring(0, cutIndex);
         }
 
         private int GetVisibleCharacterCount(string text)
@@ -258,12 +282,11 @@ namespace UI.Conversation
             _currentLineIsRealHint = false;
             _advancedRealHintForCurrentLine = false;
         }
+
         private void HandleCaught()
         {
             if (_activeConversation != null)
-            {
                 _activeConversation.PauseConversation();
-            }
 
             PauseTypingCurrentLine();
         }
@@ -292,13 +315,16 @@ namespace UI.Conversation
             }
             else if (visibleChars > _baseVisibleCharacters)
             {
-                int cutIndex = transcriptText.textInfo.characterInfo[visibleChars].index;
+                int safeIndex = Mathf.Clamp(visibleChars, 0, totalChars - 1);
+                int cutIndex = transcriptText.textInfo.characterInfo[safeIndex].index;
                 _fullTranscript = _currentFullTextToShow.Substring(0, cutIndex);
             }
 
             transcriptText.text = _fullTranscript;
             transcriptText.maxVisibleCharacters = int.MaxValue;
             _currentFullTextToShow = "";
+
+            AutoScrollIfNeeded();
         }
 
         private void ResetConversationReferences()
@@ -306,9 +332,7 @@ namespace UI.Conversation
             if (_activeConversation != null)
             {
                 if (!_currentLineIsRealHint)
-                {
                     _activeConversation.ResetConversationState();
-                }
 
                 _activeConversation = null;
             }
@@ -330,18 +354,67 @@ namespace UI.Conversation
                 transcriptText.maxVisibleCharacters = int.MaxValue;
             }
 
-            ScrollToBottom();
+            AutoScrollIfNeeded();
         }
 
-        private void ScrollToBottom()
+        private void AutoScrollIfNeeded()
         {
-            if (scrollRect == null) return;
+            if (!isActiveAndEnabled)
+                return;
+
+            if (_scrollCoroutine != null)
+                StopCoroutine(_scrollCoroutine);
+
+            _scrollCoroutine = StartCoroutine(AutoScrollStandalone());
+        }
+
+        private IEnumerator AutoScrollStandalone()
+        {
+            yield return null;
+
+            if (scrollRect == null || scrollRect.content == null || scrollRect.viewport == null)
+                yield break;
 
             Canvas.ForceUpdateCanvases();
+
+            if (transcriptText != null)
+                transcriptText.ForceMeshUpdate();
+
             LayoutRebuilder.ForceRebuildLayoutImmediate(scrollRect.content);
-
-            scrollRect.verticalNormalizedPosition = 0f;
             Canvas.ForceUpdateCanvases();
+
+            float contentHeight = scrollRect.content.rect.height;
+            float viewportHeight = scrollRect.viewport.rect.height;
+
+            float estimatedLineHeight = GetEstimatedLineHeight();
+            float startScrollingWhenHeightIs = viewportHeight - estimatedLineHeight * linesBeforeBottom;
+
+            bool shouldScroll = contentHeight >= startScrollingWhenHeightIs;
+
+            scrollRect.verticalNormalizedPosition = shouldScroll ? 0f : 1f;
+
+            Canvas.ForceUpdateCanvases();
+
+            _scrollCoroutine = null;
+        }
+
+        private float GetEstimatedLineHeight()
+        {
+            if (transcriptText == null)
+                return 20f;
+
+            float fontSize = transcriptText.fontSize;
+            float lineSpacingMultiplier = 1f + transcriptText.lineSpacing / 100f;
+
+            return Mathf.Max(12f, fontSize * 1.4f * lineSpacingMultiplier);
+        }
+
+        private AlienConversation GetActiveConversation()
+        {
+            if (characterListening == null || characterListening.CurrentGroup == null)
+                return null;
+
+            return characterListening.CurrentGroup.Conversation;
         }
 
         private bool IsRealHintConversation(AlienConversation conversation)

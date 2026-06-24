@@ -36,6 +36,7 @@ namespace Enemy
         private Coroutine conversationCoroutine;
         private int _currentLineIndex;
         private int _chosenRealHintIndex = -1;
+        private int _loopedRealHintIndex;
         private float _lineTimeElapsed;
         private bool _isFinished;
 
@@ -59,7 +60,7 @@ namespace Enemy
 
             if (chooseLineByCollectedClues && _chosenRealHintIndex < 0)
             {
-                _chosenRealHintIndex = Mathf.Clamp(DayState.cluesCollected, 0, lines.Length - 1);
+                ChooseRealHintIndex();
             }
 
             conversationCoroutine = StartCoroutine(PlayConversation(false));
@@ -111,7 +112,7 @@ namespace Enemy
             {
                 if (_chosenRealHintIndex < 0)
                 {
-                    _chosenRealHintIndex = Mathf.Clamp(DayState.cluesCollected, 0, lines.Length - 1);
+                    ChooseRealHintIndex();
                 }
 
                 float startTime = resuming ? _lineTimeElapsed : 0f;
@@ -139,9 +140,26 @@ namespace Enemy
                 }
             }
 
+            if (chooseLineByCollectedClues && DayState.cluesCollected >= lines.Length)
+            {
+                _loopedRealHintIndex++;
+            }
+
             _isFinished = true;
             conversationCoroutine = null;
             EventManager.OnAlienStoppedTalking?.Invoke();
+        }
+
+        private void ChooseRealHintIndex()
+        {
+            if (DayState.cluesCollected < lines.Length)
+            {
+                _chosenRealHintIndex = DayState.cluesCollected;
+            }
+            else
+            {
+                _chosenRealHintIndex = _loopedRealHintIndex % lines.Length;
+            }
         }
 
         private IEnumerator PlayLine(ConversationLine line, float duration, float startTime, bool fireStartEvent)

@@ -906,7 +906,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 989bfa9ae8acbb545b125477a3274b9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
-  titleBGM: {fileID: 8300000, guid: 09f2f745fcca0ea44973978587abf3b4, type: 3}
+  titleBGM: {fileID: 8300000, guid: ed79173b8a6dddd43b032df41a13d6f7, type: 3}
   playingBGM: {fileID: 8300000, guid: aff129ba00ebbfd4caef47d41eb98066, type: 3}
   boardBGM: {fileID: 8300000, guid: c527f40a24f011a4abeca80d4cf8707d, type: 3}
   gameOverBGM: {fileID: 8300000, guid: 81e6d378b7f314a408afa101091a90a5, type: 3}
