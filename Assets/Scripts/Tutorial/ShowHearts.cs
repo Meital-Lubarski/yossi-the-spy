@@ -39,7 +39,7 @@ namespace Tutorial
             yield return new WaitForSeconds(delayAfterFinish);
     
             heartsExpPanel.SetActive(false);
-            TutorialEventManager.OnShowHearts?.Invoke();
+            TutorialEventManager.OnTutorialEnd?.Invoke();
         }
         private void ShowHeartsPanel()
         {

@@ -15,7 +15,5 @@ namespace Tutorial
         public static Action OnCopRecognition;
         public static Action OnShowHearts;
         public static Action OnTutorialEnd;
-        public static Action ExitBarAndStartPlay;
-        
     }
 }
