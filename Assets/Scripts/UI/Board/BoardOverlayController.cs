@@ -67,6 +67,7 @@ namespace UI.Board
 
         private void OnToggleBoard(InputAction.CallbackContext context)
         {
+            Debug.Log("The board is pressed!!!");
             if (!_canPress) return;
             if (!_isGamePlaying) return;
             if (_boardDisabled) return;
