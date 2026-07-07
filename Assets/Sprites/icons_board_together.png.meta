@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: 1aeca5422a603c9418ba308eb7819b42
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6816471170841033099
+    second: icons_board_together_0
+  - first:
+      213: 2834172661961256495
+    second: icons_board_together_1
+  - first:
+      213: 2689165937180404092
+    second: icons_board_together_2
+  - first:
+      213: -174281182341071644
+    second: icons_board_together_3
+  - first:
+      213: 7452121081134059654
+    second: icons_board_together_4
+  - first:
+      213: -8160127830426941872
+    second: icons_board_together_5
+  - first:
+      213: -6965802352287868507
+    second: icons_board_together_6
+  - first:
+      213: -5584334427882956087
+    second: icons_board_together_7
+  - first:
+      213: -1243212586825755374
+    second: icons_board_together_8
+  - first:
+      213: 6507416059236902171
+    second: icons_board_together_9
+  - first:
+      213: 1423284365396712604
+    second: icons_board_together_10
+  - first:
+      213: 6486013506215523518
+    second: icons_board_together_11
+  - first:
+      213: 2498500159237016913
+    second: icons_board_together_12
+  - first:
+      213: 2454574550679109661
+    second: icons_board_together_13
+  - first:
+      213: 4395432729849437705
+    second: icons_board_together_14
+  - first:
+      213: 3158694437148735226
+    second: icons_board_together_15
+  - first:
+      213: 4383395728546528534
+    second: icons_board_together_16
+  - first:
+      213: 6225001569417651092
+    second: icons_board_together_17
+  - first:
+      213: -3441378171000291193
+    second: icons_board_together_18
+  - first:
+      213: 8261525625578430779
+    second: icons_board_together_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: icons_board_together_0
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 157
+        width: 29
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b89bba72a68f89e50800000000000000
+      internalID: 6816471170841033099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_1
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 136
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2ee25c1501055720800000000000000
+      internalID: 2834172661961256495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_2
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 131
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c79e7bb0c26d15520800000000000000
+      internalID: 2689165937180404092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_3
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 129
+        width: 24
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ec76832034d49df0800000000000000
+      internalID: -174281182341071644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_4
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 133
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6801238e3a04b6760800000000000000
+      internalID: 7452121081134059654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_5
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 118
+        width: 35
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0568f91f8f661ce80800000000000000
+      internalID: -8160127830426941872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_6
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 139
+        width: 35
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a91d40caaf745f90800000000000000
+      internalID: -6965802352287868507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_7
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 80
+        width: 17
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ca5d07cc657082b0800000000000000
+      internalID: -5584334427882956087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_8
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 104
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 215d4f53db83fbee0800000000000000
+      internalID: -1243212586825755374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_9
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 84
+        width: 35
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b15ec789d6cfe4a50800000000000000
+      internalID: 6507416059236902171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_10
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 82
+        width: 37
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9c96d5e69580c310800000000000000
+      internalID: 1423284365396712604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_11
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 87
+        width: 35
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb4bc566be2f20a50800000000000000
+      internalID: 6486013506215523518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_12
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 87
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15d449e38a47ca220800000000000000
+      internalID: 2498500159237016913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_13
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 33
+        width: 20
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1041f78c86601220800000000000000
+      internalID: 2454574550679109661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_14
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 73
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90e1dc0a7c6bffc30800000000000000
+      internalID: 4395432729849437705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_15
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 33
+        width: 25
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af6b048eadfe5db20800000000000000
+      internalID: 3158694437148735226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_16
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 39
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61dfafdd033f4dc30800000000000000
+      internalID: 4383395728546528534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_17
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 35
+        width: 27
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 493636722f5a36650800000000000000
+      internalID: 6225001569417651092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_18
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 45
+        width: 35
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7808eb369c4cd30d0800000000000000
+      internalID: -3441378171000291193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: icons_board_together_19
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 40
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b31a367f8c5d6a270800000000000000
+      internalID: 8261525625578430779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      icons_board_together_0: 6816471170841033099
+      icons_board_together_1: 2834172661961256495
+      icons_board_together_10: 1423284365396712604
+      icons_board_together_11: 6486013506215523518
+      icons_board_together_12: 2498500159237016913
+      icons_board_together_13: 2454574550679109661
+      icons_board_together_14: 4395432729849437705
+      icons_board_together_15: 3158694437148735226
+      icons_board_together_16: 4383395728546528534
+      icons_board_together_17: 6225001569417651092
+      icons_board_together_18: -3441378171000291193
+      icons_board_together_19: 8261525625578430779
+      icons_board_together_2: 2689165937180404092
+      icons_board_together_3: -174281182341071644
+      icons_board_together_4: 7452121081134059654
+      icons_board_together_5: -8160127830426941872
+      icons_board_together_6: -6965802352287868507
+      icons_board_together_7: -5584334427882956087
+      icons_board_together_8: -1243212586825755374
+      icons_board_together_9: 6507416059236902171
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

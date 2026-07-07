@@ -8,6 +8,8 @@ using UnityEngine.SceneManagement;
 
 public class SoundManager : MonoSingleton<SoundManager>
 {
+    private static SoundManager _soundManagerInstance;
+
     [Header("Background Music Tracks")]
     [SerializeField] private AudioClip titleBGM;
     [SerializeField] private AudioClip playingBGM;
@@ -34,7 +36,22 @@ public class SoundManager : MonoSingleton<SoundManager>
 
     private void Awake()
     {
+        // Prevent duplicate SoundManagers after returning to menu / reloading scenes.
+        if (_soundManagerInstance != null && _soundManagerInstance != this)
+        {
+
+            enabled = false;
+            Destroy(gameObject);
+            return;
+        }
+
+        _soundManagerInstance = this;
+
+        // Keep the audio system alive between scenes.
+        // If SoundManager is inside an AudioSystem root together with AudioPool,
+        // this keeps both alive.
         DontDestroyOnLoad(transform.root.gameObject);
+
         _audioPool = AudioPool.Instance;
     }
 
@@ -85,6 +102,14 @@ public class SoundManager : MonoSingleton<SoundManager>
         EventManager.OnBoardClosed -= HandleBoardClosed;
     }
 
+    private void OnDestroy()
+    {
+        if (_soundManagerInstance == this)
+        {
+            _soundManagerInstance = null;
+        }
+    }
+
     private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         PlayMusicForCurrentScene();
@@ -117,7 +142,14 @@ public class SoundManager : MonoSingleton<SoundManager>
 
     private void PlayBGM(AudioClip newClip)
     {
-        if (!newClip || _audioPool == null) return;
+        if (!newClip) return;
+
+        if (_audioPool == null)
+        {
+            _audioPool = AudioPool.Instance;
+        }
+
+        if (_audioPool == null) return;
 
         if (_currentBgmSource &&
             _currentBgmSource.Source.clip == newClip &&
@@ -157,7 +189,14 @@ public class SoundManager : MonoSingleton<SoundManager>
 
     private AudioSourcePoolable PlayLoopingSoundFX(AudioClip clip, float volume)
     {
-        if (!clip || _audioPool == null) return null;
+        if (!clip) return null;
+
+        if (_audioPool == null)
+        {
+            _audioPool = AudioPool.Instance;
+        }
+
+        if (_audioPool == null) return null;
 
         AudioSourcePoolable audioSourcePoolable = _audioPool.Get();
         audioSourcePoolable.transform.SetParent(transform);
@@ -214,7 +253,14 @@ public class SoundManager : MonoSingleton<SoundManager>
 
     public void PlaySoundFXClip(AudioClip clip, Transform spawnTransform, float volume, float customLength = -1)
     {
-        if (!clip || _audioPool == null || spawnTransform == null) return;
+        if (!clip || spawnTransform == null) return;
+
+        if (_audioPool == null)
+        {
+            _audioPool = AudioPool.Instance;
+        }
+
+        if (_audioPool == null) return;
 
         AudioSourcePoolable audioSourcePoolable = _audioPool.Get();
         audioSourcePoolable.transform.SetParent(transform);
