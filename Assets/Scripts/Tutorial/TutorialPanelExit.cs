@@ -10,19 +10,31 @@ namespace Tutorial
         [SerializeField] private GameObject skipPanel;
 
         [SerializeField] private InputAction exitInputAction;
-        
+
         [SerializeField] private string mainMenuSceneName = "MainMenuScene";
+
+        [Header("Board")]
+        [SerializeField] private GameObject boardPanel;
+
+        private bool waitingForInitialKeyRelease = true;
+        private bool canExitTutorial = false;
 
         private void Awake()
         {
-            //exitIndicatorPanel.SetActive(false);
-            skipPanel.SetActive(true);
+            if (exitIndicatorPanel != null)
+                exitIndicatorPanel.SetActive(false);
+
+            if (skipPanel != null)
+                skipPanel.SetActive(true);
         }
 
         private void OnEnable()
         {
-            exitInputAction.Enable();
+            waitingForInitialKeyRelease = true;
+            canExitTutorial = false;
+
             exitInputAction.performed += ExitTutorial;
+            exitInputAction.Enable();
 
             TutorialEventManager.OnPressToBoard += OpenExitPanel;
         }
@@ -32,17 +44,43 @@ namespace Tutorial
             exitInputAction.performed -= ExitTutorial;
             exitInputAction.Disable();
 
-            TutorialEventManager.OnTutorialEnd -= OpenExitPanel;
+            TutorialEventManager.OnPressToBoard -= OpenExitPanel;
+        }
+
+        private void Update()
+        {
+            if (!waitingForInitialKeyRelease)
+                return;
+
+            
+            if (!exitInputAction.IsPressed())
+            {
+                waitingForInitialKeyRelease = false;
+                canExitTutorial = true;
+
+                Debug.Log("TutorialPanelExit: Exit is now enabled after key release.");
+            }
         }
 
         private void OpenExitPanel()
         {
-            //skipPanel.SetActive(false);
-            //exitIndicatorPanel.SetActive(true);
+            if (skipPanel != null)
+                skipPanel.SetActive(false);
+
+            if (exitIndicatorPanel != null)
+                exitIndicatorPanel.SetActive(true);
         }
 
         private void ExitTutorial(InputAction.CallbackContext callbackContext)
         {
+            
+            if (!canExitTutorial)
+                return;
+
+            if (boardPanel != null && boardPanel.activeInHierarchy)
+                return;
+
+            Time.timeScale = 1f;
             SceneManager.LoadScene(mainMenuSceneName);
         }
     }

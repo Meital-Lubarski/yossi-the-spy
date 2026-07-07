@@ -22,12 +22,29 @@ namespace UI
         
         public void ShowTutorial()
         {
+            StopCurrentMusic();
             SceneManager.LoadScene(tutorialScene);
+        }
+
+        private void StopCurrentMusic()
+        {
+            global::SoundManager soundManager = FindFirstObjectByType<global::SoundManager>();
+
+            if (soundManager == null)
+                return;
+
+            AudioSource[] audioSources = soundManager.GetComponentsInChildren<AudioSource>();
+
+            foreach (AudioSource audioSource in audioSources)
+            {
+                audioSource.Stop();
+            }
         }
         
         public void ExitGame()
         {
             Application.Quit();
+
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #endif
