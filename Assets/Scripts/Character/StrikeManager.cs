@@ -1,3 +1,4 @@
+using System.Collections;
 using GeneralScripts;
 using UnityEngine;
 
@@ -7,7 +8,12 @@ namespace DayManagement
     {
         [SerializeField] private int maxStrikes = 3;
 
+        [Header("Final Strike Timing")]
+        [SerializeField] private float finalStrikeGameOverDelay = 1.5f;
+
         private int _currentStrikes = 0;
+        private bool _isWaitingForGameOver = false;
+        private Coroutine _gameOverDelayCoroutine;
 
         private void OnEnable()
         {
@@ -21,6 +27,8 @@ namespace DayManagement
             EventManager.OnCleanerCaught -= HandleCleanerCaught;
             EventManager.OnGameStarted -= HandleGameStarted;
             EventManager.ResetGame -= ResetStrikes;
+
+            StopGameOverDelay();
         }
 
         private void HandleGameStarted(DayConfig config)
@@ -30,22 +38,49 @@ namespace DayManagement
 
         private void HandleCleanerCaught()
         {
+            if (_isWaitingForGameOver)
+                return;
+
             _currentStrikes++;
 
-            Debug.Log("2. StrikeManager: strike = " + _currentStrikes);
+            Debug.Log("StrikeManager: strike = " + _currentStrikes);
 
             EventManager.OnStrikeAdded?.Invoke(_currentStrikes);
 
             if (_currentStrikes >= maxStrikes)
             {
-                Debug.Log("3. StrikeManager: CAUGHT GAME OVER EVENT");
-                EventManager.OnCaughtGameOver?.Invoke();
+                _isWaitingForGameOver = true;
+                _gameOverDelayCoroutine = StartCoroutine(TriggerGameOverAfterFinalHitSound());
             }
+        }
+
+        private IEnumerator TriggerGameOverAfterFinalHitSound()
+        {
+            Debug.Log("StrikeManager: final hit sound started, waiting before game over");
+
+            yield return new WaitForSecondsRealtime(finalStrikeGameOverDelay);
+
+            Debug.Log("StrikeManager: caught game over event");
+
+            EventManager.OnCaughtGameOver?.Invoke();
+
+            _gameOverDelayCoroutine = null;
         }
 
         private void ResetStrikes()
         {
             _currentStrikes = 0;
+            _isWaitingForGameOver = false;
+            StopGameOverDelay();
+        }
+
+        private void StopGameOverDelay()
+        {
+            if (_gameOverDelayCoroutine == null)
+                return;
+
+            StopCoroutine(_gameOverDelayCoroutine);
+            _gameOverDelayCoroutine = null;
         }
     }
 }

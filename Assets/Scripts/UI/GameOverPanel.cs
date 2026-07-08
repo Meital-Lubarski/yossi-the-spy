@@ -9,17 +9,20 @@ public class GameOverPanel : MonoBehaviour
 
     private void OnEnable()
     {
-        mainMenuButton.onClick.AddListener(ReturnToMainMenu);
+        if (mainMenuButton != null)
+            mainMenuButton.onClick.AddListener(ReturnToMainMenu);
     }
 
     private void OnDisable()
     {
-        mainMenuButton.onClick.RemoveListener(ReturnToMainMenu);
+        if (mainMenuButton != null)
+            mainMenuButton.onClick.RemoveListener(ReturnToMainMenu);
     }
 
     public void TogglePanel(bool active)
     {
-        panelObject.SetActive(active);
+        if (panelObject != null)
+            panelObject.SetActive(active);
     }
 
     private void ReturnToMainMenu()

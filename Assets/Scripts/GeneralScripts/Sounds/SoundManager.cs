@@ -17,9 +17,13 @@ public class SoundManager : MonoSingleton<SoundManager>
     [SerializeField] private AudioClip gameOverBGM;
     [SerializeField] private AudioClip victoryBGM;
 
-    [Header("Settings")]
+    [Header("BGM Settings")]
     [SerializeField] private float fadeDuration = 1f;
-    [SerializeField] private float defaultBgmVolume = 0.3f;
+    [SerializeField] private float titleBgmVolume = 0.5f;
+    [SerializeField] private float playingBgmVolume = 0.5f;
+    [SerializeField] private float boardBgmVolume = 1f;
+    [SerializeField] private float gameOverBgmVolume = 0.5f;
+    [SerializeField] private float victoryBgmVolume = 0.5f;
 
     [Header("Vacuum Cleaner SFX Settings")]
     [SerializeField] private AudioClip vacuumAudioClip;
@@ -30,16 +34,16 @@ public class SoundManager : MonoSingleton<SoundManager>
     private AudioPool _audioPool;
     private AudioSourcePoolable _currentBgmSource;
     private AudioSourcePoolable _vacuumSource;
-    private float _prePauseVolume;
 
+    private float _prePauseVolume;
     private bool _gameplayStarted;
+    private bool _isBoardOpen;
 
     private void Awake()
     {
         // Prevent duplicate SoundManagers after returning to menu / reloading scenes.
         if (_soundManagerInstance != null && _soundManagerInstance != this)
         {
-
             enabled = false;
             Destroy(gameObject);
             return;
@@ -68,8 +72,7 @@ public class SoundManager : MonoSingleton<SoundManager>
         EventManager.OnGamePaused += HandleGamePaused;
         EventManager.OnGameResumed += HandleGameResumed;
 
-        EventManager.OnGameOver += TriggerGameOverMusic;
-        EventManager.OnCaughtGameOver += TriggerGameOverMusic;
+        //EventManager.OnGameOver += TriggerGameOverMusic;
         EventManager.OnReturnToMainMenu += TriggerTitleMusic;
 
         EventManager.OnListenStateChanged += HandleVacuumVolumeOnListening;
@@ -78,9 +81,8 @@ public class SoundManager : MonoSingleton<SoundManager>
         EventManager.OnBoardOpened += HandleBoardOpened;
         EventManager.OnBoardClosed += HandleBoardClosed;
 
-        // Do NOT connect OnListenComplete to StopVacuumLoop.
-        // Do NOT connect OnCleanerCaught to StopVacuumLoop.
-        // Do NOT connect OnAllCluesCollected to TriggerVictoryMusic.
+        // Do not connect OnCaughtGameOver here.
+        // The result panel should start game over music when it actually opens.
     }
 
     private void OnDisable()
@@ -91,8 +93,7 @@ public class SoundManager : MonoSingleton<SoundManager>
         EventManager.OnGamePaused -= HandleGamePaused;
         EventManager.OnGameResumed -= HandleGameResumed;
 
-        EventManager.OnGameOver -= TriggerGameOverMusic;
-        EventManager.OnCaughtGameOver -= TriggerGameOverMusic;
+        //EventManager.OnGameOver -= TriggerGameOverMusic;
         EventManager.OnReturnToMainMenu -= TriggerTitleMusic;
 
         EventManager.OnListenStateChanged -= HandleVacuumVolumeOnListening;
@@ -112,6 +113,7 @@ public class SoundManager : MonoSingleton<SoundManager>
 
     private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        _isBoardOpen = false;
         PlayMusicForCurrentScene();
     }
 
@@ -122,25 +124,28 @@ public class SoundManager : MonoSingleton<SoundManager>
         if (sceneName == "MainMenuScene")
         {
             _gameplayStarted = false;
+            _isBoardOpen = false;
             StopVacuumLoop();
-            PlayBGM(titleBGM);
+            PlayBGM(titleBGM, titleBgmVolume);
         }
         else if (sceneName == "GameScene")
         {
             StopVacuumLoop();
             _gameplayStarted = false;
-            PlayBGM(titleBGM);
+            _isBoardOpen = false;
+            PlayBGM(titleBGM, titleBgmVolume);
         }
     }
 
     private void HandleGameStarted(DayConfig config)
     {
         _gameplayStarted = true;
-        PlayBGM(playingBGM);
+        _isBoardOpen = false;
+        PlayBGM(playingBGM, playingBgmVolume);
         StartVacuumLoop();
     }
 
-    private void PlayBGM(AudioClip newClip)
+    private void PlayBGM(AudioClip newClip, float targetVolume)
     {
         if (!newClip) return;
 
@@ -151,10 +156,14 @@ public class SoundManager : MonoSingleton<SoundManager>
 
         if (_audioPool == null) return;
 
+        targetVolume = Mathf.Clamp01(targetVolume);
+
         if (_currentBgmSource &&
             _currentBgmSource.Source.clip == newClip &&
             _currentBgmSource.Source.isPlaying)
         {
+            _currentBgmSource.Source.DOKill();
+            _currentBgmSource.Source.DOFade(targetVolume, fadeDuration).SetUpdate(true);
             return;
         }
 
@@ -173,7 +182,7 @@ public class SoundManager : MonoSingleton<SoundManager>
         newSource.pitch = 1f;
         newSource.Play();
 
-        newSource.DOFade(defaultBgmVolume, fadeDuration);
+        newSource.DOFade(targetVolume, fadeDuration).SetUpdate(true);
 
         if (oldBGM)
         {
@@ -205,7 +214,7 @@ public class SoundManager : MonoSingleton<SoundManager>
         AudioSource source = audioSourcePoolable.Source;
         source.DOKill();
         source.clip = clip;
-        source.volume = volume;
+        source.volume = Mathf.Clamp01(volume);
         source.loop = true;
         source.spatialBlend = 0f;
         source.pitch = 1f;
@@ -227,6 +236,7 @@ public class SoundManager : MonoSingleton<SoundManager>
     private void EnsureVacuumLoop()
     {
         if (!_gameplayStarted) return;
+        if (_isBoardOpen) return;
 
         if (_vacuumSource == null ||
             _vacuumSource.Source == null ||
@@ -269,7 +279,7 @@ public class SoundManager : MonoSingleton<SoundManager>
         AudioSource source = audioSourcePoolable.Source;
         source.DOKill();
         source.clip = clip;
-        source.volume = volume;
+        source.volume = Mathf.Clamp01(volume);
         source.pitch = 1f;
         source.loop = false;
         source.spatialBlend = 0f;
@@ -281,7 +291,7 @@ public class SoundManager : MonoSingleton<SoundManager>
 
     private IEnumerator ReturnToPoolDelayed(AudioSourcePoolable audioSourcePoolable, float delay)
     {
-        yield return new WaitForSeconds(delay);
+        yield return new WaitForSecondsRealtime(delay);
 
         if (audioSourcePoolable == null || audioSourcePoolable.Source == null) yield break;
 
@@ -296,6 +306,8 @@ public class SoundManager : MonoSingleton<SoundManager>
 
     private void HandleVacuumVolumeOnListening(bool isListening)
     {
+        if (_isBoardOpen) return;
+
         EnsureVacuumLoop();
 
         if (_vacuumSource == null || _vacuumSource.Source == null) return;
@@ -303,51 +315,62 @@ public class SoundManager : MonoSingleton<SoundManager>
         _vacuumSource.Source.DOKill();
 
         float targetVolume = isListening ? vacuumListeningVolume : vacuumNormalVolume;
-        _vacuumSource.Source.DOFade(targetVolume, vacuumFadeDuration);
+        _vacuumSource.Source.DOFade(targetVolume, vacuumFadeDuration).SetUpdate(true);
     }
 
     private void TriggerGameOverMusic()
     {
         _gameplayStarted = false;
+        _isBoardOpen = false;
         StopVacuumLoop();
-        PlayBGM(gameOverBGM);
+        PlayBGM(gameOverBGM, gameOverBgmVolume);
     }
 
     private void TriggerTitleMusic()
     {
         _gameplayStarted = false;
+        _isBoardOpen = false;
         StopVacuumLoop();
-        PlayBGM(titleBGM);
+        PlayBGM(titleBGM, titleBgmVolume);
     }
 
     private void TriggerVictoryMusic()
     {
         _gameplayStarted = false;
+        _isBoardOpen = false;
         StopVacuumLoop();
-        PlayBGM(victoryBGM);
+        PlayBGM(victoryBGM, victoryBgmVolume);
     }
 
     private void HandleGamePaused()
     {
+        if (_isBoardOpen)
+        {
+            PauseVacuumOnly();
+            return;
+        }
+
         if (_currentBgmSource)
         {
             _prePauseVolume = _currentBgmSource.Source.volume;
             _currentBgmSource.Source.DOKill();
-            _currentBgmSource.Source.DOFade(_prePauseVolume * 0.3f, 0.2f);
+            _currentBgmSource.Source.DOFade(_prePauseVolume * 0.3f, 0.2f).SetUpdate(true);
         }
 
-        if (_vacuumSource)
-        {
-            _vacuumSource.Source.Pause();
-        }
+        PauseVacuumOnly();
     }
 
     private void HandleGameResumed()
     {
+        if (_isBoardOpen)
+        {
+            return;
+        }
+
         if (_currentBgmSource)
         {
             _currentBgmSource.Source.DOKill();
-            _currentBgmSource.Source.DOFade(_prePauseVolume, 0.2f);
+            _currentBgmSource.Source.DOFade(_prePauseVolume, 0.2f).SetUpdate(true);
         }
 
         if (_vacuumSource)
@@ -357,22 +380,37 @@ public class SoundManager : MonoSingleton<SoundManager>
         else
         {
             EnsureVacuumLoop();
+        }
+    }
+
+    private void PauseVacuumOnly()
+    {
+        if (_vacuumSource)
+        {
+            _vacuumSource.Source.Pause();
         }
     }
 
     private void HandleBoardOpened()
     {
+        _isBoardOpen = true;
+
         if (_vacuumSource)
         {
             _vacuumSource.Source.Pause();
         }
 
-        PlayBGM(boardBGM);
+        PlayBGM(boardBGM, boardBgmVolume);
     }
 
     private void HandleBoardClosed()
     {
-        PlayBGM(playingBGM);
+        _isBoardOpen = false;
+
+        if (_gameplayStarted)
+        {
+            PlayBGM(playingBGM, playingBgmVolume);
+        }
 
         if (_vacuumSource)
         {
@@ -384,9 +422,29 @@ public class SoundManager : MonoSingleton<SoundManager>
         }
     }
 
-    // Call this from the real victory result panel only.
+    public void StopCurrentBGM()
+    {
+        if (_currentBgmSource == null || _currentBgmSource.Source == null)
+            return;
+
+        _currentBgmSource.Source.DOKill();
+        _currentBgmSource.Source.Stop();
+
+        if (_audioPool != null)
+        {
+            _audioPool.Return(_currentBgmSource);
+        }
+
+        _currentBgmSource = null;
+    }
+
     public void PlayVictoryMusicFromResultPanel()
     {
         TriggerVictoryMusic();
+    }
+
+    public void PlayGameOverMusicFromResultPanel()
+    {
+        TriggerGameOverMusic();
     }
 }

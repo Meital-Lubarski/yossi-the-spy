@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class BoardAnswerManager : MonoBehaviour
 {
@@ -29,6 +30,9 @@ public class BoardAnswerManager : MonoBehaviour
     [SerializeField] private BoardEndPanel winPanel;
     [SerializeField] private BoardEndPanel losePanel;
 
+    [Header("Board Sounds")]
+    [SerializeField] private BoardSounds boardSounds;
+
     private int suspectedRow = -1;
     private bool canBomb = false;
 
@@ -41,14 +45,7 @@ public class BoardAnswerManager : MonoBehaviour
         if (bombPanel != null)
             bombPanel.SetActive(false);
 
-        foreach (TMP_Dropdown dropdown in allDropdowns)
-        {
-            dropdown.onValueChanged.AddListener(_ =>
-            {
-                SaveDropdownValues();
-                CheckBoard();
-            });
-        }
+        RegisterDropdownListeners();
 
         CheckBoard();
     }
@@ -58,8 +55,8 @@ public class BoardAnswerManager : MonoBehaviour
         if (!canBomb)
             return;
 
-        if (UnityEngine.InputSystem.Keyboard.current != null &&
-            UnityEngine.InputSystem.Keyboard.current.bKey.wasPressedThisFrame)
+        if (Keyboard.current != null &&
+            Keyboard.current.bKey.wasPressedThisFrame)
         {
             BombSelectedPlanet();
         }
@@ -67,10 +64,41 @@ public class BoardAnswerManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        UnregisterDropdownListeners();
+    }
+
+    private void RegisterDropdownListeners()
+    {
+        if (allDropdowns == null)
+            return;
+
         foreach (TMP_Dropdown dropdown in allDropdowns)
         {
-            dropdown.onValueChanged.RemoveAllListeners();
+            if (dropdown != null)
+            {
+                dropdown.onValueChanged.AddListener(HandleDropdownChanged);
+            }
         }
+    }
+
+    private void UnregisterDropdownListeners()
+    {
+        if (allDropdowns == null)
+            return;
+
+        foreach (TMP_Dropdown dropdown in allDropdowns)
+        {
+            if (dropdown != null)
+            {
+                dropdown.onValueChanged.RemoveListener(HandleDropdownChanged);
+            }
+        }
+    }
+
+    private void HandleDropdownChanged(int value)
+    {
+        SaveDropdownValues();
+        CheckBoard();
     }
 
     public void CheckBoard()
@@ -105,6 +133,8 @@ public class BoardAnswerManager : MonoBehaviour
 
     private void BombSelectedPlanet()
     {
+        boardSounds?.PlayBombPressedSound();
+
         canBomb = false;
 
         if (bombPanel != null)
@@ -129,8 +159,14 @@ public class BoardAnswerManager : MonoBehaviour
 
     private bool IsBoardComplete()
     {
+        if (allDropdowns == null)
+            return false;
+
         foreach (TMP_Dropdown dropdown in allDropdowns)
         {
+            if (dropdown == null)
+                continue;
+
             if (dropdown.value == emptyOptionIndex)
                 return false;
         }
@@ -140,10 +176,16 @@ public class BoardAnswerManager : MonoBehaviour
 
     private int FindRowThatTargetsEarth()
     {
+        if (targetPlanetDropdowns == null)
+            return -1;
+
         for (int i = 0; i < targetPlanetDropdowns.Length; i++)
         {
-            if (targetPlanetDropdowns[i].value == earthOptionIndex)
+            if (targetPlanetDropdowns[i] != null &&
+                targetPlanetDropdowns[i].value == earthOptionIndex)
+            {
                 return i;
+            }
         }
 
         return -1;
@@ -151,19 +193,31 @@ public class BoardAnswerManager : MonoBehaviour
 
     private void SetDropdownsInteractable(bool interactable)
     {
+        if (allDropdowns == null)
+            return;
+
         foreach (TMP_Dropdown dropdown in allDropdowns)
         {
-            dropdown.interactable = interactable;
+            if (dropdown != null)
+            {
+                dropdown.interactable = interactable;
+            }
         }
     }
 
     private void SaveDropdownValues()
     {
+        if (allDropdowns == null)
+            return;
+
         savedDropdownValues = new int[allDropdowns.Length];
 
         for (int i = 0; i < allDropdowns.Length; i++)
         {
-            savedDropdownValues[i] = allDropdowns[i].value;
+            if (allDropdowns[i] != null)
+            {
+                savedDropdownValues[i] = allDropdowns[i].value;
+            }
         }
     }
 
@@ -172,9 +226,17 @@ public class BoardAnswerManager : MonoBehaviour
         if (savedDropdownValues == null)
             return;
 
-        for (int i = 0; i < allDropdowns.Length; i++)
+        if (allDropdowns == null)
+            return;
+
+        int length = Mathf.Min(savedDropdownValues.Length, allDropdowns.Length);
+
+        for (int i = 0; i < length; i++)
         {
-            allDropdowns[i].SetValueWithoutNotify(savedDropdownValues[i]);
+            if (allDropdowns[i] != null)
+            {
+                allDropdowns[i].SetValueWithoutNotify(savedDropdownValues[i]);
+            }
         }
     }
 

@@ -872,6 +872,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1076672167}
   - component: {fileID: 1076672168}
+  - component: {fileID: 1076672169}
   m_Layer: 0
   m_Name: SoundManager
   m_TagString: Untagged
@@ -912,11 +913,27 @@ MonoBehaviour:
   gameOverBGM: {fileID: 8300000, guid: 81e6d378b7f314a408afa101091a90a5, type: 3}
   victoryBGM: {fileID: 8300000, guid: 81e6d378b7f314a408afa101091a90a5, type: 3}
   fadeDuration: 1
-  defaultBgmVolume: 0.3
+  titleBgmVolume: 0.5
+  playingBgmVolume: 0.5
+  boardBgmVolume: 1
+  gameOverBgmVolume: 0.5
+  victoryBgmVolume: 0.5
   vacuumAudioClip: {fileID: 8300000, guid: cb02a616f80c5b8488834ae75edb61dd, type: 3}
   vacuumNormalVolume: 0.5
   vacuumListeningVolume: 0.1
   vacuumFadeDuration: 0.2
+--- !u!114 &1076672169
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076672166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b745679883fb154692b5236c2a63271, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CaughtGameOverMusicPlayer
 --- !u!1 &1291723217
 GameObject:
   m_ObjectHideFlags: 0
