@@ -7510,6 +7510,119 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 403586611}
   m_CullTransparentMesh: 1
+--- !u!1 &406776246
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 406776247}
+  - component: {fileID: 406776248}
+  m_Layer: 0
+  m_Name: AlienConversation1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &406776247
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 406776246}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1629801515}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &406776248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 406776246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d1d5fb081396fb4eae546d0e8151134, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy.AlienConversation
+  lines:
+  - speakerSpeechPoint: {fileID: 406776247}
+    text: 'Blip <sprite name="yellowplanet"> Blap Blip blup blu bli blu bli <sprite
+      name="purpleweapon"> blup blu bli '
+    duration: 4
+    randomizeFakeIcon: 0
+    useRealIcons: 1
+    realIconNames:
+    - yellowplanet
+    - purpleweapon
+  - speakerSpeechPoint: {fileID: 406776247}
+    text: "Blap Blip blup blu bli <sprite name=\"greenplanet\"> \nBlap Blip blup
+      blu <sprite name=\"jupiter\"> "
+    duration: 6
+    randomizeFakeIcon: 0
+    useRealIcons: 1
+    realIconNames:
+    - greenplanet
+    - jupiter
+  - speakerSpeechPoint: {fileID: 406776247}
+    text: "<sprite name=\"purplealien\">blu ai ia uu oo u I k \nblaat blit bloop
+      loop <sprite name=\"atomic\"> "
+    duration: 6
+    randomizeFakeIcon: 0
+    useRealIcons: 1
+    realIconNames:
+    - purplealie
+    - atomic
+  - speakerSpeechPoint: {fileID: 406776247}
+    text: "blaap laap blap blaap<sprite name=\"atomic\">bloop blap blo \nbli bla
+      bluul <sprite name=\"jupiter\"> "
+    duration: 6
+    randomizeFakeIcon: 0
+    useRealIcons: 1
+    realIconNames:
+    - atomic
+    - jupiter
+  - speakerSpeechPoint: {fileID: 406776247}
+    text: 'blu <sprite name="bluealien"> bla bla blee blu boop shoop
+
+      moop
+      blup <sprite name="mars"> '
+    duration: 6
+    randomizeFakeIcon: 0
+    useRealIcons: 1
+    realIconNames:
+    - bluealien
+    - mars
+  - speakerSpeechPoint: {fileID: 406776247}
+    text: 'blu <sprite name="greenalien"> bla bla blee blu boop shoop
+
+      moop
+      blup <sprite name="blueweapon"> '
+    duration: 6
+    randomizeFakeIcon: 0
+    useRealIcons: 1
+    realIconNames:
+    - greenalien
+    - blueweapon
+  chooseLineByCollectedClues: 1
+  randomSpriteNames:
+  - ball
+  - bow
+  - banana
+  - alarm
+  - duck
+  - stopwatch
+  - tack
+  - troll
 --- !u!1 &407767126
 GameObject:
   m_ObjectHideFlags: 0
@@ -23841,7 +23954,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tutorial.AlienWalkInEvent
   entryPoint: {fileID: 238499531}
   tutorialGroup: {fileID: 499733382}
-  tutorialConversation: {fileID: 1408428877}
+  tutorialConversation: {fileID: 406776248}
 --- !u!4 &1299127204
 Transform:
   m_ObjectHideFlags: 0
@@ -28441,6 +28554,79 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1513527187}
   m_CullTransparentMesh: 1
+--- !u!1 &1514184514
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1514184515}
+  - component: {fileID: 1514184516}
+  m_Layer: 0
+  m_Name: AlienConversation1Fake
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1514184515
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514184514}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1629801515}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1514184516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514184514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d1d5fb081396fb4eae546d0e8151134, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy.AlienConversation
+  lines:
+  - speakerSpeechPoint: {fileID: 1514184515}
+    text: 'Blip blap blaap '
+    duration: 4
+    randomizeFakeIcon: 1
+    useRealIcons: 0
+    realIconNames: []
+  - speakerSpeechPoint: {fileID: 1514184515}
+    text: Blaaaaaap
+    duration: 4
+    randomizeFakeIcon: 1
+    useRealIcons: 0
+    realIconNames: []
+  - speakerSpeechPoint: {fileID: 1514184515}
+    text: Bloopie blu
+    duration: 4
+    randomizeFakeIcon: 1
+    useRealIcons: 0
+    realIconNames: []
+  chooseLineByCollectedClues: 0
+  randomSpriteNames:
+  - ball
+  - bow
+  - banana
+  - alarm
+  - duck
+  - stopwatch
+  - tack
+  - troll
 --- !u!1 &1516987914
 GameObject:
   m_ObjectHideFlags: 0
@@ -28888,7 +29074,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1541888217
 Transform:
   m_ObjectHideFlags: 0
@@ -31116,6 +31302,39 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1628689089}
   m_CullTransparentMesh: 1
+--- !u!1 &1629801514
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1629801515}
+  m_Layer: 0
+  m_Name: Conversation (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1629801515
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1629801514}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 406776247}
+  - {fileID: 1514184515}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1641058635
 GameObject:
   m_ObjectHideFlags: 0
@@ -34871,7 +35090,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c085f7b93f23204eb4278e7434740b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tutorial.TutorialRealHintProgress
-  tutorialRealConversation: {fileID: 1408428877}
+  tutorialRealConversation: {fileID: 406776248}
   resetCluesOnStart: 1
 --- !u!4 &1835621537
 Transform:
@@ -41240,3 +41459,4 @@ SceneRoots:
   - {fileID: 155676088}
   - {fileID: 1541888217}
   - {fileID: 1835621537}
+  - {fileID: 1629801515}
