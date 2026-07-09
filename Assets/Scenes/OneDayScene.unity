@@ -2340,7 +2340,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &155843779
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6848,9 +6848,13 @@ MonoBehaviour:
   chooseLineByCollectedClues: 0
   randomSpriteNames:
   - ball
-  - sardines
+  - bow
   - banana
   - alarm
+  - duck
+  - stopwatch
+  - tack
+  - troll
 --- !u!1 &587417352
 GameObject:
   m_ObjectHideFlags: 0
@@ -19918,7 +19922,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.AlienConversation
   lines:
   - speakerSpeechPoint: {fileID: 1828833100}
-    text: 'Blip <sprite name="yellowplanet> Blap Blip blup blu bli blu bli <sprite
+    text: 'Blip <sprite name="yellowplanet"> Blap Blip blup blu bli blu bli <sprite
       name="purpleweapon"> blup blu bli '
     duration: 4
     randomizeFakeIcon: 0
@@ -19936,19 +19940,17 @@ MonoBehaviour:
     - greenplanet
     - jupiter
   - speakerSpeechPoint: {fileID: 1828833100}
-    text: 'blu ai ia uu oo u I k <sprite name="purplealien">
-
-      blaat blit bloop
-      loop <sprite name="atomic"> '
+    text: "<sprite name=\"purplealien\">blu ai ia uu oo u I k \nblaat blit bloop
+      loop <sprite name=\"atomic\"> "
     duration: 6
     randomizeFakeIcon: 0
     useRealIcons: 1
     realIconNames:
-    - purplealien
+    - purplealie
     - atomic
   - speakerSpeechPoint: {fileID: 1828833100}
-    text: "blaap laap<sprite name=\"atomic\">bloop blap blo \nbli bla bluul <sprite
-      name=\"jupiter\"> "
+    text: "blaap laap blap blaap<sprite name=\"atomic\">bloop blap blo \nbli bla
+      bluul <sprite name=\"jupiter\"> "
     duration: 6
     randomizeFakeIcon: 0
     useRealIcons: 1
@@ -19980,9 +19982,13 @@ MonoBehaviour:
   chooseLineByCollectedClues: 1
   randomSpriteNames:
   - ball
-  - sardines
+  - bow
   - banana
   - alarm
+  - duck
+  - stopwatch
+  - tack
+  - troll
 --- !u!4 &1828833100
 Transform:
   m_ObjectHideFlags: 0
