@@ -1907,7 +1907,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI.GameOpenerPanel
   sceneToMove: OneDayScene
-  tutorialScene: TutorialScene
+  introScene: IntroScene
   TutorialPanel: {fileID: 925845374}
 --- !u!4 &1811960696
 Transform:

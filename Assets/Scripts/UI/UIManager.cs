@@ -31,7 +31,9 @@ public class UIManager : MonoBehaviour
 
     private void OnEnable()
     {
-        if (mainMenuPanel != null) mainMenuPanel.OnPlayClicked += HandleGameStarted;
+        if (mainMenuPanel != null)
+            mainMenuPanel.OnPlayClicked += HandleGameStarted;
+
         EventManager.OnGamePaused += HandleGamePaused;
         EventManager.OnGameResumed += HandleGameResumed;
         EventManager.OnReturnToMainMenu += HandleReturnToMainMenu;
@@ -39,7 +41,9 @@ public class UIManager : MonoBehaviour
 
     private void OnDisable()
     {
-        if (mainMenuPanel != null) mainMenuPanel.OnPlayClicked -= HandleGameStarted;
+        if (mainMenuPanel != null)
+            mainMenuPanel.OnPlayClicked -= HandleGameStarted;
+
         EventManager.OnGamePaused -= HandleGamePaused;
         EventManager.OnGameResumed -= HandleGameResumed;
         EventManager.OnReturnToMainMenu -= HandleReturnToMainMenu;
@@ -47,13 +51,18 @@ public class UIManager : MonoBehaviour
 
     private void Start()
     {
-        HandleStartPanel();
+        // Start the game immediately when the gameplay scene loads.
+        // This skips the old "Press X to start" panel.
+        HandleGameStarted();
     }
 
     private void Update()
     {
-        if (!_isGamePlaying) return;
-        if (boardOverlay != null && boardOverlay.IsBoardOpen) return;
+        if (!_isGamePlaying)
+            return;
+
+        if (boardOverlay != null && boardOverlay.IsBoardOpen)
+            return;
 
         if (Keyboard.current != null &&
             (Keyboard.current.escapeKey.wasPressedThisFrame ||
@@ -71,8 +80,11 @@ public class UIManager : MonoBehaviour
         _isGamePlaying = false;
         Time.timeScale = 0f;
 
-        mainMenuPanel.TogglePanel(true);
-        pauseMenuPanel.TogglePanel(false);
+        if (mainMenuPanel != null)
+            mainMenuPanel.TogglePanel(true);
+
+        if (pauseMenuPanel != null)
+            pauseMenuPanel.TogglePanel(false);
 
         if (gameplayUI != null)
             gameplayUI.SetActive(false);
@@ -82,17 +94,24 @@ public class UIManager : MonoBehaviour
 
     private void HandleGameStarted()
     {
-        if (_isGamePlaying) return;
+        if (_isGamePlaying)
+            return;
 
         _isGamePlaying = true;
         Time.timeScale = 1f;
 
-        mainMenuPanel.TogglePanel(false);
-        pauseMenuPanel.TogglePanel(false);
+        // Hide the old start panel completely.
+        if (mainMenuPanel != null)
+            mainMenuPanel.TogglePanel(false);
 
+        if (pauseMenuPanel != null)
+            pauseMenuPanel.TogglePanel(false);
+
+        // Show the real gameplay UI immediately.
         if (gameplayUI != null)
             gameplayUI.SetActive(true);
 
+        // Start the day/game logic immediately.
         if (daysHandle != null)
             daysHandle.ResetAndStartGame();
     }
@@ -100,14 +119,19 @@ public class UIManager : MonoBehaviour
     private void HandleGamePaused()
     {
         Time.timeScale = 0f;
-        pauseMenuPanel.TogglePanel(true);
+
+        if (pauseMenuPanel != null)
+            pauseMenuPanel.TogglePanel(true);
+
         SetFocus(pauseMenuFirstButton);
     }
 
     private void HandleGameResumed()
     {
         Time.timeScale = 1f;
-        pauseMenuPanel.TogglePanel(false);
+
+        if (pauseMenuPanel != null)
+            pauseMenuPanel.TogglePanel(false);
     }
 
     private void HandleReturnToMainMenu()

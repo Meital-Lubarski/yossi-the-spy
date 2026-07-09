@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -13,11 +14,16 @@ namespace Tutorial
 
         [SerializeField] private string mainMenuSceneName = "MainMenuScene";
 
+        [Header("Auto Return")]
+        [SerializeField] private float autoReturnDelay = 4f;
+
         [Header("Board")]
         [SerializeField] private GameObject boardPanel;
 
         private bool waitingForInitialKeyRelease = true;
         private bool canExitTutorial = false;
+        private bool isReturningToMainMenu = false;
+        private Coroutine autoReturnCoroutine;
 
         private void Awake()
         {
@@ -32,6 +38,7 @@ namespace Tutorial
         {
             waitingForInitialKeyRelease = true;
             canExitTutorial = false;
+            isReturningToMainMenu = false;
 
             exitInputAction.performed += ExitTutorial;
             exitInputAction.Enable();
@@ -45,6 +52,9 @@ namespace Tutorial
             exitInputAction.Disable();
 
             TutorialEventManager.OnPressToBoard -= OpenExitPanel;
+
+            if (autoReturnCoroutine != null)
+                StopCoroutine(autoReturnCoroutine);
         }
 
         private void Update()
@@ -52,7 +62,6 @@ namespace Tutorial
             if (!waitingForInitialKeyRelease)
                 return;
 
-            
             if (!exitInputAction.IsPressed())
             {
                 waitingForInitialKeyRelease = false;
@@ -69,16 +78,49 @@ namespace Tutorial
 
             if (exitIndicatorPanel != null)
                 exitIndicatorPanel.SetActive(true);
+
+            if (autoReturnCoroutine == null)
+                autoReturnCoroutine = StartCoroutine(AutoReturnToMainMenu());
+        }
+
+        private IEnumerator AutoReturnToMainMenu()
+        {
+            // מחכה פריים אחד כדי לתת ללוח להיפתח אם הוא נפתח באותו אירוע
+            yield return null;
+
+            // אם יש לוח, נחכה שהוא יהיה פתוח ואז שייסגר
+            if (boardPanel != null)
+            {
+                while (!boardPanel.activeInHierarchy)
+                    yield return null;
+
+                while (boardPanel.activeInHierarchy)
+                    yield return null;
+            }
+
+            // אחרי שהלוח נסגר — מחכים כמה שניות
+            yield return new WaitForSecondsRealtime(autoReturnDelay);
+
+            ReturnToMainMenu();
         }
 
         private void ExitTutorial(InputAction.CallbackContext callbackContext)
         {
-            
             if (!canExitTutorial)
                 return;
 
             if (boardPanel != null && boardPanel.activeInHierarchy)
                 return;
+
+            ReturnToMainMenu();
+        }
+
+        private void ReturnToMainMenu()
+        {
+            if (isReturningToMainMenu)
+                return;
+
+            isReturningToMainMenu = true;
 
             Time.timeScale = 1f;
             SceneManager.LoadScene(mainMenuSceneName);
