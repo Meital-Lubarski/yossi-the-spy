@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1685175486773707976, guid: 4b6aff91bdcc1874dba9ae1185407353, type: 3}
+  m_Sprite: {fileID: -290774365133067425, guid: fa52dd7e1d57f8144ab6ea59304b245b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -314,7 +314,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &595238055
 RectTransform:
   m_ObjectHideFlags: 0
@@ -645,7 +645,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 10}
+  m_AnchoredPosition: {x: 22, y: 109}
   m_SizeDelta: {x: 0, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &858003670
@@ -670,8 +670,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Tutorial
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c06cf28c6aa9b254fa5aa7067f37676b, type: 2}
-  m_sharedMaterial: {fileID: 7121292272537316602, guid: c06cf28c6aa9b254fa5aa7067f37676b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 86ccf0f90fe4bec49a892980eaf2a579, type: 2}
+  m_sharedMaterial: {fileID: 1883802293027723207, guid: 86ccf0f90fe4bec49a892980eaf2a579, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -695,8 +695,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 80
-  m_fontSizeBase: 80
+  m_fontSize: 27.7
+  m_fontSizeBase: 27.7
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -970,7 +970,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 643, y: -222}
+  m_AnchoredPosition: {x: 643, y: -289}
   m_SizeDelta: {x: 600, y: 100}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1291723219
@@ -2033,7 +2033,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 9.999999}
+  m_AnchoredPosition: {x: 17, y: 58}
   m_SizeDelta: {x: 0, y: 20.000002}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1978266873
@@ -2058,8 +2058,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Start
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c06cf28c6aa9b254fa5aa7067f37676b, type: 2}
-  m_sharedMaterial: {fileID: 7121292272537316602, guid: c06cf28c6aa9b254fa5aa7067f37676b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 86ccf0f90fe4bec49a892980eaf2a579, type: 2}
+  m_sharedMaterial: {fileID: 1883802293027723207, guid: 86ccf0f90fe4bec49a892980eaf2a579, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2083,8 +2083,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 80
-  m_fontSizeBase: 80
+  m_fontSize: 27.7
+  m_fontSizeBase: 27.7
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2170,7 +2170,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 10}
+  m_AnchoredPosition: {x: 19, y: 4}
   m_SizeDelta: {x: 0, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2029529805
@@ -2195,8 +2195,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Exit
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c06cf28c6aa9b254fa5aa7067f37676b, type: 2}
-  m_sharedMaterial: {fileID: 7121292272537316602, guid: c06cf28c6aa9b254fa5aa7067f37676b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 86ccf0f90fe4bec49a892980eaf2a579, type: 2}
+  m_sharedMaterial: {fileID: 1883802293027723207, guid: 86ccf0f90fe4bec49a892980eaf2a579, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2220,8 +2220,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 80
-  m_fontSizeBase: 80
+  m_fontSize: 27.7
+  m_fontSizeBase: 27.7
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

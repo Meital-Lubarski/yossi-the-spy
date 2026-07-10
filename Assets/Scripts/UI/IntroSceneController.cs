@@ -1,12 +1,13 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.Video;
 
 public class IntroSceneController : MonoBehaviour
 {
-    [Header("Intro Screens")]
-    [SerializeField] private GameObject introScreen1;
-    [SerializeField] private GameObject introScreen2;
+    [Header("Intro Video")]
+    [SerializeField] private VideoPlayer introVideoPlayer;
 
     [Header("Scene After Intro")]
     [SerializeField] private string tutorialSceneName = "TutorialScene";
@@ -14,37 +15,56 @@ public class IntroSceneController : MonoBehaviour
     [Header("Skip Intro")]
     [SerializeField] private bool allowSkipIntro = true;
 
-    private int _currentScreen = 0;
+    [Header("Delay After Video Ends")]
+    [SerializeField] private float delayAfterVideoEnds = 1f;
+
     private bool _waitingForInitialKeyRelease = true;
     private bool _isLoadingNextScene = false;
+    private bool _videoFinished = false;
 
     private void Start()
     {
         Time.timeScale = 1f;
 
-        if (introScreen1 != null)
-            introScreen1.SetActive(true);
+        if (introVideoPlayer == null)
+        {
+            Debug.LogError("Intro Video Player was not assigned.");
+            return;
+        }
 
-        if (introScreen2 != null)
-            introScreen2.SetActive(false);
+        // Subscribe to the event fired when the video reaches its end.
+        introVideoPlayer.loopPointReached += HandleVideoFinished;
 
-        _currentScreen = 0;
+        // Start playing the intro video.
+        if (!introVideoPlayer.isPlaying)
+        {
+            introVideoPlayer.Play();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (introVideoPlayer != null)
+        {
+            introVideoPlayer.loopPointReached -= HandleVideoFinished;
+        }
     }
 
     private void Update()
     {
-        if (_isLoadingNextScene)
+        if (_isLoadingNextScene || _videoFinished)
+            return;
+
+        if (!allowSkipIntro)
             return;
 
         if (Keyboard.current == null)
             return;
 
-        // Prevent the Enter press from the Tutorial button from affecting the intro scene.
+        // Ignore the Enter key that was used to open the intro scene.
         if (_waitingForInitialKeyRelease)
         {
-            if (!Keyboard.current.enterKey.isPressed &&
-                !Keyboard.current.xKey.isPressed &&
-                !Keyboard.current.escapeKey.isPressed)
+            if (!Keyboard.current.enterKey.isPressed)
             {
                 _waitingForInitialKeyRelease = false;
             }
@@ -52,40 +72,34 @@ public class IntroSceneController : MonoBehaviour
             return;
         }
 
-        // Enter moves between intro screens.
+        // Allow the player to skip the intro with Enter.
         if (Keyboard.current.enterKey.wasPressedThisFrame)
         {
-            Advance();
-        }
-
-        // X or Esc skips the intro and goes directly to the tutorial scene.
-        if (allowSkipIntro &&
-            (Keyboard.current.xKey.wasPressedThisFrame ||
-             Keyboard.current.escapeKey.wasPressedThisFrame))
-        {
-            FinishIntro();
+            LoadTutorialImmediately();
         }
     }
 
-    private void Advance()
+    private void HandleVideoFinished(VideoPlayer videoPlayer)
     {
-        if (_currentScreen == 0)
-        {
-            _currentScreen = 1;
-
-            if (introScreen1 != null)
-                introScreen1.SetActive(false);
-
-            if (introScreen2 != null)
-                introScreen2.SetActive(true);
-
+        if (_videoFinished)
             return;
-        }
 
-        FinishIntro();
+        _videoFinished = true;
+        allowSkipIntro = false;
+
+        // Pause instead of stopping so the final video frame remains visible.
+        videoPlayer.Pause();
+
+        StartCoroutine(LoadTutorialAfterDelay());
     }
 
-    private void FinishIntro()
+    private IEnumerator LoadTutorialAfterDelay()
+    {
+        yield return new WaitForSecondsRealtime(delayAfterVideoEnds);
+        LoadTutorialImmediately();
+    }
+
+    private void LoadTutorialImmediately()
     {
         if (_isLoadingNextScene)
             return;
