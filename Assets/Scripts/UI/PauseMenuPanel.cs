@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using GeneralScripts;
+using UnityEngine.EventSystems;
 
 public class PauseMenuPanel : MonoBehaviour
 {
@@ -22,6 +23,10 @@ public class PauseMenuPanel : MonoBehaviour
 
     public void TogglePanel(bool active)
     {
+        if (active)
+        {
+            EventSystem.current.SetSelectedGameObject(resumeButton.gameObject);
+        }
         panelObject.SetActive(active);
     }
 
