@@ -8,6 +8,8 @@ namespace Tutorial
     {
         [Header("References")]
         [SerializeField] private GameObject boardPanel;
+        [SerializeField] private GameObject openBoardIndicatorPanel;
+        [SerializeField] private GameObject exitBoardIndicatorPanel;
         [SerializeField] private GameObject gameplayUI;
 
         [Header("Input")]
@@ -41,6 +43,9 @@ namespace Tutorial
             if (boardPanel != null)
                 boardPanel.SetActive(false);
 
+            if (exitBoardIndicatorPanel != null)
+                exitBoardIndicatorPanel.SetActive(false);
+
             _isBoardOpen = false;
         }
 
@@ -70,11 +75,19 @@ namespace Tutorial
             if (boardPanel != null)
                 boardPanel.SetActive(true);
 
+            if (openBoardIndicatorPanel != null)
+                openBoardIndicatorPanel.SetActive(false);
+
+            if (exitBoardIndicatorPanel != null)
+                exitBoardIndicatorPanel.SetActive(true);
+
             if (gameplayUI != null)
                 gameplayUI.SetActive(false);
 
             Time.timeScale = 0f;
             _isBoardOpen = true;
+
+            TutorialEventManager.OnBoardOpened?.Invoke();
 
             if (EventSystem.current != null && firstSelected != null)
                 EventSystem.current.SetSelectedGameObject(firstSelected);
@@ -90,6 +103,9 @@ namespace Tutorial
         {
             if (boardPanel != null)
                 boardPanel.SetActive(false);
+
+            if (exitBoardIndicatorPanel != null)
+                exitBoardIndicatorPanel.SetActive(false);
 
             if (gameplayUI != null)
                 gameplayUI.SetActive(true);
