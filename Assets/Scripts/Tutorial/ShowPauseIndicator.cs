@@ -26,6 +26,7 @@ namespace Tutorial
         private void ShowPausePanel()
         {
             pause.SetActive(true);
+            TutorialEventManager.OnPauseIndicatorShown?.Invoke();
             StartCoroutine(HidePauseAndContinue());
         }
 

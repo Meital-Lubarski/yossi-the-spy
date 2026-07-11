@@ -17,12 +17,10 @@ namespace Tutorial
         [Header("Auto Return")]
         [SerializeField] private float autoReturnDelay = 4f;
 
-        [Header("Board")]
-        [SerializeField] private GameObject boardPanel;
-
         private bool waitingForInitialKeyRelease = true;
         private bool canExitTutorial = false;
         private bool isReturningToMainMenu = false;
+        private bool boardWasClosed = false;
         private Coroutine autoReturnCoroutine;
 
         private void Awake()
@@ -39,11 +37,15 @@ namespace Tutorial
             waitingForInitialKeyRelease = true;
             canExitTutorial = false;
             isReturningToMainMenu = false;
+            boardWasClosed = false;
 
             exitInputAction.performed += ExitTutorial;
             exitInputAction.Enable();
 
             TutorialEventManager.OnPressToBoard += OpenExitPanel;
+            TutorialEventManager.OnBoardOpened += HideSkipPanel;
+            TutorialEventManager.OnPauseButtonIndicator += MarkBoardClosed;
+            TutorialEventManager.OnPauseIndicatorShown += ShowSkipPanel;
         }
 
         private void OnDisable()
@@ -52,6 +54,9 @@ namespace Tutorial
             exitInputAction.Disable();
 
             TutorialEventManager.OnPressToBoard -= OpenExitPanel;
+            TutorialEventManager.OnBoardOpened -= HideSkipPanel;
+            TutorialEventManager.OnPauseButtonIndicator -= MarkBoardClosed;
+            TutorialEventManager.OnPauseIndicatorShown -= ShowSkipPanel;
 
             if (autoReturnCoroutine != null)
                 StopCoroutine(autoReturnCoroutine);
@@ -73,14 +78,34 @@ namespace Tutorial
 
         private void OpenExitPanel()
         {
-            if (skipPanel != null)
-                skipPanel.SetActive(false);
+            //if (skipPanel != null)
+              //  skipPanel.SetActive(false);
 
-            if (exitIndicatorPanel != null)
-                exitIndicatorPanel.SetActive(true);
+            //if (exitIndicatorPanel != null)
+              //  exitIndicatorPanel.SetActive(true);
 
             if (autoReturnCoroutine == null)
                 autoReturnCoroutine = StartCoroutine(AutoReturnToMainMenu());
+        }
+
+        // Pressing X to exit the board fires OnPauseButtonIndicator -> the board has closed.
+        private void MarkBoardClosed()
+        {
+            boardWasClosed = true;
+        }
+
+        // The board itself opened -> hide the skip panel while the player is inside the board.
+        private void HideSkipPanel()
+        {
+            if (skipPanel != null)
+                skipPanel.SetActive(false);
+        }
+
+        // The pause indicator becomes visible -> bring the skip panel back alongside it.
+        private void ShowSkipPanel()
+        {
+            if (skipPanel != null)
+                skipPanel.SetActive(true);
         }
 
         private IEnumerator AutoReturnToMainMenu()
@@ -88,15 +113,9 @@ namespace Tutorial
             // מחכה פריים אחד כדי לתת ללוח להיפתח אם הוא נפתח באותו אירוע
             yield return null;
 
-            // אם יש לוח, נחכה שהוא יהיה פתוח ואז שייסגר
-            if (boardPanel != null)
-            {
-                while (!boardPanel.activeInHierarchy)
-                    yield return null;
-
-                while (boardPanel.activeInHierarchy)
-                    yield return null;
-            }
+            // נחכה שהלוח ייסגר (OnPauseButtonIndicator נורה בסגירת הלוח)
+            while (!boardWasClosed)
+                yield return null;
 
             // אחרי שהלוח נסגר — מחכים כמה שניות
             yield return new WaitForSecondsRealtime(autoReturnDelay);
@@ -107,9 +126,6 @@ namespace Tutorial
         private void ExitTutorial(InputAction.CallbackContext callbackContext)
         {
             if (!canExitTutorial)
-                return;
-
-            if (boardPanel != null && boardPanel.activeInHierarchy)
                 return;
 
             if (Time.timeScale == 0f)
