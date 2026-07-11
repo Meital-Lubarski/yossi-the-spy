@@ -1,13 +1,16 @@
 using System;
 using GeneralScripts;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace Tutorial
 {
     public class TutorialPauseHandler : MonoBehaviour
     {
         [SerializeField] GameObject pauseMenu;
+        [SerializeField] Button resumeButton;
         private bool _allowPause; 
 
         private void Start()
@@ -37,6 +40,7 @@ namespace Tutorial
 
         private void PauseGame()
         {
+            EventSystem.current.SetSelectedGameObject(resumeButton.gameObject);
             if (_allowPause)
             {
                 Time.timeScale = 0f;

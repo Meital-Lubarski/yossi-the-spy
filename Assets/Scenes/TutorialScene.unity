@@ -41189,6 +41189,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tutorial.TutorialPauseHandler
   pauseMenu: {fileID: 711888625}
+  resumeButton: {fileID: 1036697759}
 --- !u!1 &2106029010
 GameObject:
   m_ObjectHideFlags: 0

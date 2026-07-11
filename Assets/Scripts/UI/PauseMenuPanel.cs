@@ -23,10 +23,6 @@ public class PauseMenuPanel : MonoBehaviour
 
     public void TogglePanel(bool active)
     {
-        if (active)
-        {
-            EventSystem.current.SetSelectedGameObject(resumeButton.gameObject);
-        }
         panelObject.SetActive(active);
     }
 
