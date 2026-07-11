@@ -19026,6 +19026,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tutorial.TutorialBoardController
   boardPanel: {fileID: 155676084}
+  openBoardIndicatorPanel: {fileID: 1569064732}
   exitBoardIndicatorPanel: {fileID: 2058923172}
   gameplayUI: {fileID: 1253302253}
   toggleBoardAction:
@@ -28810,7 +28811,6 @@ MonoBehaviour:
     m_Flags: 0
   mainMenuSceneName: MainMenuScene
   autoReturnDelay: 10
-  boardPanel: {fileID: 1569064732}
 --- !u!1 &1504976758
 GameObject:
   m_ObjectHideFlags: 0
