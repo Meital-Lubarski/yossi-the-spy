@@ -100,7 +100,7 @@ namespace Tutorial
             // Lock the board for the rest of the tutorial.
             _canOpen = false;
 
-            TutorialEventManager.OnCopRecognition?.Invoke();
+            TutorialEventManager.OnPauseButtonIndicator?.Invoke();
         }
     }
 }

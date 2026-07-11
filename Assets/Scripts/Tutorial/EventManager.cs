@@ -12,6 +12,7 @@ namespace Tutorial
         public static Action OnBarRecognition;
         public static Action OnPressToBoard;
         public static Action ToggleOptionsInBar;
+        public static Action OnPauseButtonIndicator;
         public static Action OnCopRecognition;
         public static Action OnShowHearts;
         public static Action OnTutorialEnd;

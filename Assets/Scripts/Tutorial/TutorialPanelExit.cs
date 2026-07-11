@@ -112,6 +112,9 @@ namespace Tutorial
             if (boardPanel != null && boardPanel.activeInHierarchy)
                 return;
 
+            if (Time.timeScale == 0f)
+                return;
+
             ReturnToMainMenu();
         }
 
