@@ -20,13 +20,13 @@ namespace Tutorial
         private void OnEnable()
         {
             TutorialEventManager.OnPressToBoard += OpenBoard;
-            TutorialEventManager.OnCopRecognition += CloseBoardPanel;
+            TutorialEventManager.OnPauseButtonIndicator += CloseBoardPanel;
         }
 
         private void OnDisable()
         {
             TutorialEventManager.OnPressToBoard -= OpenBoard;
-            TutorialEventManager.OnCopRecognition -= CloseBoardPanel;
+            TutorialEventManager.OnPauseButtonIndicator -= CloseBoardPanel;
 
             IsBoardOpen = false;
         }
