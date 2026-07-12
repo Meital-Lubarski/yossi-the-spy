@@ -1,22 +1,10 @@
 fileFormatVersion: 2
-guid: efd24e561aa66cd4588d347758532b30
+guid: 6716da37a3e0b01479b91a4a39215cff
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5108847404436834080
-    second: clues_0
-  - first:
-      213: 2611583042175651922
-    second: clues_1
-  - first:
-      213: -7425347120542416754
-    second: clues_2
-  - first:
-      213: -5856007510945109582
-    second: clues_3
-  - first:
-      213: 8765296499856949660
-    second: clues_4
+      213: -1015457220693750716
+    second: conclusion_green_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -87,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -112,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: clues_0
+      name: conclusion_green_0
       rect:
         serializedVersion: 2
-        x: 163
-        y: 535
-        width: 377
-        height: 420
+        x: 4
+        y: 4
+        width: 110
+        height: 114
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -127,96 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 027422185a546e640800000000000000
-      internalID: 5108847404436834080
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: clues_1
-      rect:
-        serializedVersion: 2
-        x: 572
-        y: 535
-        width: 377
-        height: 415
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 250505aa0f43e3420800000000000000
-      internalID: 2611583042175651922
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: clues_2
-      rect:
-        serializedVersion: 2
-        x: 999
-        y: 396
-        width: 377
-        height: 406
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e808912922ed3f890800000000000000
-      internalID: -7425347120542416754
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: clues_3
-      rect:
-        serializedVersion: 2
-        x: 160
-        y: 124
-        width: 377
-        height: 400
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2b9e81cf1384bbea0800000000000000
-      internalID: -5856007510945109582
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: clues_4
-      rect:
-        serializedVersion: 2
-        x: 573
-        y: 124
-        width: 377
-        height: 400
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c91c2f0e9b694a970800000000000000
-      internalID: 8765296499856949660
+      spriteID: 44c81f3b90f58e1f0800000000000000
+      internalID: -1015457220693750716
       vertices: []
       indices: 
       edges: []
@@ -235,11 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      clues_0: 5108847404436834080
-      clues_1: 2611583042175651922
-      clues_2: -7425347120542416754
-      clues_3: -5856007510945109582
-      clues_4: 8765296499856949660
+      conclusion_green_0: -1015457220693750716
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

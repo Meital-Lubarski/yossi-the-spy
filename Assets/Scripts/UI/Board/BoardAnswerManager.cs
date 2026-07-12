@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class BoardAnswerManager : MonoBehaviour
 {
@@ -24,7 +25,8 @@ public class BoardAnswerManager : MonoBehaviour
 
     [Header("Small Bomb Panel")]
     [SerializeField] private GameObject bombPanel;
-    [SerializeField] private TextMeshProUGUI bombPanelText;
+    [SerializeField] private Image bombPanelImage;
+    [SerializeField] private Sprite[] bombPanelSpritesByRow;
 
     [Header("Result Panels")]
     [SerializeField] private BoardEndPanel winPanel;
@@ -117,16 +119,16 @@ public class BoardAnswerManager : MonoBehaviour
             return;
         }
 
-        string planetName = homePlanetNames[suspectedRow];
+        if (bombPanelImage != null &&
+            bombPanelSpritesByRow != null &&
+            suspectedRow >= 0 &&
+            suspectedRow < bombPanelSpritesByRow.Length)
+        {
+            bombPanelImage.sprite = bombPanelSpritesByRow[suspectedRow];
+        }
 
         if (bombPanel != null)
             bombPanel.SetActive(true);
-
-        if (bombPanelText != null)
-        {
-            bombPanelText.text =
-                $"The alien from Planet {planetName} wants to destroy Earth.\n\nPress B to bomb Planet {planetName}.";
-        }
 
         canBomb = true;
     }
