@@ -887,6 +887,7 @@ MonoBehaviour:
   introVideoPlayer: {fileID: 1760841854}
   tutorialSceneName: TutorialScene
   allowSkipIntro: 1
+  delayAfterVideoEnds: 1
 --- !u!4 &988093427
 Transform:
   m_ObjectHideFlags: 0
@@ -927,7 +928,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1760841853}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: b5c02435e032a314ea1756256e630101, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: 275afa8c592e23849b225036eecc2a2c, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 937466491}
