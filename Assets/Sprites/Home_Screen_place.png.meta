@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 0c6ac85117de67f418b0d096da0a910e
+guid: 7693b28186fc4f8499f65cccbd7aca83
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4694848451261015042
-    second: main menu botton_0
+      213: 201273640747066979
+    second: Home_Screen_place_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: main menu botton_0
+      name: Home_Screen_place_0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 1
-        width: 46
-        height: 13
+        x: 0
+        y: 0
+        width: 384
+        height: 216
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 204a4b3cac3772140800000000000000
-      internalID: 4694848451261015042
+      spriteID: 366e0635f411bc200800000000000000
+      internalID: 201273640747066979
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      main menu botton_0: 4694848451261015042
+      Home_Screen_place_0: 201273640747066979
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
