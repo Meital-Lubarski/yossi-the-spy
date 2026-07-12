@@ -58,7 +58,7 @@ public class BoardAnswerManager : MonoBehaviour
             return;
 
         if (Keyboard.current != null &&
-            Keyboard.current.bKey.wasPressedThisFrame)
+            Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             BombSelectedPlanet();
         }

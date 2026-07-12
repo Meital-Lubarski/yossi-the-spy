@@ -475,9 +475,9 @@ MonoBehaviour:
   bombPanel: {fileID: 1296958543}
   bombPanelImage: {fileID: 1296958545}
   bombPanelSpritesByRow:
-  - {fileID: -5852951805418107563, guid: 4a47a76c25d2b2d42ba15cc978361199, type: 3}
-  - {fileID: -5716807478265868002, guid: 7ca1619544d2f8a49bbeba2ead589a63, type: 3}
-  - {fileID: -1015457220693750716, guid: 6716da37a3e0b01479b91a4a39215cff, type: 3}
+  - {fileID: -4978864804613149624, guid: 64d9881154556cc4185e6ad484896686, type: 3}
+  - {fileID: -2666388295191075651, guid: 3d00a6d685857fe4b9331ce5e4ecad34, type: 3}
+  - {fileID: 5205952264483428307, guid: cdc7fac44c1f2d1448dbc24077361a7b, type: 3}
   winPanel: {fileID: 848623578}
   losePanel: {fileID: 1830752305}
   boardSounds: {fileID: 155843783}
@@ -1892,7 +1892,7 @@ Transform:
   m_GameObject: {fileID: 125986674}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.98, y: 3.25, z: 0}
+  m_LocalPosition: {x: -7.98, y: 2.86, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13581,7 +13581,7 @@ RectTransform:
   m_GameObject: {fileID: 1296958543}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.62, y: 0.62, z: 1}
+  m_LocalScale: {x: 0.6, y: 0.62, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 413043240}
@@ -13591,7 +13591,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 30, y: 0}
+  m_AnchoredPosition: {x: 9.700012, y: 0}
   m_SizeDelta: {x: 924, y: 520}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1296958545
@@ -13614,7 +13614,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1015457220693750716, guid: 6716da37a3e0b01479b91a4a39215cff, type: 3}
+  m_Sprite: {fileID: 5205952264483428307, guid: cdc7fac44c1f2d1448dbc24077361a7b, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
