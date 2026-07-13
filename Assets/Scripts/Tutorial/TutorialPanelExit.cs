@@ -118,7 +118,9 @@ namespace Tutorial
                 yield return null;
 
             // אחרי שהלוח נסגר — מחכים כמה שניות
-            yield return new WaitForSecondsRealtime(autoReturnDelay);
+            // Scaled wait (not realtime) so a pause freezes this timer too and the
+            // tutorial can't auto-return to the main menu while the pause menu is open.
+            yield return new WaitForSeconds(autoReturnDelay);
 
             ReturnToMainMenu();
         }
