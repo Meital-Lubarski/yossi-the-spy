@@ -20,6 +20,7 @@ public class BoardSounds : MonoBehaviour
     [SerializeField] private AudioClip planetSelectedClip;
     [SerializeField] private AudioClip bombReadyClip;
     [SerializeField] private AudioClip bombPressedClip;
+    [SerializeField] private AudioClip wrongBombPressedClip;
 
     [Header("Settings")]
     [SerializeField] private float sfxVolume = 1f;
@@ -173,6 +174,15 @@ public class BoardSounds : MonoBehaviour
         PlayBoardSfx(bombReadyClip);
     }
 
+    public void PlayWrongBombPressedSound()
+    {
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.StopCurrentBGM();
+        }
+
+        PlayBoardSfx(wrongBombPressedClip);
+    }
     public void PlayBombPressedSound()
     {
         if (SoundManager.Instance != null)

@@ -140,7 +140,6 @@ public class BoardAnswerManager : MonoBehaviour
 
     private void BombSelectedPlanet()
     {
-        boardSounds?.PlayBombPressedSound();
 
         canBomb = false;
 
@@ -152,11 +151,13 @@ public class BoardAnswerManager : MonoBehaviour
 
         if (suspectedRow == correctHomePlanetRow)
         {
+            boardSounds?.PlayBombPressedSound();
             winPanel.TogglePanel(true);
             winPanel.transform.SetAsLastSibling();
         }
         else
         {
+            boardSounds?.PlayWrongBombPressedSound();
             losePanel.TogglePanel(true);
             losePanel.transform.SetAsLastSibling();
         }

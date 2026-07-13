@@ -9,8 +9,10 @@ namespace Tutorial
 {
     public class TutorialPauseHandler : MonoBehaviour
     {
-        [SerializeField] GameObject pauseMenu;
-        [SerializeField] Button resumeButton;
+        [SerializeField] private GameObject pauseMenu;
+        [SerializeField] private Button resumeButton;
+        [SerializeField] private Button mainMenuButton;
+        [SerializeField] private string mainMenuSceneName = "MainMenuScene";
         private bool _allowPause; 
 
         private void Start()
@@ -24,6 +26,7 @@ namespace Tutorial
             EventManager.OnGamePaused += PauseGame;
             EventManager.OnGameResumed += ResumeGame;
             TutorialEventManager.OnPauseButtonIndicator += AllowPause;
+            mainMenuButton.onClick.AddListener(HandleReturnToMainMenu);
         }
 
         private void OnDisable()
@@ -31,6 +34,7 @@ namespace Tutorial
             EventManager.OnGamePaused -= PauseGame;
             EventManager.OnGameResumed -= ResumeGame;
             TutorialEventManager.OnPauseButtonIndicator -= AllowPause;
+            mainMenuButton.onClick.RemoveListener(HandleReturnToMainMenu);
         }
 
         private void AllowPause()
@@ -52,6 +56,12 @@ namespace Tutorial
         {
             Time.timeScale = 1f;
             pauseMenu.SetActive(false);
+        }
+        
+        private void HandleReturnToMainMenu()
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(mainMenuSceneName);
         }
     }
 }
