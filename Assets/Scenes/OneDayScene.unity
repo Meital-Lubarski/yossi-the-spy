@@ -5740,7 +5740,8 @@ MonoBehaviour:
   character: {fileID: 469415713}
   spawnPoints:
   - {fileID: 1023919774}
-  respawnDelayAfterCaught: 1.2
+  respawnDelayAfterCaught: 1
+  postRespawnInvulnerabilityDuration: 2
 --- !u!114 &469415708
 MonoBehaviour:
   m_ObjectHideFlags: 0

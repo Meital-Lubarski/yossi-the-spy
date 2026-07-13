@@ -138,6 +138,15 @@ namespace Character
 
         private void TriggerCaught()
         {
+            // Respect the post-respawn grace window: listening cannot cost a strike
+            // while Yossi is still invulnerable.
+            if (CharacterSpawner.IsInvulnerable)
+            {
+                _currentRiskTime = 0f;
+                EventManager.OnContinuousRiskUpdated?.Invoke(0f);
+                return;
+            }
+
             Debug.Log("1. CharacterTimeManagement: CLEANER CAUGHT");
             _currentRiskTime = 0f;
             _isListening = false;

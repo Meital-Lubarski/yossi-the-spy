@@ -34,6 +34,14 @@ namespace Enemy
         {
             if (!_playerInside) return;
 
+            // During the post-respawn grace window, keep resetting the timer so the
+            // player must spend a full timeToStrike in contact again once it ends.
+            if (Character.CharacterSpawner.IsInvulnerable)
+            {
+                _contactTimer = 0f;
+                return;
+            }
+
             _contactTimer += Time.deltaTime;
 
             if (_contactTimer >= timeToStrike)
