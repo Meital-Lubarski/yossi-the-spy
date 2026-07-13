@@ -68,6 +68,7 @@ namespace Tutorial
 
         private void OpenBoard()
         {
+            BoardAnswerManager.ResetBoard();
             if (boardPanel != null)
                 boardPanel.SetActive(true);
 

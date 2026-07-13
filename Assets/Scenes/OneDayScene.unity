@@ -481,6 +481,7 @@ MonoBehaviour:
   winPanel: {fileID: 848623578}
   losePanel: {fileID: 1830752305}
   boardSounds: {fileID: 155843783}
+  isTutorial: 0
 --- !u!4 &30311514
 Transform:
   m_ObjectHideFlags: 0
@@ -5499,7 +5500,7 @@ MonoBehaviour:
   m_text: Bomb
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c06cf28c6aa9b254fa5aa7067f37676b, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 7121292272537316602, guid: c06cf28c6aa9b254fa5aa7067f37676b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5565,7 +5566,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &443144669
@@ -6537,7 +6538,7 @@ MonoBehaviour:
   m_text: Cancle
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c06cf28c6aa9b254fa5aa7067f37676b, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 7121292272537316602, guid: c06cf28c6aa9b254fa5aa7067f37676b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6603,7 +6604,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &575058729
@@ -6712,13 +6713,13 @@ MonoBehaviour:
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: 7452121081134059654, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
-      m_Color: {r: 1, g: 1, b: 1, a: 1}
-    - m_Text: 
       m_Image: {fileID: 8261525625578430779, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
       m_Image: {fileID: 2498500159237016913, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Color: {r: 1, g: 1, b: 1, a: 1}
+    - m_Text: 
+      m_Image: {fileID: 7452121081134059654, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
@@ -6833,19 +6834,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.AlienConversation
   lines:
   - speakerSpeechPoint: {fileID: 583160700}
-    text: 'Blip blap blaap '
+    text: Blip blap blaap blop blop pi poo
     duration: 4
     randomizeFakeIcon: 1
     useRealIcons: 0
     realIconNames: []
   - speakerSpeechPoint: {fileID: 583160700}
-    text: Blaaaaaap
+    text: Blaaaaaap laap maap shaap
     duration: 4
     randomizeFakeIcon: 1
     useRealIcons: 0
     realIconNames: []
   - speakerSpeechPoint: {fileID: 583160700}
-    text: Bloopie blu
+    text: Bloopie blu blibli blu blu shmup
     duration: 4
     randomizeFakeIcon: 1
     useRealIcons: 0
@@ -9304,13 +9305,13 @@ MonoBehaviour:
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: 7452121081134059654, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
-      m_Color: {r: 1, g: 1, b: 1, a: 1}
-    - m_Text: 
       m_Image: {fileID: 8261525625578430779, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
       m_Image: {fileID: 2498500159237016913, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Color: {r: 1, g: 1, b: 1, a: 1}
+    - m_Text: 
+      m_Image: {fileID: 7452121081134059654, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
@@ -19936,8 +19937,8 @@ MonoBehaviour:
     - yellowplanet
     - purpleweapon
   - speakerSpeechPoint: {fileID: 1828833100}
-    text: "Blap Blip blup blu bli <sprite name=\"greenplanet\"> \nBlap Blip blup
-      blu <sprite name=\"jupiter\"> "
+    text: "<sprite name=\"greenplanet\"> \nBlap Blip blup blu Blap Blip blup blu
+      bli <sprite name=\"jupiter\"> "
     duration: 6
     randomizeFakeIcon: 0
     useRealIcons: 1
@@ -19945,16 +19946,7 @@ MonoBehaviour:
     - greenplanet
     - jupiter
   - speakerSpeechPoint: {fileID: 1828833100}
-    text: "<sprite name=\"purplealien\">blu ai ia uu oo u I k \nblaat blit bloop
-      loop <sprite name=\"atomic\"> "
-    duration: 6
-    randomizeFakeIcon: 0
-    useRealIcons: 1
-    realIconNames:
-    - purplealie
-    - atomic
-  - speakerSpeechPoint: {fileID: 1828833100}
-    text: "blaap laap blap blaap<sprite name=\"atomic\">bloop blap blo \nbli bla
+    text: "<sprite name=\"atomic\">bloop blap blo blaap laap \nblap blaap bli bla
       bluul <sprite name=\"jupiter\"> "
     duration: 6
     randomizeFakeIcon: 0
@@ -19962,6 +19954,15 @@ MonoBehaviour:
     realIconNames:
     - atomic
     - jupiter
+  - speakerSpeechPoint: {fileID: 1828833100}
+    text: '<sprite name="purplealien">blu ai ia uu oo uIk blit bloop loop loop<sprite
+      name="atomic"> '
+    duration: 6
+    randomizeFakeIcon: 0
+    useRealIcons: 1
+    realIconNames:
+    - purplealie
+    - atomic
   - speakerSpeechPoint: {fileID: 1828833100}
     text: 'blu <sprite name="bluealien"> bla bla blee blu boop shoop
 
@@ -24190,13 +24191,13 @@ MonoBehaviour:
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: 7452121081134059654, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
-      m_Color: {r: 1, g: 1, b: 1, a: 1}
-    - m_Text: 
       m_Image: {fileID: 8261525625578430779, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
       m_Image: {fileID: 2498500159237016913, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Color: {r: 1, g: 1, b: 1, a: 1}
+    - m_Text: 
+      m_Image: {fileID: 7452121081134059654, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
