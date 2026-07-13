@@ -145,9 +145,15 @@ public class BoardAnswerManager : MonoBehaviour
         SetDropdownsInteractable(false);
 
         if (suspectedRow == correctHomePlanetRow)
+        {
             winPanel.TogglePanel(true);
+            winPanel.transform.SetAsLastSibling();
+        }
         else
+        {
             losePanel.TogglePanel(true);
+            losePanel.transform.SetAsLastSibling();
+        }
     }
 
     private void HideBombPanel()

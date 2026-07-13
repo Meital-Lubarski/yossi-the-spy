@@ -1531,11 +1531,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 370845283654956211, guid: cec8f00c53b97e9419b02db60a8e6fd3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.48
+      value: 2.74
       objectReference: {fileID: 0}
     - target: {fileID: 370845283654956211, guid: cec8f00c53b97e9419b02db60a8e6fd3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.04
+      value: 0.54
       objectReference: {fileID: 0}
     - target: {fileID: 370845283654956211, guid: cec8f00c53b97e9419b02db60a8e6fd3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2107,10 +2107,10 @@ MonoBehaviour:
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: -174281182341071644, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Image: {fileID: 1423284365396712604, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: 1423284365396712604, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Image: {fileID: -174281182341071644, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
       m_Image: {fileID: 6225001569417651092, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
@@ -4113,7 +4113,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayManagement.StrikeManager
   maxStrikes: 3
-  finalStrikeGameOverDelay: 1.5
+  finalStrikeGameOverDelay: 1
 --- !u!4 &319158589
 Transform:
   m_ObjectHideFlags: 0
@@ -6714,10 +6714,10 @@ MonoBehaviour:
       m_Image: {fileID: 7452121081134059654, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: 2498500159237016913, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Image: {fileID: 8261525625578430779, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: 8261525625578430779, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Image: {fileID: 2498500159237016913, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
@@ -7232,13 +7232,13 @@ MonoBehaviour:
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: -3441378171000291193, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
-      m_Color: {r: 1, g: 1, b: 1, a: 1}
-    - m_Text: 
       m_Image: {fileID: 6486013506215523518, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
       m_Image: {fileID: -6965802352287868507, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Color: {r: 1, g: 1, b: 1, a: 1}
+    - m_Text: 
+      m_Image: {fileID: -3441378171000291193, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
@@ -9306,10 +9306,10 @@ MonoBehaviour:
       m_Image: {fileID: 7452121081134059654, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: 2498500159237016913, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Image: {fileID: 8261525625578430779, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: 8261525625578430779, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Image: {fileID: 2498500159237016913, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
@@ -13000,11 +13000,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 370845283654956211, guid: cec8f00c53b97e9419b02db60a8e6fd3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.02
+      value: -2.96
       objectReference: {fileID: 0}
     - target: {fileID: 370845283654956211, guid: cec8f00c53b97e9419b02db60a8e6fd3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 0.51
       objectReference: {fileID: 0}
     - target: {fileID: 370845283654956211, guid: cec8f00c53b97e9419b02db60a8e6fd3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -13479,10 +13479,10 @@ MonoBehaviour:
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: -174281182341071644, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Image: {fileID: 1423284365396712604, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: 1423284365396712604, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Image: {fileID: -174281182341071644, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
       m_Image: {fileID: 6225001569417651092, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
@@ -17672,10 +17672,10 @@ MonoBehaviour:
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: -174281182341071644, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Image: {fileID: 1423284365396712604, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: 1423284365396712604, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Image: {fileID: -174281182341071644, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
       m_Image: {fileID: 6225001569417651092, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
@@ -19820,13 +19820,13 @@ MonoBehaviour:
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: -3441378171000291193, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
-      m_Color: {r: 1, g: 1, b: 1, a: 1}
-    - m_Text: 
       m_Image: {fileID: 6486013506215523518, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
       m_Image: {fileID: -6965802352287868507, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Color: {r: 1, g: 1, b: 1, a: 1}
+    - m_Text: 
+      m_Image: {fileID: -3441378171000291193, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
@@ -20259,11 +20259,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 370845283654956211, guid: cec8f00c53b97e9419b02db60a8e6fd3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.1
+      value: -1.7
       objectReference: {fileID: 0}
     - target: {fileID: 370845283654956211, guid: cec8f00c53b97e9419b02db60a8e6fd3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.15
+      value: -2.92
       objectReference: {fileID: 0}
     - target: {fileID: 370845283654956211, guid: cec8f00c53b97e9419b02db60a8e6fd3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -21470,13 +21470,13 @@ MonoBehaviour:
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: -3441378171000291193, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
-      m_Color: {r: 1, g: 1, b: 1, a: 1}
-    - m_Text: 
       m_Image: {fileID: 6486013506215523518, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
       m_Image: {fileID: -6965802352287868507, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Color: {r: 1, g: 1, b: 1, a: 1}
+    - m_Text: 
+      m_Image: {fileID: -3441378171000291193, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
@@ -24192,10 +24192,10 @@ MonoBehaviour:
       m_Image: {fileID: 7452121081134059654, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: 2498500159237016913, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Image: {fileID: 8261525625578430779, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: 
-      m_Image: {fileID: 8261525625578430779, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
+      m_Image: {fileID: 2498500159237016913, guid: 1aeca5422a603c9418ba308eb7819b42, type: 3}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
