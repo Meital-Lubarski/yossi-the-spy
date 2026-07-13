@@ -19755,8 +19755,8 @@ MonoBehaviour:
     - yellowplanet
     - purpleweapon
   - speakerSpeechPoint: {fileID: 1828833100}
-    text: "<sprite name=\"greenplanet\"> \nBlap Blip blup blu Blap Blip blup blu
-      bli <sprite name=\"jupiter\"> "
+    text: '<sprite name="greenplanet"> Blap Blip blup blu Blap Blip blup blu bli
+      <sprite name="jupiter"> blu bli  '
     duration: 6
     randomizeFakeIcon: 0
     useRealIcons: 1

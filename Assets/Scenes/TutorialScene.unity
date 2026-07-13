@@ -4413,7 +4413,7 @@ MonoBehaviour:
     - yellowplanet
     - purpleweapon
   - speakerSpeechPoint: {fileID: 406776247}
-    text: 'Blap Blip blup blu bli <sprite name="tack"> '
+    text: 'Blap Blip blup<sprite name="tack"> '
     duration: 6
     randomizeFakeIcon: 0
     useRealIcons: 1
