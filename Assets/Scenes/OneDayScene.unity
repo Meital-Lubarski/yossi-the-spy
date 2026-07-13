@@ -8381,7 +8381,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 100350498390135726, guid: 1b6178d928ed13f47b48ac30d5e9e4f2, type: 3}
+  m_Sprite: {fileID: 1573707462995544165, guid: 5d646b2f0bf140a4892316064629e81e, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -9085,7 +9085,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &757563355
 RectTransform:
   m_ObjectHideFlags: 0
