@@ -34,7 +34,10 @@ public class BoardAnswerManager : MonoBehaviour
 
     [Header("Board Sounds")]
     [SerializeField] private BoardSounds boardSounds;
-
+    
+    [Header("Tutorial Preferences")]
+    [SerializeField] private bool isTutorial;
+    
     private int suspectedRow = -1;
     private bool canBomb = false;
 
@@ -56,7 +59,9 @@ public class BoardAnswerManager : MonoBehaviour
     {
         if (!canBomb)
             return;
-
+        if (isTutorial)
+            return;
+        
         if (Keyboard.current != null &&
             Keyboard.current.spaceKey.wasPressedThisFrame)
         {
@@ -135,19 +140,27 @@ public class BoardAnswerManager : MonoBehaviour
 
     private void BombSelectedPlanet()
     {
-        boardSounds?.PlayBombPressedSound();
 
         canBomb = false;
 
         if (bombPanel != null)
             bombPanel.SetActive(false);
 
+        CloseAllDropdowns();
         SetDropdownsInteractable(false);
 
         if (suspectedRow == correctHomePlanetRow)
+        {
+            boardSounds?.PlayBombPressedSound();
             winPanel.TogglePanel(true);
+            winPanel.transform.SetAsLastSibling();
+        }
         else
+        {
+            boardSounds?.PlayWrongBombPressedSound();
             losePanel.TogglePanel(true);
+            losePanel.transform.SetAsLastSibling();
+        }
     }
 
     private void HideBombPanel()
@@ -191,6 +204,23 @@ public class BoardAnswerManager : MonoBehaviour
         }
 
         return -1;
+    }
+
+    // Closes any open dropdown list popup so it doesn't render on top of the
+    // win/lose panel (the expanded list is a separate popup, so SetAsLastSibling
+    // on the panel alone can't cover it).
+    private void CloseAllDropdowns()
+    {
+        if (allDropdowns == null)
+            return;
+
+        foreach (TMP_Dropdown dropdown in allDropdowns)
+        {
+            if (dropdown != null)
+            {
+                dropdown.Hide();
+            }
+        }
     }
 
     private void SetDropdownsInteractable(bool interactable)
