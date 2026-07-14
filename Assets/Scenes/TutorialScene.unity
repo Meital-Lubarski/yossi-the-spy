@@ -4413,7 +4413,7 @@ MonoBehaviour:
     - yellowplanet
     - purpleweapon
   - speakerSpeechPoint: {fileID: 406776247}
-    text: 'Blap Blip blup<sprite name="tack"> '
+    text: '<sprite name="bow">Blap Blip blup bloo bloo bla bla bluu boop lu '
     duration: 6
     randomizeFakeIcon: 0
     useRealIcons: 1
@@ -5438,7 +5438,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5498944164756627807, guid: cec8f00c53b97e9419b02db60a8e6fd3, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6564073966597376027, guid: cec8f00c53b97e9419b02db60a8e6fd3, type: 3}
       propertyPath: listenZone
